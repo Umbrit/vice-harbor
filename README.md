@@ -1,12 +1,12 @@
 # Vice Harbor — Windows Desktop App
 
-Update 3 (v1.2.0), "Living City and Frame Rate", is the current build.
+Update 4 (v1.3.0), "Wanted and Real Handling", is the current build.
 
 Download the portable Windows x64 app:
 
 - **Download page:** https://vice-harbor-75dm0r.freebuff.site/download/
-- **Direct zip (218,349,482 bytes / 208.2 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
-- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v1.2.0
+- **Direct zip (218,365,707 bytes / 208.3 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
+- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v1.3.0
 
 ## How to run
 
@@ -17,4 +17,12 @@ Download the portable Windows x64 app:
 
 No installer is needed. Saves are stored automatically on your PC. If Windows SmartScreen shows a warning, click **More info**, then **Run anyway**.
 
-SHA-256 of the zip: `456c0e058d32a34d83743a83155062cbf7427e9ab856dc65bb5c17fab6263c14`
+## New in Update 4
+
+- Wanted system 0-5 stars with a wanted bar, search timer, red search circle on the minimap, escalating police (patrols, roadblocks, chopper, unmarked fast cars, heavy units), foot officers, busted and wasted penalty cards.
+- Real car feel: weight, body roll, wheel spin, tyre squeal, dust, Space handbrake slide, dents, smashed glass, broken lights, popped bonnet, smoke, fire and a dead engine.
+- Boats plane and slide; helicopter rotor sound and rotor shadow.
+- Clean sedan doors and panels, all four doors open, finished engine bay, rounded 3D low-poly pedestrians at mid and far distance, softer turquoise-to-deep-blue water.
+- New keys: **Space** handbrake, **X** change your look when hidden.
+
+SHA-256 of the zip: `bb9fc4ee21e61665e23eb3f1a70fe2fd58938cdb7a5393753d79adcc355b8ee2`
