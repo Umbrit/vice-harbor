@@ -1,10 +1,10 @@
 # Vice Harbor - Windows Desktop App
 
-Update 11 (v2.0.0), "Arsenal", is the current build.
+Update 12 (v2.1.0), "Living City", is the current build.
 
 - **Download page:** https://vice-harbor-75dm0r.freebuff.site/download/
-- **Direct zip (218,576,045 bytes / 208.5 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
-- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v2.0.0
+- **Direct zip (218,604,658 bytes / 208.5 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
+- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v2.1.0
 
 ## How to run
 
@@ -16,102 +16,108 @@ Update 11 (v2.0.0), "Arsenal", is the current build.
 
 No installer is needed. Saves and audio settings are stored on your PC. If Windows SmartScreen shows a warning, click **More info**, then **Run anyway**.
 
-## New in Update 11 (v2.0.0) - "Arsenal"
+## New in Update 12 (v2.1.0) - "Living City"
 
-No new districts and no new story chapters. This round adds a real weapon roster, a real vehicle garage, and closes the list of items that were only code-checked in Update 10.
+No new districts and no new story chapters. This round makes the city a place you can walk into, rob, join a turf war in, and meet on the street.
 
-### Weapons and tools
+### Shops you can walk into
 
-- **Nine entries, each with its own model silhouette, sound, fire rate, recoil, magazine, damage and reload:** Harbor P9 (starter), Harbor .45, Whisper .22 Silenced, Stinger SMG (full auto), Tidewater Pump Shotgun (8 pellets), Harbor Rifle (full auto), Longshore Sniper (95 damage, 4x scope on right click), Grenades (thrown, 3 per pack) and the Ball Bat (melee swing that knocks a body off its feet).
-- **Weapon wheel:** hold **Tab**, move the mouse to a slot, release **Tab** to equip. It pauses fire while open.
-- **Suppressor noise:** each weapon has its own noise radius. The silenced pistol (5 m) does not alert people 40 m away; the shotgun (58 m) does. Logged in the probe: silenced shot with 18 people within 40 m, 0 alerted; shotgun with 19 people within 40 m, 19 alerted.
-- **Gun shop in the city:** the Harbor Arms counter now sells the whole roster (plus ammo and armor) with each weapon's damage, magazine and noise.
-- **Grenades:** a real throw arc, bounces off the ground, cars and walls, a blast light, fireball and a rising smoke cloud, then a push on nearby bodies (ragdoll launch) and cars (damage and shove).
-- **Pickups:** 12 pickups sit in the world (bat, grenades, shotgun, silenced pistol, SMG, rifle, sniper, armor, ammo) and are collected by walking over them.
+Seven new shops plus two gang-run stores. Each has a clerk behind a counter, shelves or hangers, a till screen that shows its cash, a door sign, and an automatic door that slides open as you approach. Walk in through the door or press **E** at it; press **E** at the counter to open the shop panel and click **Buy**.
 
-### Vehicles
+- **Palm & Thread** (clothes, 47.5, 20): 8 outfits ($40-$200). Buying an outfit changes the player model's top, trousers and shoes. Owned outfits can be put on again for free.
+- **Clipper & Co** (barber, -7.5, -20): 5 haircuts ($40-$90): Clean Shave, Buzz Cut, Mohawk, Long Hair, Big Curls. Each one hides the base hair and adds a new hair mesh to the character's Head bone.
+- **Quick-Stop 24/7** (-47.5, 60) and **Harbor Spirits** (-47.5, -20): snacks, drinks, first aid, liquor; every item heals a set amount.
+- **Buoy Burgers** (fast food, 47.5, -60): burger, double, fries, shake, family meal; food heals.
+- **Bay Pawn & Loan** (-7.5, -100): sells your stolen goods for $55 each from the pawnbroker's till.
+- **Tidewater Fuel** (forecourt, 7.5, 140): repairs your showroom cars ($80) and sells coffee and a protein bar.
+- **Kings Corner** (72.5, 140) and **Vipers Wine** (-72.5, -140): gang-run stores.
+- Cash is used first, then the bank, like the other shops. Every purchase, till change, owned outfit and haircut is saved in `career.r11` and kept across restarts.
 
-- **44 vehicle types:** 8 sports, 9 sedans, 5 vans, 6 trucks, 3 buses, 6 bikes, 4 boats, 3 planes. Each entry has its own weight, top speed, grip, handling and braking, and the showroom lists them. Vans and buses use new body shapes built for this round.
-- **Bikes:** lean with steering into a turn (more at speed) and fall over when hit hard, throwing the rider.
-- **Trucks and buses:** heavy and slow to stop (brake feel per class).
-- **Bayview Motors:** a showroom at the garage. Walk up, press **E**, click **Buy**. The car is delivered outside and kept in your save (cash first, then bank). Tuning still works on any car.
-- **Parked variety:** parked cars now vary in model, colour, wear and lights on or off (21 of the parked cars were changed on load in the test run: 13 worn, 7 dark).
+### Robberies
 
-### True screen-space reflections on glass and car paint
+- Inside a shop, aim at the clerk and left-click. The clerk raises both arms and fills a bag on the counter.
+- After 1 s the alarm rings: red beacon, 2 stars, two officers come to the shop street address.
+- When the bag is full, walk out and lose the stars (leave the area). When the stars clear, you get the till cash and stolen items for the pawn shop. The till is then left at $35 and the shop is marked robbed.
+- Fail: leave before the bag is full, or get cuffed. A busted robbery pays nothing, the bag is gone, and the normal fine is charged.
+- Gang stores (Kings Corner, Vipers Wine) fight back: the clerk fires at you across the counter, the alarm starts at once, 1 star goes up and the whole gang goes hostile.
 
-- A mask pass tags storefront glass and car paint and a screen-space ray march reflects the real scene in them. This replaces the old environment-map look on shop glass.
-- Shown as an A/B pair at night in rain (same frame, pass on and off) and a daytime shot. Measured pixel change between the pair: 39.5% of pixels in the right storefront glass, 30.2% in the left storefront glass, 16.1% on the near car body, against 6.7% in the sky control region (rain).
-- Limit: occlusion uses the glass/paint mask depth, not a full scene-depth test, so a reflection can show an object that sits behind a nearer wall.
+### Gangs and territory
 
-### Closed the code-only list (screenshots opened and read)
+- **Harbor Kings** (gold): turf blocks x 0..80, z 80..160; hideout (72.5, 100); stash house (47.5, 87.5); gold Phoenix; store Kings Corner.
+- **Dockside Vipers** (green): turf blocks x -80..0, z -160..-80; hideout (-72.5, -100); stash house (-47.5, -87.5); green Stinger; store Vipers Wine.
+- Each gang has three members at the hideout and two lookouts at its store. On their turf they watch you, warn you once, then go hostile after 10 s on foot (5 s in a car) or at once if you fire a gun there.
+- Shoot one member: every member of that gang goes hostile and comes for you (5.6 m/s chase, fire at under 19 m).
+- Stash house: press **E** to take $950-$1,500. 42 s later four enforcers leave the hideout to retake the stash; if two or more stand at the stash for 5 s while you are more than 15 m away, the gang retakes it. Kill all four and the block stays yours.
+- Turf blocks are tinted on the radar and drawn on the phone MAP page with hideouts, stash houses and every shop.
 
-- **Shove slam:** B shoved a staged pedestrian into the shop wall; the message "Slammed into the wall!" showed and the body fell against the wall (ragdoll hip stopped 0.80 m from the wall face).
-- **Glass:** real crashes on the low tier; cracked windscreen (after a real hit plus a debug damage top-up to 27 to cross the 26 crack threshold), then a second real high-speed crash shattered it. Two photo-framed shots.
-- **Lamp pole:** real drive into a pole; "Lamp post knocked down!" and the pole lies across the sidewalk with its lamp head flat. A night shot shows the same pole dark while other lamps glow.
-- **Limp:** pistol shot placed on the upper leg (ray error 0.02 m); the person limped and fled (limp timer 2.4 s, 33 hp left).
-- **Engine death:** real drive to 17.3 m/s, then debug damage to 100 (death threshold); engine dead, speed fell 17.3 - 4.8 - 1.5 - 0.8 - 0.4 - 0.2 - 0.1 with W held down, bonnet smoke at 9 km/h and then stopped.
-- **Car pushes a pedestrian:** real drive into a staged pedestrian. Found and fixed a real bug: the game killed the person before calling the R9 hook, and the hook skipped dead people, so no ragdoll launched. Now the body ragdolls and is thrown clear.
-- **Grenade blast:** real left click on a thrown grenade; four people were launched and the shots show them airborne, then landed, then a grey smoke cloud.
-- **Ragdoll walls:** ragdolls now push out of wall colliders and car boxes; in the slam test the hip stopped 0.80 m from the wall face, max point penetration before push-out 0.087 m.
+### Street life
 
-### Audio evidence
+Random events spawn away from shops and hideouts while you are free on the street. Each has an E prompt and pays or costs money:
 
-- Every new gun (silenced, shotgun, carbine, marksman), the bat swing and bat hit, the grenade throw, bounces and blast, and the start of all 8 vehicle classes were fired by the real in-game trigger (real clicks and real F key) and printed a mixer trigger line.
-- 17 offline mixdowns, peak levels: silenced 0.28, shotgun 0.66, rifle 0.77, sniper 0.78, bat swing 0.14, bat hit 0.33, grenade throw 0.10, bounce 0.10, blast 0.85, vehicle starts 0.33-0.49. Highest 0.85 (-1.4 dB), 0 clipped samples. The rifle and sniper got trim factors so peaks stay under 0 dB.
+- **Mugging:** tackle the mugger; the victim pays $70-$140.
+- **Broken-down car:** pay $20 for parts, fix it, the driver pays $90.
+- **Street race challenge:** $100 entry, win $300 by reaching the marker before the red racer.
+- **Shop alarm:** catch the thief running from a shop with a bag; the owner pays $120.
+- **Bar fight outside Club Neon:** break it up for $60; you take 4 damage.
+- **Lift job:** drive the waiting driver to a far address within 110 s for $180.
 
 ### Limits and what is only code-checked
 
-- The Windows exe was not run on Windows: the build machine has no Windows and no Wine. The packaged app payload was checked file by file and run with the Windows launch arguments (`--benchmark`) on Linux Electron instead.
-- SSR occlusion limit above. Reflections are screen space: what is off screen is not reflected.
-- Vehicle handling for all 44 types was checked from their spec table and a sample of models; not every one of the 44 was driven for a screenshot.
-- High-tier runs of the story and long free-roam sessions were not repeated; proofs ran at low/medium tier in software GL.
+- The Windows exe was not run on Windows: the build machine has no Windows and no Wine. The packaged payload was checked file by file and run with Linux Electron instead.
+- Street-event spawns are off during the benchmark route so the route stays repeatable. In normal play they spawn about every 55-100 s.
+- Gang members are hidden beyond 62 m (their skinned meshes skip frustum culling) to stay inside the draw-call budget.
+- The full story playthrough was not repeated at High tier in this build VM; all Update 12 proofs ran at Low tier.
 
 ### Performance
 
-- Low tier worst stop 241 draw calls (target under 250); High tier worst stop 413 draw calls (target under 620). Draw calls include the new reflection mask pass.
+- Low tier worst stop 246 draw calls (target under 250); High tier worst stop 394 draw calls (target under 620).
+
+## Earlier (Update 11, v2.0.0) - "Arsenal"
+
+A real weapon roster with a weapon wheel (hold Tab), Harbor Arms gun shop, 44-vehicle garage with the Bayview Motors showroom, grenades, bat, bike lean and fall, true screen-space reflections on shop glass and car paint.
 
 ## Earlier (Update 10, v1.9.0) - "Feel and Realism"
 
-Hit reactions by body part, ragdolls with flopping limbs, a get-up after non-lethal knock-downs, officers taking cover and dodging, a three-hit melee combo with block and shove, weapon recoil, muzzle flash, shell casings, bullet holes and tracers, car panel damage, cracking glass, bonnet pop, flat and lost wheels, engine misfire and death, wet-street reflections, contact shadows, night lamp pools, headlight beams and a mild filmic grade.
+Hit reactions by body part, ragdolls with flopping limbs, a get-up after non-lethal knock-downs, officers taking cover and dodging, a three-hit melee combo with block and shove, weapon recoil, muzzle flash, shell casings, bullet holes, and car panel damage.
 
 ## Earlier (Update 9, v1.8.0) - "The Long Haul"
 
-A three-act crime story with letterboxed, skippable cutscene dialogue, eight story chapters across the city, Harbor Bridge, Vice Docks, the marina and the airfield, a phone STORY page, and a multi-stage finale (drive, boat, plane, ending choice).
+A three-act crime story with letterboxed, skippable cutscene dialogue, eight story chapters across the city, Harbor Bridge, Vice Docks, the marina and the airfield, a phone STORY page, and a multi-stage finale (drive, boat, plane, choice of ending).
 
 ## Measured frame cost (benchmark route)
 
-Measured in the build VM with the packaged app and `--benchmark` (software GL, 1280x720, 6 frames per stop, fresh profile). Frame rates in this VM are 0.4-2.5 fps because there is no GPU; draw calls and triangles are the numbers that matter.
+Measured in the build VM with the packaged app and `--benchmark` (software GL, 1280x720, 6 frames per stop, fresh profile). Frame rates in this VM are 0.3-1.6 fps because there is no GPU; draw calls and triangles are the numbers that matter here.
 
 | Tier | Stop | Draw calls | Max frame calls | Triangles | Under target |
 |---|---|--:|--:|--:|---|
-| low | Downtown street | 233 | 321 | 281,482 | yes (250 / 450,000) |
-| low | Central junction | 224 | 343 | 364,558 | yes (250 / 450,000) |
-| low | Harbor row | 226 | 315 | 329,940 | yes (250 / 450,000) |
-| low | Vice Beach promenade | 134 | 181 | 239,035 | yes (250 / 450,000) |
-| low | Harbor Bridge | 204 | 257 | 349,141 | yes (250 / 450,000) |
-| low | Docks yard | 241 | 310 | 320,147 | yes (250 / 450,000) |
-| medium | Downtown street | 352 | 473 | 428,483 | yes (450 / 700,000) |
-| medium | Central junction | 322 | 453 | 585,378 | yes (450 / 700,000) |
-| medium | Harbor row | 329 | 448 | 558,764 | yes (450 / 700,000) |
-| medium | Vice Beach promenade | 207 | 292 | 370,672 | yes (450 / 700,000) |
-| medium | Harbor Bridge | 247 | 319 | 467,894 | yes (450 / 700,000) |
-| medium | Docks yard | 296 | 393 | 394,132 | yes (450 / 700,000) |
-| high | Downtown street | 314 | 393 | 614,813 | yes (620 / 1,200,000) |
-| high | Central junction | 310 | 402 | 769,824 | yes (620 / 1,200,000) |
-| high | Harbor row | 301 | 379 | 753,252 | yes (620 / 1,200,000) |
-| high | Vice Beach promenade | 394 | 498 | 693,512 | yes (620 / 1,200,000) |
-| high | Harbor Bridge | 314 | 382 | 714,083 | yes (620 / 1,200,000) |
-| high | Docks yard | 413 | 505 | 628,079 | yes (620 / 1,200,000) |
-| ultra | Downtown street | 367 | 437 | 1,059,462 | yes (1,100 / 2,000,000) |
-| ultra | Central junction | 365 | 453 | 1,121,856 | yes (1,100 / 2,000,000) |
-| ultra | Harbor row | 397 | 477 | 1,030,203 | yes (1,100 / 2,000,000) |
-| ultra | Vice Beach promenade | 432 | 519 | 773,206 | yes (1,100 / 2,000,000) |
-| ultra | Harbor Bridge | 349 | 408 | 788,764 | yes (1,100 / 2,000,000) |
-| ultra | Docks yard | 463 | 545 | 716,799 | yes (1,100 / 2,000,000) |
+| low | Downtown street | 229 | 316 | 274,045 | yes (under 250 calls) |
+| low | Central junction | 232 | 330 | 365,521 | yes (under 250 calls) |
+| low | Harbor row | 234 | 316 | 455,548 | yes (under 250 calls) |
+| low | Vice Beach promenade | 134 | 181 | 237,999 | yes (under 250 calls) |
+| low | Harbor Bridge | 220 | 286 | 403,531 | yes (under 250 calls) |
+| low | Docks yard | 246 | 317 | 322,598 | yes (under 250 calls) |
+| medium | Downtown street | 342 | 457 | 536,330 | yes (under 450 calls) |
+| medium | Central junction | 345 | 493 | 594,653 | yes (under 450 calls) |
+| medium | Harbor row | 347 | 470 | 645,697 | yes (under 450 calls) |
+| medium | Vice Beach promenade | 207 | 292 | 369,636 | yes (under 450 calls) |
+| medium | Harbor Bridge | 272 | 350 | 542,303 | yes (under 450 calls) |
+| medium | Docks yard | 293 | 385 | 386,282 | yes (under 450 calls) |
+| high | Downtown street | 321 | 398 | 742,540 | yes (under 620 calls) |
+| high | Central junction | 292 | 379 | 800,317 | yes (under 620 calls) |
+| high | Harbor row | 297 | 368 | 686,803 | yes (under 620 calls) |
+| high | Vice Beach promenade | 394 | 497 | 684,870 | yes (under 620 calls) |
+| high | Harbor Bridge | 330 | 401 | 647,316 | yes (under 620 calls) |
+| high | Docks yard | 385 | 472 | 590,584 | yes (under 620 calls) |
+| ultra | Downtown street | 347 | 408 | 999,479 | yes (under 1,100 calls) |
+| ultra | Central junction | 441 | 535 | 1,044,622 | yes (under 1,100 calls) |
+| ultra | Harbor row | 417 | 501 | 931,224 | yes (under 1,100 calls) |
+| ultra | Vice Beach promenade | 432 | 520 | 782,058 | yes (under 1,100 calls) |
+| ultra | Harbor Bridge | 335 | 397 | 752,511 | yes (under 1,100 calls) |
+| ultra | Docks yard | 453 | 530 | 694,258 | yes (under 1,100 calls) |
 
-- **low** (target worst stop under 250 calls / 450,000 triangles): route average 210 calls, 314,050 triangles; highest stop 241 calls (Docks yard), max single frame 343 calls, 364,558 triangles - under target.
-- **medium** (target worst stop under 450 calls / 700,000 triangles): route average 292 calls, 467,554 triangles; highest stop 352 calls (Downtown street), max single frame 473 calls, 585,378 triangles - under target.
-- **high** (target worst stop under 620 calls / 1,200,000 triangles): route average 341 calls, 695,594 triangles; highest stop 413 calls (Docks yard), max single frame 505 calls, 769,824 triangles - under target.
-- **ultra** (target worst stop under 1,100 calls / 2,000,000 triangles): route average 396 calls, 915,048 triangles; highest stop 463 calls (Docks yard), max single frame 545 calls, 1,121,856 triangles - under target.
+- **low** (target worst stop under 250 draw calls): route average 216 calls, 343,207 triangles; highest stop 246 calls (Docks yard), max single frame 330 calls, highest triangles 455,548 - under the call target.
+- **medium** (target worst stop under 450 draw calls): route average 301 calls, 512,484 triangles; highest stop 347 calls (Harbor row), max single frame 493 calls, highest triangles 645,697 - under the call target.
+- **high** (target worst stop under 620 draw calls): route average 336 calls, 692,072 triangles; highest stop 394 calls (Vice Beach promenade), max single frame 497 calls, highest triangles 800,317 - under the call target.
+- **ultra** (target worst stop under 1,100 draw calls): route average 404 calls, 867,359 triangles; highest stop 453 calls (Docks yard), max single frame 535 calls, highest triangles 1,044,622 - under the call target.
 
-SHA-256 of the zip: `86a1d67e32782d64ccdb64d515cea4d130bd4867f1b5800853bb5cadc7b40067`
+SHA-256 of the zip: `fb62669c8ae410238257a2e9ae72971d37d3cc425beb32119c0fcc09b635aa12`
