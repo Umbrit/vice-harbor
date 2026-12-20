@@ -1,10 +1,10 @@
 # Vice Harbor - Windows Desktop App
 
-Update 10 (v1.9.0), "Feel and Realism", is the current build.
+Update 11 (v2.0.0), "Arsenal", is the current build.
 
 - **Download page:** https://vice-harbor-75dm0r.freebuff.site/download/
-- **Direct zip (218,549,321 bytes / 208.4 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
-- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v1.9.0
+- **Direct zip (218,576,045 bytes / 208.5 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
+- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v2.0.0
 
 ## How to run
 
@@ -16,54 +16,67 @@ Update 10 (v1.9.0), "Feel and Realism", is the current build.
 
 No installer is needed. Saves and audio settings are stored on your PC. If Windows SmartScreen shows a warning, click **More info**, then **Run anyway**.
 
-## New in Update 10 (v1.9.0) - "Feel and Realism"
+## New in Update 11 (v2.0.0) - "Arsenal"
 
-No new districts and no new story chapters. This round is about how bodies, bullets, cars and light behave.
+No new districts and no new story chapters. This round adds a real weapon roster, a real vehicle garage, and closes the list of items that were only code-checked in Update 10.
 
-### Bodies and combat
+### Weapons and tools
 
-- **Hit reactions by body part:** head, torso, arm and leg hits each react differently. A head hit is lethal (x4 damage), torso hits are normal, arm hits (x0.45) and leg hits (x0.5) wound and leave the person limping or holding the arm.
-- **Ragdolls:** deaths and heavy impacts drop the body into a ragdoll with real weight: the hips carry momentum, the body tumbles, and the limbs flop on springs and settle into a sprawl. Bodies stay down and then fade out.
-- **Get-up:** non-lethal knock-downs (the melee hook, a shove slam, a car clip) put the body in the same ragdoll, then the person pushes up and stands again.
-- **Officers in a firefight:** foot officers take cover behind stopped cars when the heat is on, crouch and lean out to fire, dodge sideways when you shoot at them, and flinch when hit.
-- **Melee:** **Q** throws a three-hit combo (jab, cross, hook; chain the presses within about a second). The hook knocks down. Hold **Z** to block (non-fire damage cut to a fifth, with a block counter). **B** shoves: if there is a wall or a car within reach behind the target, the body slams into it for extra damage.
-- **Weapon feel:** recoil kicks the camera and the gun, a muzzle flash lights the scene around you, shell casings eject and stay on the ground, bullet holes stay on walls, cars and the ground, tracers mark each shot, each of the five guns has its own sound and rate of fire, and **R** reloads with the magazine dropping out and a fresh one going in.
+- **Nine entries, each with its own model silhouette, sound, fire rate, recoil, magazine, damage and reload:** Harbor P9 (starter), Harbor .45, Whisper .22 Silenced, Stinger SMG (full auto), Tidewater Pump Shotgun (8 pellets), Harbor Rifle (full auto), Longshore Sniper (95 damage, 4x scope on right click), Grenades (thrown, 3 per pack) and the Ball Bat (melee swing that knocks a body off its feet).
+- **Weapon wheel:** hold **Tab**, move the mouse to a slot, release **Tab** to equip. It pauses fire while open.
+- **Suppressor noise:** each weapon has its own noise radius. The silenced pistol (5 m) does not alert people 40 m away; the shotgun (58 m) does. Logged in the probe: silenced shot with 18 people within 40 m, 0 alerted; shotgun with 19 people within 40 m, 19 alerted.
+- **Gun shop in the city:** the Harbor Arms counter now sells the whole roster (plus ammo and armor) with each weapon's damage, magazine and noise.
+- **Grenades:** a real throw arc, bounces off the ground, cars and walls, a blast light, fireball and a rising smoke cloud, then a push on nearby bodies (ragdoll launch) and cars (damage and shove).
+- **Pickups:** 12 pickups sit in the world (bat, grenades, shotgun, silenced pistol, SMG, rifle, sniper, armor, ammo) and are collected by walking over them.
 
-### Car damage and driving feel
+### Vehicles
 
-- **Parts fail one by one:** side hits crumple the panels, glass cracks before it shatters, the bonnet pops and smokes, a tyre blows flat (rim sparks and drag) and at speed a wheel can come off and roll away, and the engine misfires and dies after enough damage.
-- **Impacts show:** hitting a person pushes the car and jolts the camera; hitting a lamp pole knocks the pole down and puts out its light.
-- **Driving feel:** smoother steering at low speed, weight transfer in turns, tyre smoke on hard cornering, and a handbrake slide that stays controllable.
+- **44 vehicle types:** 8 sports, 9 sedans, 5 vans, 6 trucks, 3 buses, 6 bikes, 4 boats, 3 planes. Each entry has its own weight, top speed, grip, handling and braking, and the showroom lists them. Vans and buses use new body shapes built for this round.
+- **Bikes:** lean with steering into a turn (more at speed) and fall over when hit hard, throwing the rider.
+- **Trucks and buses:** heavy and slow to stop (brake feel per class).
+- **Bayview Motors:** a showroom at the garage. Walk up, press **E**, click **Buy**. The car is delivered outside and kept in your save (cash first, then bank). Tuning still works on any car.
+- **Parked variety:** parked cars now vary in model, colour, wear and lights on or off (21 of the parked cars were changed on load in the test run: 13 worn, 7 dark).
 
-### Light and look
+### True screen-space reflections on glass and car paint
 
-- **Wet streets:** screen-space reflections on wet roads (the scene, lamps and neon reflect in the rain).
-- **Contact shadows** under cars and people.
-- **Night lighting:** warm street lamps with pools of light, headlight beams on the road, neon glow on rain.
-- **Tone:** a mild filmic tone curve, mild motion blur on fast turns, and less plastic-looking people and props.
+- A mask pass tags storefront glass and car paint and a screen-space ray march reflects the real scene in them. This replaces the old environment-map look on shop glass.
+- Shown as an A/B pair at night in rain (same frame, pass on and off) and a daytime shot. Measured pixel change between the pair: 39.5% of pixels in the right storefront glass, 30.2% in the left storefront glass, 16.1% on the near car body, against 6.7% in the sky control region (rain).
+- Limit: occlusion uses the glass/paint mask depth, not a full scene-depth test, so a reflection can show an object that sits behind a nearer wall.
 
-### Proved in screenshots (not just code)
+### Closed the code-only list (screenshots opened and read)
 
-- A head-shot ragdoll in mid-fall, shot with a real mouse click.
-- A crowded night street in rain with wet reflections and lamp pools.
-- A car with a blown tyre, popped bonnet and smoke after a real drive and crash.
-- Bullet holes and shell casings after real mouse shots and a real reload.
-- A melee hook knockout with the get-up logged afterwards.
+- **Shove slam:** B shoved a staged pedestrian into the shop wall; the message "Slammed into the wall!" showed and the body fell against the wall (ragdoll hip stopped 0.80 m from the wall face).
+- **Glass:** real crashes on the low tier; cracked windscreen (after a real hit plus a debug damage top-up to 27 to cross the 26 crack threshold), then a second real high-speed crash shattered it. Two photo-framed shots.
+- **Lamp pole:** real drive into a pole; "Lamp post knocked down!" and the pole lies across the sidewalk with its lamp head flat. A night shot shows the same pole dark while other lamps glow.
+- **Limp:** pistol shot placed on the upper leg (ray error 0.02 m); the person limped and fled (limp timer 2.4 s, 33 hp left).
+- **Engine death:** real drive to 17.3 m/s, then debug damage to 100 (death threshold); engine dead, speed fell 17.3 - 4.8 - 1.5 - 0.8 - 0.4 - 0.2 - 0.1 with W held down, bonnet smoke at 9 km/h and then stopped.
+- **Car pushes a pedestrian:** real drive into a staged pedestrian. Found and fixed a real bug: the game killed the person before calling the R9 hook, and the hook skipped dead people, so no ragdoll launched. Now the body ragdolls and is thrown clear.
+- **Grenade blast:** real left click on a thrown grenade; four people were launched and the shots show them airborne, then landed, then a grey smoke cloud.
+- **Ragdoll walls:** ragdolls now push out of wall colliders and car boxes; in the slam test the hip stopped 0.80 m from the wall face, max point penetration before push-out 0.087 m.
+
+### Audio evidence
+
+- Every new gun (silenced, shotgun, carbine, marksman), the bat swing and bat hit, the grenade throw, bounces and blast, and the start of all 8 vehicle classes were fired by the real in-game trigger (real clicks and real F key) and printed a mixer trigger line.
+- 17 offline mixdowns, peak levels: silenced 0.28, shotgun 0.66, rifle 0.77, sniper 0.78, bat swing 0.14, bat hit 0.33, grenade throw 0.10, bounce 0.10, blast 0.85, vehicle starts 0.33-0.49. Highest 0.85 (-1.4 dB), 0 clipped samples. The rifle and sniper got trim factors so peaks stay under 0 dB.
 
 ### Limits and what is only code-checked
 
-- Glass reflections use the environment map, not true screen-space reflections; the screen-space pass runs on wet streets.
 - The Windows exe was not run on Windows: the build machine has no Windows and no Wine. The packaged app payload was checked file by file and run with the Windows launch arguments (`--benchmark`) on Linux Electron instead.
-- Ragdolls are a rigid hip body with spring-driven limbs, not a full multi-body physics engine.
+- SSR occlusion limit above. Reflections are screen space: what is off screen is not reflected.
+- Vehicle handling for all 44 types was checked from their spec table and a sample of models; not every one of the 44 was driven for a screenshot.
 - High-tier runs of the story and long free-roam sessions were not repeated; proofs ran at low/medium tier in software GL.
 
 ### Performance
 
-- Low tier worst stop 240 draw calls (target under 250); High tier worst stop 396 draw calls (target under 620).
+- Low tier worst stop 241 draw calls (target under 250); High tier worst stop 413 draw calls (target under 620). Draw calls include the new reflection mask pass.
+
+## Earlier (Update 10, v1.9.0) - "Feel and Realism"
+
+Hit reactions by body part, ragdolls with flopping limbs, a get-up after non-lethal knock-downs, officers taking cover and dodging, a three-hit melee combo with block and shove, weapon recoil, muzzle flash, shell casings, bullet holes and tracers, car panel damage, cracking glass, bonnet pop, flat and lost wheels, engine misfire and death, wet-street reflections, contact shadows, night lamp pools, headlight beams and a mild filmic grade.
 
 ## Earlier (Update 9, v1.8.0) - "The Long Haul"
 
-A three-act crime story with letterboxed, skippable cutscene dialogue, eight story chapters across the city, Harbor Bridge, Vice Docks, the marina and the airfield, a phone STORY page, and a multi-stage finale (drive, boat, plane, ending choice). Update 8 added police chases with boxing cars, roadblocks, spikes, helicopter and foot officers, the VCPD boat, living traffic, storms and lightning, enterable interiors and the Bridge Run, Pilot Shuttle and Night Haul jobs.
+A three-act crime story with letterboxed, skippable cutscene dialogue, eight story chapters across the city, Harbor Bridge, Vice Docks, the marina and the airfield, a phone STORY page, and a multi-stage finale (drive, boat, plane, ending choice).
 
 ## Measured frame cost (benchmark route)
 
@@ -71,34 +84,34 @@ Measured in the build VM with the packaged app and `--benchmark` (software GL, 1
 
 | Tier | Stop | Draw calls | Max frame calls | Triangles | Under target |
 |---|---|--:|--:|--:|---|
-| low | Downtown street | 219 | 308 | 278,735 | yes (250 / 450,000) |
-| low | Central junction | 208 | 305 | 297,554 | yes (250 / 450,000) |
-| low | Harbor row | 214 | 295 | 290,699 | yes (250 / 450,000) |
-| low | Vice Beach promenade | 129 | 176 | 218,142 | yes (250 / 450,000) |
-| low | Harbor Bridge | 204 | 258 | 357,121 | yes (250 / 450,000) |
-| low | Docks yard | 240 | 309 | 319,258 | yes (250 / 450,000) |
-| medium | Downtown street | 329 | 452 | 429,782 | yes (450 / 700,000) |
-| medium | Central junction | 266 | 390 | 387,841 | yes (450 / 700,000) |
-| medium | Harbor row | 298 | 411 | 476,868 | yes (450 / 700,000) |
-| medium | Vice Beach promenade | 202 | 287 | 349,779 | yes (450 / 700,000) |
-| medium | Harbor Bridge | 262 | 337 | 440,735 | yes (450 / 700,000) |
-| medium | Docks yard | 298 | 396 | 382,147 | yes (450 / 700,000) |
-| high | Downtown street | 310 | 395 | 617,128 | yes (620 / 1,200,000) |
-| high | Central junction | 284 | 369 | 635,970 | yes (620 / 1,200,000) |
-| high | Harbor row | 297 | 378 | 742,164 | yes (620 / 1,200,000) |
-| high | Vice Beach promenade | 388 | 491 | 664,185 | yes (620 / 1,200,000) |
-| high | Harbor Bridge | 328 | 403 | 660,028 | yes (620 / 1,200,000) |
-| high | Docks yard | 396 | 482 | 586,556 | yes (620 / 1,200,000) |
-| ultra | Downtown street | 328 | 395 | 757,245 | yes (1,100 / 2,000,000) |
-| ultra | Central junction | 354 | 442 | 926,868 | yes (1,100 / 2,000,000) |
-| ultra | Harbor row | 394 | 482 | 995,215 | yes (1,100 / 2,000,000) |
-| ultra | Vice Beach promenade | 427 | 516 | 759,813 | yes (1,100 / 2,000,000) |
-| ultra | Harbor Bridge | 332 | 392 | 735,237 | yes (1,100 / 2,000,000) |
-| ultra | Docks yard | 459 | 541 | 695,798 | yes (1,100 / 2,000,000) |
+| low | Downtown street | 233 | 321 | 281,482 | yes (250 / 450,000) |
+| low | Central junction | 224 | 343 | 364,558 | yes (250 / 450,000) |
+| low | Harbor row | 226 | 315 | 329,940 | yes (250 / 450,000) |
+| low | Vice Beach promenade | 134 | 181 | 239,035 | yes (250 / 450,000) |
+| low | Harbor Bridge | 204 | 257 | 349,141 | yes (250 / 450,000) |
+| low | Docks yard | 241 | 310 | 320,147 | yes (250 / 450,000) |
+| medium | Downtown street | 352 | 473 | 428,483 | yes (450 / 700,000) |
+| medium | Central junction | 322 | 453 | 585,378 | yes (450 / 700,000) |
+| medium | Harbor row | 329 | 448 | 558,764 | yes (450 / 700,000) |
+| medium | Vice Beach promenade | 207 | 292 | 370,672 | yes (450 / 700,000) |
+| medium | Harbor Bridge | 247 | 319 | 467,894 | yes (450 / 700,000) |
+| medium | Docks yard | 296 | 393 | 394,132 | yes (450 / 700,000) |
+| high | Downtown street | 314 | 393 | 614,813 | yes (620 / 1,200,000) |
+| high | Central junction | 310 | 402 | 769,824 | yes (620 / 1,200,000) |
+| high | Harbor row | 301 | 379 | 753,252 | yes (620 / 1,200,000) |
+| high | Vice Beach promenade | 394 | 498 | 693,512 | yes (620 / 1,200,000) |
+| high | Harbor Bridge | 314 | 382 | 714,083 | yes (620 / 1,200,000) |
+| high | Docks yard | 413 | 505 | 628,079 | yes (620 / 1,200,000) |
+| ultra | Downtown street | 367 | 437 | 1,059,462 | yes (1,100 / 2,000,000) |
+| ultra | Central junction | 365 | 453 | 1,121,856 | yes (1,100 / 2,000,000) |
+| ultra | Harbor row | 397 | 477 | 1,030,203 | yes (1,100 / 2,000,000) |
+| ultra | Vice Beach promenade | 432 | 519 | 773,206 | yes (1,100 / 2,000,000) |
+| ultra | Harbor Bridge | 349 | 408 | 788,764 | yes (1,100 / 2,000,000) |
+| ultra | Docks yard | 463 | 545 | 716,799 | yes (1,100 / 2,000,000) |
 
-- **low** (target worst stop under 250 calls / 450,000 triangles): route average 202 calls, 293,584 triangles; highest stop 240 calls (Docks yard), max single frame 309 calls, 357,121 triangles - under target.
-- **medium** (target worst stop under 450 calls / 700,000 triangles): route average 276 calls, 411,192 triangles; highest stop 329 calls (Downtown street), max single frame 452 calls, 476,868 triangles - under target.
-- **high** (target worst stop under 620 calls / 1,200,000 triangles): route average 334 calls, 651,005 triangles; highest stop 396 calls (Docks yard), max single frame 491 calls, 742,164 triangles - under target.
-- **ultra** (target worst stop under 1,100 calls / 2,000,000 triangles): route average 382 calls, 811,696 triangles; highest stop 459 calls (Docks yard), max single frame 541 calls, 995,215 triangles - under target.
+- **low** (target worst stop under 250 calls / 450,000 triangles): route average 210 calls, 314,050 triangles; highest stop 241 calls (Docks yard), max single frame 343 calls, 364,558 triangles - under target.
+- **medium** (target worst stop under 450 calls / 700,000 triangles): route average 292 calls, 467,554 triangles; highest stop 352 calls (Downtown street), max single frame 473 calls, 585,378 triangles - under target.
+- **high** (target worst stop under 620 calls / 1,200,000 triangles): route average 341 calls, 695,594 triangles; highest stop 413 calls (Docks yard), max single frame 505 calls, 769,824 triangles - under target.
+- **ultra** (target worst stop under 1,100 calls / 2,000,000 triangles): route average 396 calls, 915,048 triangles; highest stop 463 calls (Docks yard), max single frame 545 calls, 1,121,856 triangles - under target.
 
-SHA-256 of the zip: `d3f3d512c2b03a12a7e41be8cf3d79c8aa7a37c5dd2929bc43e46b018040e20d`
+SHA-256 of the zip: `86a1d67e32782d64ccdb64d515cea4d130bd4867f1b5800853bb5cadc7b40067`
