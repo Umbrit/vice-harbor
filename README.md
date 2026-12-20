@@ -5,7 +5,7 @@ Update 4 (v1.3.0), "Wanted and Real Handling", is the current build.
 Download the portable Windows x64 app:
 
 - **Download page:** https://vice-harbor-75dm0r.freebuff.site/download/
-- **Direct zip (218,365,707 bytes / 208.3 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
+- **Direct zip (218,365,776 bytes / 208.3 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
 - **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v1.3.0
 
 ## How to run
@@ -21,8 +21,8 @@ No installer is needed. Saves are stored automatically on your PC. If Windows Sm
 
 - Wanted system 0-5 stars with a wanted bar, search timer, red search circle on the minimap, escalating police (patrols, roadblocks, chopper, unmarked fast cars, heavy units), foot officers, busted and wasted penalty cards.
 - Real car feel: weight, body roll, wheel spin, tyre squeal, dust, Space handbrake slide, dents, smashed glass, broken lights, popped bonnet, smoke, fire and a dead engine.
-- Boats plane and slide; helicopter rotor sound and rotor shadow.
+- Boats plane and slide; helicopter rotor sound and rotor shadow; you can look up far enough in third person to see the chopper.
 - Clean sedan doors and panels, all four doors open, finished engine bay, rounded 3D low-poly pedestrians at mid and far distance, softer turquoise-to-deep-blue water.
 - New keys: **Space** handbrake, **X** change your look when hidden.
 
-SHA-256 of the zip: `bb9fc4ee21e61665e23eb3f1a70fe2fd58938cdb7a5393753d79adcc355b8ee2`
+SHA-256 of the zip: `111a15c6289acdd3a7655dbe7ccc808e08378e807a769891c3f6d81461ac1ce2`
