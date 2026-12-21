@@ -1,10 +1,12 @@
 # Vice Harbor - Windows Desktop App
 
-Update 12 (v2.1.0), "Living City", is the current build.
+Update 13 (v2.2.0), "A New Day on the Coast", is the current build.
 
 - **Download page:** https://vice-harbor-75dm0r.freebuff.site/download/
-- **Direct zip (218,604,658 bytes / 208.5 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
-- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v2.1.0
+- **Gameplay video (low tier, one take, 504.4 s, 1280x720):** https://vice-harbor-75dm0r.freebuff.site/shot13-gameplay.mp4 (also in this repo: `shots/shot13-gameplay.mp4`)
+- **Direct zip (218,623,255 bytes / 208.5 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
+- **SHA-256 of the zip:** `09d831dd97fe443e9b5f620b492bf2286f0ea00fbc85700e5108186bff9fcbbf`
+- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v2.2.0
 
 ## How to run
 
@@ -12,65 +14,120 @@ Update 12 (v2.1.0), "Living City", is the current build.
 2. Double-click `ViceHarbor.exe`.
 3. Click **Click to play** on the title screen. Press **F11** to toggle fullscreen.
 4. Optional: `ViceHarbor.exe --debug` keeps the performance readout (fps, ms, draw calls, triangles, quality tier) on. It can also be switched on in the pause menu (Esc) under Performance overlay.
-5. Optional: `ViceHarbor.exe --benchmark` runs the fixed benchmark route (six stops - four city stops plus Harbor Bridge and Docks yard - at low, medium, high and ultra) and saves `ViceHarbor-benchmark.json` to your Documents folder.
+5. Optional: `ViceHarbor.exe --benchmark` runs the fixed benchmark route (six outside stops plus 20 interiors at low, medium, high and ultra) and saves `ViceHarbor-benchmark.json` to your Documents folder.
 
 No installer is needed. Saves and audio settings are stored on your PC. If Windows SmartScreen shows a warning, click **More info**, then **Run anyway**.
 
-## New in Update 12 (v2.1.0) - "Living City"
+## New in Update 13 (v2.2.0) - "A New Day on the Coast"
 
-No new districts and no new story chapters. This round makes the city a place you can walk into, rob, join a turf war in, and meet on the street.
+No new districts and no new story chapters. This update is about how the game looks, moves and sounds on screen, plus the interior draw-call budget.
 
-### Shops you can walk into
+### Gameplay video
 
-Seven new shops plus two gang-run stores. Each has a clerk behind a counter, shelves or hangers, a till screen that shows its cash, a door sign, and an automatic door that slides open as you approach. Walk in through the door or press **E** at it; press **E** at the counter to open the shop panel and click **Buy**.
+`shots/shot13-gameplay.mp4` is one continuous take at the Low tier with real keyboard and mouse input, captured with the game window grabber (504.4 s, 1280x720, 761 pushed frames, median frame gap 814 ms). It shows: the title card; the sidewalk outside Apartment 4B just north of the crosswalk; walking to the car and getting in (F); driving north in the right lane; a 3-star police chase; the roadblock ahead on the road with two cruisers across it; getting out (F); the weapon wheel (hold Tab) with the Stinger SMG chosen with 2; aiming with the right mouse button and firing with the left; a reload (R); more fire; driving on to Tidewater Fuel; walking in through the door with W; aiming at the clerk and left-clicking; the alarm and the bag ($700); walking out; driving back south; walking to Marta; and the three opening lines of the Quiet Money chapter in the new camera shots - over the shoulder, two-shot, and the dolly push-in with the player's jaw moving on the YOU line. Debug helpers used for the take: the SMG was added to the inventory; the wanted level was set to 3 for the chase and cleared after the shoot-out; the camera yaw was set; the start position and the car were placed; the car was moved once to the kerb by the shop door (bringCar), turned round with warpCar after a short 3-point turn with keys, and warped 26 m past the roadblock when it was stuck (warpCar); health was reset during the shoot-out; the three dialogue lines were started with r8.say() instead of the phone call.
 
-- **Palm & Thread** (clothes, 47.5, 20): 8 outfits ($40-$200). Buying an outfit changes the player model's top, trousers and shoes. Owned outfits can be put on again for free.
-- **Clipper & Co** (barber, -7.5, -20): 5 haircuts ($40-$90): Clean Shave, Buzz Cut, Mohawk, Long Hair, Big Curls. Each one hides the base hair and adds a new hair mesh to the character's Head bone.
-- **Quick-Stop 24/7** (-47.5, 60) and **Harbor Spirits** (-47.5, -20): snacks, drinks, first aid, liquor; every item heals a set amount.
-- **Buoy Burgers** (fast food, 47.5, -60): burger, double, fries, shake, family meal; food heals.
-- **Bay Pawn & Loan** (-7.5, -100): sells your stolen goods for $55 each from the pawnbroker's till.
-- **Tidewater Fuel** (forecourt, 7.5, 140): repairs your showroom cars ($80) and sells coffee and a protein bar.
-- **Kings Corner** (72.5, 140) and **Vipers Wine** (-72.5, -140): gang-run stores.
-- Cash is used first, then the bank, like the other shops. Every purchase, till change, owned outfit and haircut is saved in `career.r11` and kept across restarts.
+### Hands, faces and cloth
 
-### Robberies
+- **Face kit:** the player and the five named speakers get a nose (bridge, tip, nostrils), ears, hooded upper eyelids with lower lid rims, and a mouth rig: dark cavity, upper and lower teeth, lips, and a chin/jaw group that rotates open. Other pedestrians get the nose, ears and lips merged into their body mesh (no extra draw call).
+- **Blink and talk:** the player blinks every 2-5 s (eyelids close about 0.5 rad and open again). While a dialogue line spoken by YOU is on screen, the jaw opens and closes with the syllable rhythm of the line.
+- **Hands:** the player gets a palm, four fingers of three segments each, and a thumb on each hand. They sit on the Hand_L and Hand_R bones and are visible in the aim pose (both hands forward on the weapon).
+- **Coats and skirts:** the player wears a tan coat (back panel, two front panels, lapels) on the chest bone. Male pedestrians and speakers wear coats, women wear pleated skirts that flare from the waist to the hem. A vertex shader waves the hem with time and a wind value (calm 0.28, gusts up to 0.60, more in rain). Coats and skirts show within 15 m of the camera and are hidden indoors to save draw calls.
+- **Smoother movement:** walk and run clips blend by speed (with stride), the body turns toward the move direction at a capped rate instead of snapping, crouch height eases, and pose bones (aim, umbrella, phone, flinch) ease back into the locomotion clip when released.
 
-- Inside a shop, aim at the clerk and left-click. The clerk raises both arms and fills a bag on the counter.
-- After 1 s the alarm rings: red beacon, 2 stars, two officers come to the shop street address.
-- When the bag is full, walk out and lose the stars (leave the area). When the stars clear, you get the till cash and stolen items for the pawn shop. The till is then left at $35 and the shop is marked robbed.
-- Fail: leave before the bag is full, or get cuffed. A busted robbery pays nothing, the bag is gone, and the normal fine is charged.
-- Gang stores (Kings Corner, Vipers Wine) fight back: the clerk fires at you across the counter, the alarm starts at once, 1 star goes up and the whole gang goes hostile.
+### Dialogue cameras, title card, splash
 
-### Gangs and territory
+- Each dialogue line uses one of three cameras in turn: over the shoulder of the listener toward the speaker, a two-shot from the side, or a slow dolly that pushes in from 3.05 m to 1.60 m. The player turns to the speaker and the nearest speaker turns to the player.
+- A title card ("VICE HARBOR / UPDATE 13 / A NEW DAY ON THE COAST") shows for 2.65 s the first time you press Click to play.
+- A loading splash covers the first load and fades out when the world is ready.
 
-- **Harbor Kings** (gold): turf blocks x 0..80, z 80..160; hideout (72.5, 100); stash house (47.5, 87.5); gold Phoenix; store Kings Corner.
-- **Dockside Vipers** (green): turf blocks x -80..0, z -160..-80; hideout (-72.5, -100); stash house (-47.5, -87.5); green Stinger; store Vipers Wine.
-- Each gang has three members at the hideout and two lookouts at its store. On their turf they watch you, warn you once, then go hostile after 10 s on foot (5 s in a car) or at once if you fire a gun there.
-- Shoot one member: every member of that gang goes hostile and comes for you (5.6 m/s chase, fire at under 19 m).
-- Stash house: press **E** to take $950-$1,500. 42 s later four enforcers leave the hideout to retake the stash; if two or more stand at the stash for 5 s while you are more than 15 m away, the gang retakes it. Kill all four and the block stays yours.
-- Turf blocks are tinted on the radar and drawn on the phone MAP page with hideouts, stash houses and every shop.
+### Water and sky
 
-### Street life
+- **Waves:** the bay and the sea use a 1400 x 1700 m grid with four crossing swell trains (wavelengths 0.085, 0.060, 0.030, 0.014 in wave units). The slope of the swell tilts the shading normal, so the light moves across the wave faces. The marina basin stays calmer.
+- **Foam and wakes:** foam is stronger along shores and quays. Up to eight hulls leave a wake: two V arms, a churned trail and bow foam. The player's boat is forced into wake slot 0 so it always has a wake.
+- **Sun glint:** a tight sparkle plus a broad sheen where the sun reflects off the water.
+- **Sky:** sunrise (peach/pink horizon) and sunset (amber/violet horizon) use separate colour ramps. At night, two layers of stars twinkle above a faint milky band.
 
-Random events spawn away from shops and hideouts while you are free on the street. Each has an E prompt and pays or costs money:
+### Interiors and performance
 
-- **Mugging:** tackle the mugger; the victim pays $70-$140.
-- **Broken-down car:** pay $20 for parts, fix it, the driver pays $90.
-- **Street race challenge:** $100 entry, win $300 by reaching the marker before the red racer.
-- **Shop alarm:** catch the thief running from a shop with a bag; the owner pays $120.
-- **Bar fight outside Club Neon:** break it up for $60; you take 4 damage.
-- **Lift job:** drive the waiting driver to a far address within 110 s for $180.
+- **Interior merge:** every interior room merges its static direct-child meshes by material into one mesh per material. The benchmark now enters 20 rooms (11 base rooms plus the 9 shop interiors of Update 12) at every tier and records draw calls, triangles and frame time for each.
+- **Result:** interior worst case 75 draw calls at Low and 93 at High (the same rooms measured 133-229 before this update). Every interior is under the 200-call budget on every tier.
+- **Outside:** Low tier worst stop 246 draw calls (Docks yard; target under 250), High tier worst stop 402 (Vice Beach promenade; target under 620).
+- **Low-tier LOD changes made for this budget:** roof, roof-detail and roof-tank chunks are merged into one mesh per material; rigged pedestrians switch to their one-call impostor beyond 15 m (was 22 m); coats and skirts show within 15 m; far-side named residents show within 12 m (was 20 m); dock workers show within 14 m (was 24 m).
+
+### Measured frame cost (benchmark route)
+
+Measured in the build VM with the packaged app and `--benchmark` (software GL, 1280x720, 6 frames per stop, fresh profile). Frame rates in this VM are 0.4-2.5 fps because there is no GPU; draw calls and triangles are the numbers that matter here.
+
+#### Outside stops
+
+| Tier | Stop | Draw calls | Max frame calls | Triangles | Under budget |
+|---|---|--:|--:|--:|---|
+| low | Downtown street | 221 | 305 | 318,544 | yes (under 250) |
+| low | Central junction | 201 | 295 | 320,970 | yes (under 250) |
+| low | Harbor row | 220 | 300 | 451,713 | yes (under 250) |
+| low | Vice Beach promenade | 145 | 195 | 293,223 | yes (under 250) |
+| low | Harbor Bridge | 223 | 278 | 478,515 | yes (under 250) |
+| low | Docks yard | 246 | 311 | 360,155 | yes (under 250) |
+| medium | Downtown street | 343 | 451 | 550,638 | yes (under 450) |
+| medium | Central junction | 290 | 409 | 573,498 | yes (under 450) |
+| medium | Harbor row | 352 | 476 | 632,734 | yes (under 450) |
+| medium | Vice Beach promenade | 218 | 303 | 424,535 | yes (under 450) |
+| medium | Harbor Bridge | 262 | 343 | 502,669 | yes (under 450) |
+| medium | Docks yard | 310 | 409 | 434,262 | yes (under 450) |
+| high | Downtown street | 334 | 412 | 686,216 | yes (under 620) |
+| high | Central junction | 319 | 408 | 786,647 | yes (under 620) |
+| high | Harbor row | 293 | 362 | 619,180 | yes (under 620) |
+| high | Vice Beach promenade | 402 | 504 | 735,226 | yes (under 620) |
+| high | Harbor Bridge | 317 | 390 | 714,166 | yes (under 620) |
+| high | Docks yard | 398 | 482 | 644,224 | yes (under 620) |
+| ultra | Downtown street | 430 | 516 | 1,019,675 | yes (under 1100) |
+| ultra | Central junction | 389 | 474 | 1,064,711 | yes (under 1100) |
+| ultra | Harbor row | 400 | 478 | 1,001,330 | yes (under 1100) |
+| ultra | Vice Beach promenade | 440 | 527 | 821,490 | yes (under 1100) |
+| ultra | Harbor Bridge | 332 | 408 | 732,018 | yes (under 1100) |
+| ultra | Docks yard | 498 | 593 | 810,329 | yes (under 1100) |
+
+- **low** outside (budget: worst stop under 250 draw calls): route average 209; worst stop 246 (Docks yard); max single frame 311. Interiors (budget: worst under 200): 20 rooms, worst 75 (Int. Club Neon), average 55, max single frame 75.
+- **medium** outside (budget: worst stop under 450 draw calls): route average 296; worst stop 352 (Harbor row); max single frame 476. Interiors (budget: worst under 200): 20 rooms, worst 89 (Int. Club Neon), average 69, max single frame 89.
+- **high** outside (budget: worst stop under 620 draw calls): route average 344; worst stop 402 (Vice Beach promenade); max single frame 504. Interiors (budget: worst under 200): 20 rooms, worst 93 (Int. Club Neon), average 73, max single frame 93.
+- **ultra** outside (budget: worst stop under 1,100 draw calls): route average 415; worst stop 498 (Docks yard); max single frame 593. Interiors (budget: worst under 200): 20 rooms, worst 93 (Int. Club Neon), average 73, max single frame 93.
+
+#### Interiors (20 rooms, draw calls)
+
+| Interior | Low | Medium | High | Ultra | Budget |
+|---|---:|--:|--:|--:|---|
+| Int. Apartment 4B | 55 | 69 | 73 | 73 | under 200 |
+| Int. Harbor Arms | 46 | 60 | 64 | 64 | under 200 |
+| Int. Threads | 42 | 56 | 60 | 60 | under 200 |
+| Int. Club Neon | 75 | 89 | 93 | 93 | under 200 |
+| Int. Harbor Bank | 50 | 64 | 68 | 68 | under 200 |
+| Int. Pier 9 Marine | 59 | 73 | 77 | 77 | under 200 |
+| Int. Quay Diner | 47 | 61 | 65 | 65 | under 200 |
+| Int. Rusty Anchor | 75 | 89 | 93 | 93 | under 200 |
+| Int. Quayside Garage | 55 | 69 | 73 | 73 | under 200 |
+| Int. Warehouse Office | 59 | 73 | 77 | 77 | under 200 |
+| Int. Harbor Lofts 2B | 70 | 84 | 88 | 88 | under 200 |
+| Int. Palm & Thread | 52 | 66 | 70 | 70 | under 200 |
+| Int. Clipper & Co | 53 | 67 | 71 | 71 | under 200 |
+| Int. Quick-Stop 24/7 | 53 | 67 | 71 | 71 | under 200 |
+| Int. Harbor Spirits | 50 | 64 | 68 | 68 | under 200 |
+| Int. Buoy Burgers | 54 | 68 | 72 | 72 | under 200 |
+| Int. Bay Pawn & Loan | 50 | 64 | 68 | 68 | under 200 |
+| Int. Tidewater Fuel | 50 | 64 | 68 | 68 | under 200 |
+| Int. Kings Corner | 51 | 65 | 69 | 69 | under 200 |
+| Int. Vipers Wine | 51 | 65 | 69 | 69 | under 200 |
 
 ### Limits and what is only code-checked
 
+- Everything in this update was tested at the Low tier only. The High-tier story playthrough was not run in this round.
 - The Windows exe was not run on Windows: the build machine has no Windows and no Wine. The packaged payload was checked file by file and run with Linux Electron instead.
-- Street-event spawns are off during the benchmark route so the route stays repeatable. In normal play they spawn about every 55-100 s.
-- Gang members are hidden beyond 62 m (their skinned meshes skip frustum culling) to stay inside the draw-call budget.
-- The full story playthrough was not repeated at High tier in this build VM; all Update 12 proofs ran at Low tier.
+- The video is a real game run, but at 1-2 fps in the VM: the capture is variable-frame-rate and shows about 1.51 frames per second of real time.
+- Cloth sway, the dolly camera and the loading splash were checked in screenshots and code. Nobody watched them in real-time motion on a GPU.
+- Nobody listened to the audio in this round; no audio code changed.
 
-### Performance
+## Earlier (Update 12, v2.1.0) - "Living City"
 
-- Low tier worst stop 246 draw calls (target under 250); High tier worst stop 394 draw calls (target under 620).
+Nine shops you can walk into (clothes, barber, 24/7, liquor, fast food, pawn shop, garage forecourt, two gang stores), robberies with an alarm and a bag, two gangs with turf, hideouts, stash houses and enforcers, and six random street events.
 
 ## Earlier (Update 11, v2.0.0) - "Arsenal"
 
@@ -80,44 +137,4 @@ A real weapon roster with a weapon wheel (hold Tab), Harbor Arms gun shop, 44-ve
 
 Hit reactions by body part, ragdolls with flopping limbs, a get-up after non-lethal knock-downs, officers taking cover and dodging, a three-hit melee combo with block and shove, weapon recoil, muzzle flash, shell casings, bullet holes, and car panel damage.
 
-## Earlier (Update 9, v1.8.0) - "The Long Haul"
-
-A three-act crime story with letterboxed, skippable cutscene dialogue, eight story chapters across the city, Harbor Bridge, Vice Docks, the marina and the airfield, a phone STORY page, and a multi-stage finale (drive, boat, plane, choice of ending).
-
-## Measured frame cost (benchmark route)
-
-Measured in the build VM with the packaged app and `--benchmark` (software GL, 1280x720, 6 frames per stop, fresh profile). Frame rates in this VM are 0.3-1.6 fps because there is no GPU; draw calls and triangles are the numbers that matter here.
-
-| Tier | Stop | Draw calls | Max frame calls | Triangles | Under target |
-|---|---|--:|--:|--:|---|
-| low | Downtown street | 229 | 316 | 274,045 | yes (under 250 calls) |
-| low | Central junction | 232 | 330 | 365,521 | yes (under 250 calls) |
-| low | Harbor row | 234 | 316 | 455,548 | yes (under 250 calls) |
-| low | Vice Beach promenade | 134 | 181 | 237,999 | yes (under 250 calls) |
-| low | Harbor Bridge | 220 | 286 | 403,531 | yes (under 250 calls) |
-| low | Docks yard | 246 | 317 | 322,598 | yes (under 250 calls) |
-| medium | Downtown street | 342 | 457 | 536,330 | yes (under 450 calls) |
-| medium | Central junction | 345 | 493 | 594,653 | yes (under 450 calls) |
-| medium | Harbor row | 347 | 470 | 645,697 | yes (under 450 calls) |
-| medium | Vice Beach promenade | 207 | 292 | 369,636 | yes (under 450 calls) |
-| medium | Harbor Bridge | 272 | 350 | 542,303 | yes (under 450 calls) |
-| medium | Docks yard | 293 | 385 | 386,282 | yes (under 450 calls) |
-| high | Downtown street | 321 | 398 | 742,540 | yes (under 620 calls) |
-| high | Central junction | 292 | 379 | 800,317 | yes (under 620 calls) |
-| high | Harbor row | 297 | 368 | 686,803 | yes (under 620 calls) |
-| high | Vice Beach promenade | 394 | 497 | 684,870 | yes (under 620 calls) |
-| high | Harbor Bridge | 330 | 401 | 647,316 | yes (under 620 calls) |
-| high | Docks yard | 385 | 472 | 590,584 | yes (under 620 calls) |
-| ultra | Downtown street | 347 | 408 | 999,479 | yes (under 1,100 calls) |
-| ultra | Central junction | 441 | 535 | 1,044,622 | yes (under 1,100 calls) |
-| ultra | Harbor row | 417 | 501 | 931,224 | yes (under 1,100 calls) |
-| ultra | Vice Beach promenade | 432 | 520 | 782,058 | yes (under 1,100 calls) |
-| ultra | Harbor Bridge | 335 | 397 | 752,511 | yes (under 1,100 calls) |
-| ultra | Docks yard | 453 | 530 | 694,258 | yes (under 1,100 calls) |
-
-- **low** (target worst stop under 250 draw calls): route average 216 calls, 343,207 triangles; highest stop 246 calls (Docks yard), max single frame 330 calls, highest triangles 455,548 - under the call target.
-- **medium** (target worst stop under 450 draw calls): route average 301 calls, 512,484 triangles; highest stop 347 calls (Harbor row), max single frame 493 calls, highest triangles 645,697 - under the call target.
-- **high** (target worst stop under 620 draw calls): route average 336 calls, 692,072 triangles; highest stop 394 calls (Vice Beach promenade), max single frame 497 calls, highest triangles 800,317 - under the call target.
-- **ultra** (target worst stop under 1,100 draw calls): route average 404 calls, 867,359 triangles; highest stop 453 calls (Docks yard), max single frame 535 calls, highest triangles 1,044,622 - under the call target.
-
-SHA-256 of the zip: `fb62669c8ae410238257a2e9ae72971d37d3cc425beb32119c0fcc09b635aa12`
+SHA-256 of the zip: `09d831dd97fe443e9b5f620b492bf2286f0ea00fbc85700e5108186bff9fcbbf`
