@@ -1,12 +1,23 @@
 # Vice Harbor - Windows Desktop App
 
-Update 20 (v2.9.0), "Street-level fidelity" (closer people and cars at street level, a rebuilt paving and facade layer, brighter neon nights, and the fix for the ghost band on the OCEAN VIEW wall), is the current build.
+Update 21 (v3.0.0), "Motion and light" (a reworked gait for close-range people, a bounce and sky-fill pass, a sun-angle shadow ramp, clearcoat car paint, physical window glass, asphalt grain and standing water), is the current build.
 
 - **Download page:** https://vice-harbor-75dm0r.freebuff.site/download/
-- **Direct zip (219,463,588 bytes / 209.3 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
-- **SHA-256 of the zip:** `376d7ff67054872b1c881239473c04920cd6cd73eac6b78d820543c440e57deb`
-- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v2.9.0
-- **Evidence file (numbered proofs + pictures in `shots/`):** shots/v24-EVIDENCE.md
+- **Direct zip (219,477,617 bytes / 209.3 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
+- **SHA-256 of the zip:** `6731e47269e96668ca78d3bed57273d29c7378318c4c874c8962f617632361ea`
+- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v3.0.0
+- **Evidence file (numbered proofs + pictures in `shots/`):** shots/v25-EVIDENCE.md
+
+## New in Update 21 (v3.0.0) - "Motion and light"
+
+- **Character motion:** a new gait layer (`public/round20.js`) drives the close-range body (5,616-5,936 triangles). Planted feet with two-bone leg IK, hip drop and sway, pelvis twist, shoulder counter-rotation, arm swing and elbow bend that follow speed, relaxed wrists, head look targets and a head that leads into a turn, turn-in-place at 7.5 rad/s, torso lean into acceleration, a spine that bends on a slope, and idle weight shift. Ten-frame strips, front and side, at walk and run: `shots/r20_strip_walk.jpg`, `shots/r20_strip_run.jpg`.
+- **Printed numbers:** walk 1.35 m/s: planted-foot drift 0.00 cm/frame, foot height error 0.00 cm, hip travel 7.66 cm, hip sway 2.09 cm, shoulder counter-twist 7.7 degrees, arm swing 25.0 degrees, lean 2.0 degrees. Run 4.3 m/s: drift 0.08 cm, foot height error 0.09 cm, hip travel 5.0 cm, hip sway 3.2 cm, shoulder twist 18.3 degrees, arm swing 39.0 degrees, lean 8.4 degrees. Turn-in-place: facing jumps 126 degrees, the body arrives in 0.3 s, the head leads by up to 41 degrees. Idle: 4.1 cm side-to-side hip shift.
+- **Contact with the world:** kerb step up (0.15 m): 1 step-up, 0.00 cm drift, 0.00 cm height error. Test stair (4 steps, 0.16 m rise, 0.30 m going, built for the check): 4 step-ups, 0.33 cm mean drift, spine bend 14.4 degrees. Player planting numbers from Update 16 re-measured on this build: walk 0.4, jog 0.3, sprint 0.8, strafe 0.3, back-pedal 0.3, start/stop 1.6, kerb 0.5, 57 percent hill slope 0.4 (walk) and 0.0 (jog) cm per step; the `round15.js` code was not changed. The 8 promenade walkers now really walk along the strip: a missing flag kept them in place since Update 19; live shot `shots/r20_live.jpg`.
+- **Light:** one extra full-screen pass after the colour grade blurs the frame (12 taps) and adds colour from bright neighbours into darker pixels (wall colour onto pavement) plus a cool sky fill into deep shadow. Shadows: as the sun drops the shadow box widens from 52 m to 96 m (softer edge) and the sun and sky terms rebalance so shadow zones get darker. Before/after of five presets: `shots/r20_light_before_after.jpg`; piece-by-piece A/B: `shots/r20_light_ab.jpg`; low-sun ramp: `shots/r20_dusk.jpg`, `shots/r20_dusk_crop.jpg`.
+- **Measured against the GTA VI reference:** mean absolute pixel difference (0-255, 1280x720) ref_a **83.70 to 80.26**, ref_b **63.05 to 62.81**. Same build, pieces toggled: ref_a 83.07 (off) / 83.06 (ramp only) / 80.40 (bounce only) / 80.25 (both); ref_b 63.54 / 63.46 / 62.89 / 62.79. A first ramp version that also changed sun and sky strength at golden-hour sun height made ref_a worse by 0.4 and was reverted; the strength ramp now acts only near the horizon.
+- **Materials:** car paint clearcoat 1.0, clearcoat roughness 0.03, environment reflection x1.25; hotel glass as a physical material with clearcoat and a wavy normal map (reflections bend, no true refraction of the interior); asphalt with a fine near-field grain and standing water in low spots (roughness 0.035, darker, reflects the neon). A/B crops: `shots/r20_mats.jpg`, `shots/r20_mats_crops.jpg`.
+- **Budget, same probe (start view), four tiers:** fps 1.25 / 1.0 / 0.75 / 0.75 (v2.9.0: 1.5 / 1.0 / 0.75 / 0.75). Draw calls low 327 (budget 514), medium 599 (631), high 619 (590), ultra 676 (914); single-frame check 324 / 644 / 636 / 659. Fixed cost of Update 21: one draw call per frame for the bounce pass. With all Update 21 pieces switched off the same run reads 309 / 613 / 615 / 676 single-frame calls; the high-tier read is about 25 above the old probe because of visible traffic and people at probe time.
+- **Not proven:** glass does not refract the interior (a normal map bends reflections only); hands resting on surfaces while leaning were not added; the stair is a 4-step test mesh; frame rate was measured in a software renderer only; Windows behaviour, a physical controller and sound by ear are untested.
 
 ## How to run
 
