@@ -1,22 +1,33 @@
 # Vice Harbor - Windows Desktop App
 
-Update 14 (v2.3.0), "Quality Control", is the current build.
+Update 15 (v2.4.0), "Diagnostics and Realism", is the current build.
 
 - **Download page:** https://vice-harbor-75dm0r.freebuff.site/download/
-- **Direct zip (218,638,315 bytes / 208.5 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
-- **SHA-256 of the zip:** `32c80df8d583ccec95a1d2f85ba4d3f8ce4072e589fc4ec62af8ad21b546046f`
-- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v2.3.0
-- **Gameplay video (Update 13, low tier, one take, 504.4 s, 1280x720, 1.51 fps in this GPU-less VM):** https://vice-harbor-75dm0r.freebuff.site/shot13-gameplay.mp4 (also in this repo: `shots/shot13-gameplay.mp4`)
+- **Direct zip (219,329,561 bytes / 209.2 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
+- **SHA-256 of the zip:** `ba0b8950716517906d7cd063e276ecf5fcd4df2dd017f765e4069873dfad1081`
+- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v2.4.0
+- **Evidence file (numbered proofs + before/after pictures):** shots/v19-EVIDENCE.md
 
 ## How to run
 
 1. Unzip `ViceHarbor-Windows-x64.zip`.
 2. Double-click `ViceHarbor.exe`.
 3. Click **Click to play** on the title screen. Press **F11** to toggle fullscreen.
-4. Optional: `ViceHarbor.exe --debug` keeps the performance readout on. It can also be switched on in the pause menu (Esc) under Performance overlay.
+4. Optional: `ViceHarbor.exe --report` runs the 30-second hardware report and saves `ViceHarbor-report.txt` and `ViceHarbor-report.json` to Documents (same as pause menu (Esc) -> Diagnostics & hardware report). `ViceHarbor.exe --debug` keeps the performance readout on.
 5. Optional: `ViceHarbor.exe --benchmark` runs the fixed benchmark route (six outside stops plus 20 interiors at low, medium, high and ultra) and saves `ViceHarbor-benchmark.json` to your Documents folder.
 
 No installer is needed. Saves and audio settings are stored on your PC. If Windows SmartScreen shows a warning, click **More info**, then **Run anyway**.
+
+## New in Update 15 (v2.4.0) - "Diagnostics and Realism"
+
+- **Diagnostics & hardware report:** pause menu (Esc) -> Diagnostics & hardware report, or `ViceHarbor.exe --report`. Fixed 30 s route: Downtown street on foot (10 s) -> Harbor Bridge driving (10 s) -> Vice Beach promenade on foot (10 s). Writes `ViceHarbor-report.json` + `ViceHarbor-report.txt` to Documents and shows the toast "Report saved to Documents".
+- **Cars:** paint atlas normalised in all 9 GLB models (dark/bright door patches removed), mirror quads re-pointed to door paint, pickup wheels tucked under the arches (scale 0.82, inset 14 cm), near-detail radius cut (Low 4 -> 0.5 m, Medium 16 -> 5, High 13 -> 7, Ultra 18 -> 9) so parked/traffic cars use the smooth merged shell.
+- **Night lighting:** lamp glow 2.8 -> 3.4, light pool 9.5 -> 11.5 m and opacity 0.28 -> 0.52, shop-window spill and neon road streaks (1 instanced mesh), car headlights 5 -> 7 intensity / 55 -> 62 m / wider cone, visible headlight beam cones at night (2 draw calls while driving).
+- **Glass and facades:** storefront texture rebuilt (CAFE, MARKET, PHARMACY, RECORDS; tinted glass, lit interiors, dim cool pharmacy), UVs aligned to 4 m bays, window brightness range widened, teal/blue cool windows, more lit windows; Low-tier skyline draws the merged city at every tier (floating roofs fixed), skyline casts no shadows on Low.
+- **Crowd and street life:** ped heights 0.86-1.13, builds 0.82-1.22, depths 0.86-1.12, per-ped walk cadence; 12-kind prop kit (281 props, 26,376 triangles, 1 draw call) on every city pavement every ~9.5 m, 42 awnings, 10 food carts.
+- **Audio:** new player engine loop (4 gear steps, gain/pitch follow speed and throttle; measured idle 0.026/66.8 Hz -> throttle 0.059/129.4 Hz -> moving 0.061/140.8 Hz); falloff `1/(1+0.085d+0.0042d^2)`; grass park + boardwalk footsteps.
+- **High tier on the build VM:** 0.28 fps walking, 0.61 fps driving (software GL, no GPU) - a High-tier playthrough was not possible here.
+- **Benchmark:** see the table in `shots/v19-EVIDENCE.md` (Low outside draw calls average 217, peak 318; interiors worst 75).
 
 ## New in Update 14 (v2.3.0) - "Quality Control"
 
@@ -182,4 +193,4 @@ Nine shops you can walk into, robberies with an alarm and a bag, two gangs with 
 
 A real weapon roster with a weapon wheel (hold Tab), Harbor Arms gun shop, 44-vehicle garage with the Bayview Motors showroom, grenades, bat, bike lean and fall, true screen-space reflections on shop glass and car paint.
 
-SHA-256 of the zip: `32c80df8d583ccec95a1d2f85ba4d3f8ce4072e589fc4ec62af8ad21b546046f`
+SHA-256 of the zip: `ba0b8950716517906d7cd063e276ecf5fcd4df2dd017f765e4069873dfad1081`
