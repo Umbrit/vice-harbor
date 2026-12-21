@@ -1,140 +1,185 @@
 # Vice Harbor - Windows Desktop App
 
-Update 13 (v2.2.0), "A New Day on the Coast", is the current build.
+Update 14 (v2.3.0), "Quality Control", is the current build.
 
 - **Download page:** https://vice-harbor-75dm0r.freebuff.site/download/
-- **Gameplay video (low tier, one take, 504.4 s, 1280x720):** https://vice-harbor-75dm0r.freebuff.site/shot13-gameplay.mp4 (also in this repo: `shots/shot13-gameplay.mp4`)
-- **Direct zip (218,623,255 bytes / 208.5 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
-- **SHA-256 of the zip:** `09d831dd97fe443e9b5f620b492bf2286f0ea00fbc85700e5108186bff9fcbbf`
-- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v2.2.0
+- **Direct zip (218,638,315 bytes / 208.5 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
+- **SHA-256 of the zip:** `32c80df8d583ccec95a1d2f85ba4d3f8ce4072e589fc4ec62af8ad21b546046f`
+- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v2.3.0
+- **Gameplay video (Update 13, low tier, one take, 504.4 s, 1280x720, 1.51 fps in this GPU-less VM):** https://vice-harbor-75dm0r.freebuff.site/shot13-gameplay.mp4 (also in this repo: `shots/shot13-gameplay.mp4`)
 
 ## How to run
 
 1. Unzip `ViceHarbor-Windows-x64.zip`.
 2. Double-click `ViceHarbor.exe`.
 3. Click **Click to play** on the title screen. Press **F11** to toggle fullscreen.
-4. Optional: `ViceHarbor.exe --debug` keeps the performance readout (fps, ms, draw calls, triangles, quality tier) on. It can also be switched on in the pause menu (Esc) under Performance overlay.
+4. Optional: `ViceHarbor.exe --debug` keeps the performance readout on. It can also be switched on in the pause menu (Esc) under Performance overlay.
 5. Optional: `ViceHarbor.exe --benchmark` runs the fixed benchmark route (six outside stops plus 20 interiors at low, medium, high and ultra) and saves `ViceHarbor-benchmark.json` to your Documents folder.
 
 No installer is needed. Saves and audio settings are stored on your PC. If Windows SmartScreen shows a warning, click **More info**, then **Run anyway**.
 
-## New in Update 13 (v2.2.0) - "A New Day on the Coast"
+## New in Update 14 (v2.3.0) - "Quality Control"
 
-No new districts and no new story chapters. This update is about how the game looks, moves and sounds on screen, plus the interior draw-call budget.
+No new districts and no new story chapters. This round tested every system at the Low tier and fixed what was broken.
 
-### Gameplay video
+### Bugs fixed
 
-`shots/shot13-gameplay.mp4` is one continuous take at the Low tier with real keyboard and mouse input, captured with the game window grabber (504.4 s, 1280x720, 761 pushed frames, median frame gap 814 ms). It shows: the title card; the sidewalk outside Apartment 4B just north of the crosswalk; walking to the car and getting in (F); driving north in the right lane; a 3-star police chase; the roadblock ahead on the road with two cruisers across it; getting out (F); the weapon wheel (hold Tab) with the Stinger SMG chosen with 2; aiming with the right mouse button and firing with the left; a reload (R); more fire; driving on to Tidewater Fuel; walking in through the door with W; aiming at the clerk and left-clicking; the alarm and the bag ($700); walking out; driving back south; walking to Marta; and the three opening lines of the Quiet Money chapter in the new camera shots - over the shoulder, two-shot, and the dolly push-in with the player's jaw moving on the YOU line. Debug helpers used for the take: the SMG was added to the inventory; the wanted level was set to 3 for the chase and cleared after the shoot-out; the camera yaw was set; the start position and the car were placed; the car was moved once to the kerb by the shop door (bringCar), turned round with warpCar after a short 3-point turn with keys, and warped 26 m past the roadblock when it was stuck (warpCar); health was reset during the shoot-out; the three dialogue lines were started with r8.say() instead of the phone call.
+1. **Apartment 4B exit blocked** - The chair collider sat in the Apartment 4B doorway, so walking out stopped at z 1.48 and E did nothing. The chair was moved to the side (-1.3, 3.66). Walked out with W: 2.1 m -> 2.78 m -> 3.97 m (prompt "Press E: Leave apartment") -> E -> outside at (5.9, 20).  
+   Proof: shots/r13_before_apt.png, shots/r13_after_apt.png; build/logs/r13_proof_before.out, r13_proof_after.out
+2. **Coat flat and cape-like from behind** - Replaced the three flat panels with one wrap-around coat shell plus a collar ring (single mesh). Before: a flat brown slab hanging off the back. After: the coat closes around the torso and waist, with a collar and a back seam.  
+   Proof: shots/r13_before_coat_back.png / r13_after_coat_back.png, r13_before_coat_side.png / r13_after_coat_side.png, r13_before_coat_front.png / r13_after_coat_front.png
+3. **Interior exit re-entry** - Leaving an interior (step out of the doorway) was read by the shop-door check as walking into the door, so the game put you straight back inside. A 1.5 m jump guard now zeroes the door velocity on the exit teleport. 20 of 20 interiors walked to their Leave spot with W and left with E; 9 shop doors entered and exited with E held across a frame.  
+   Proof: build/logs/r13_interiors.out, r13_doors9.out, r13_door2.out
+4. **Poses snapped** - Crouch went from stand to crouch in one frame (scale y 1 -> 0.74) and reverse facing jumped by pi in one frame. Poses now ease over 0.16 s (crouch 3.14 -> 0.14 -> 0 rad at 10 rad/s).  
+   Proof: shots/r13_before_pose.png / r13_after_pose.png, r13_before_turn.png / r13_after_turn.png; build/logs/r13_pose_before.out, r13_pose_after.out
+5. **Feet sliding on turns** - The body and the move direction turned at up to 0.78-0.93 rad in one frame on the street. Turns are now capped at 10 rad/s outside (12 rad/s indoors, eased), and the stride is shortened by 30% while turning hard, so the feet do not skate round.  
+   Proof: shots/r13_before_turn.png / r13_after_turn.png; build/logs/r13_pose_after.out
+6. **Photo mode key did nothing from normal play** - F2 was only handled once photo mode was already on. The keydown handler now enters photo mode from gameplay, and the photo key handler accepts the Enter/Esc/ F2 keys in photo mode. F2 toggles in and out; saved 1280x720 PNG.  
+   Proof: build/logs/r13_selftest_fix2.out, shots/r13_selftest_photo.png, shots/r13_photo_saved.png
+7. **Street event actors leaked GPU memory** - The 16-minute stability run showed the JS heap flat (244.8 -> 231.2 MB) but geometries 302 -> 975 and textures 781 -> 1606. A one-action-at-a-time attribution run (build/logs/r13_leak.out, r13_leak2.out) found that entering each interior was only a first-time upload (second visits +0g/+0t for all 21 rooms) while street events added about 10 textures each: every event actor is a SkeletonUtils clone with its own skeleton, and removing the actor never freed the skeleton bone texture (nor the tinted shirt material). A dispose() on the character controller now frees both, and rmActor calls it. After the fix six repeated street events add 0-3 textures each and 0-1 geometries (was about 10 textures per event); log r13_leakfix.out.  
+   Proof: build/logs/r13_leak.out, r13_leak2.out, r13_leakfix.out
+8. **Bayview Garage door opened the showroom desk** - The garage door and the Bayview Motors desk are 2.25 m apart. The prompt showed "Press E: Buy Bayview Garage" but E opened the showroom, because the prompt checked spots first and E checked the desk first. Both now pick the nearer one: at the desk the prompt and E use the desk; at the garage door they use the garage (buy $1,500, store and take out a car with E).  
+   Proof: build/logs/r13_garage.out, r13_selftest_fix2.out
 
-### Hands, faces and cloth
+### Self-test checklist (one scripted pass at Low tier)
 
-- **Face kit:** the player and the five named speakers get a nose (bridge, tip, nostrils), ears, hooded upper eyelids with lower lid rims, and a mouth rig: dark cavity, upper and lower teeth, lips, and a chin/jaw group that rotates open. Other pedestrians get the nose, ears and lips merged into their body mesh (no extra draw call).
-- **Blink and talk:** the player blinks every 2-5 s (eyelids close about 0.5 rad and open again). While a dialogue line spoken by YOU is on screen, the jaw opens and closes with the syllable rhythm of the line.
-- **Hands:** the player gets a palm, four fingers of three segments each, and a thumb on each hand. They sit on the Hand_L and Hand_R bones and are visible in the aim pose (both hands forward on the weapon).
-- **Coats and skirts:** the player wears a tan coat (back panel, two front panels, lapels) on the chest bone. Male pedestrians and speakers wear coats, women wear pleated skirts that flare from the waist to the hem. A vertex shader waves the hem with time and a wind value (calm 0.28, gusts up to 0.60, more in rain). Coats and skirts show within 15 m of the camera and are hidden indoors to save draw calls.
-- **Smoother movement:** walk and run clips blend by speed (with stride), the body turns toward the move direction at a capped rate instead of snapping, crouch height eases, and pose bones (aim, umbrella, phone, flinch) ease back into the locomotion clip when released.
+| System | What was done | Result | Log |
+|---|---|---|---|
+| driving | Sat in a GT, W 6 frames (3.4 m/s), steered left (steer -0.4), drove 6.1 m, F exit | PASS | `build/logs/r13_selftest.out` |
+| boats | Boarded the jetmax at the marina, W throttle, 4.21 m/s on the water | PASS | `build/logs/r13_selftest.out` |
+| flying: helicopter | Boarded the helicopter, Space climbed to alt 5.5 m, C descended to 3.9 m, F exit | PASS | `build/logs/r13_selftest.out` |
+| flying: plane | Boarded the plane at (42,-492), warped to the Docks runway (430,-196) heading east, W for 33 frames to 26.1 m/s, Space 3 frames -> alt 8.1 m, C down to 0 m, F exit | PASS after test fix (runway heading) | `build/logs/r13_selftest_fix2.out` |
+| bike lean | PCJ-600 at 57 km/h: lean -0.602 rad | PASS | `build/logs/r13_selftest.out` |
+| collectibles | Token 0->1, package 0->1, secret 0->1 | PASS | `build/logs/r13_selftest.out` |
+| stunt jump | 12 ramps; Dockside Way ramp cleared -> stunts 0->1, +$250 | PASS | `build/logs/r13_selftest_fix.out` |
+| shops and tills | Walked into Palm & Thread with the shop interior, 8 items in the counter panel, clicked Dockers Tee: money 1000->960, till 420->430 | PASS | `build/logs/r13_selftest_fix2.out` |
+| robberies and fines | Robbery: aimed at the clerk, bag filled, alarm, win 0->1, payout $560. Arrest fine: $350 (250 + 1 star x 100), money 2000->1650, stars 0 | PASS | `build/logs/r13_selftest.out` |
+| gangs and turf | Kings hostile, actors 5->9, alerts 1 | PASS | `build/logs/r13_selftest.out` |
+| street events | Race marker: prompt "Accept the street race", E -> phase offer -> race, money -$100 stake; endEvent -> inactive; next event spawns on the timer | PASS after test fix | `build/logs/r13_selftest_fix.out` |
+| wanted stars 0 to 5 | Set 0..5, stars and police response follow each level | PASS | `build/logs/r13_selftest.out` |
+| roadblocks | At wanted level: police 3->5 including 4 roadblock units | PASS | `build/logs/r13_selftest.out` |
+| police chopper | Chopper shown and visible at (17.4, 33, 62.1) | PASS | `build/logs/r13_selftest.out` |
+| spikes | planSpikeAhead true on the escape route | PASS | `build/logs/r13_selftest.out` |
+| on-foot officers and arrest | 2 foot officers; phases idle > cuff > cuff+cuffs > walk+cuffs > load+cuffs > idle; fine $350; stars 0 | PASS | `build/logs/r13_selftest.out` |
+| garages | At the desk: showroom panel 44 items. At the door: E bought Bayview Garage ($1,500, 5000->3500), expansion +3 slots, drove in and E stored the car (0->1), E on foot took it out (1->0, "waiting outside") | PASS after the desk-overlap fix | `build/logs/r13_garage.out` |
+| tuning | Bayside Tuning counter: 4 items, bought engine stage 1 -> carTune true, upgrades engine 1, money 5000->3800 | PASS | `build/logs/r13_selftest_fix.out` |
+| safehouses | Slept at apartment -> owned apt, loft, palm | PASS | `build/logs/r13_selftest.out` |
+| phone apps | All 6 phone tabs opened with text | PASS | `build/logs/r13_selftest.out` |
+| story chapters | Chapters 0-7 started and completed (First Drop, Repo Run, Too Hot, Dock Run, Skyline, Skip Trace, Sweep the Tail, Crown Courier); chapter 8 (The Crown Job) opens the heist board | PASS | `build/logs/r13_selftest_fix.out` |
+| finale ending 1 | Hand the ledger to Brennan: +$12,000, "ENDING - PAID OFF - $12,000" | PASS | `build/logs/r13_selftest.out` |
+| finale ending 2 | Keep the ledger: +$22,000 | PASS | `build/logs/r13_selftest.out` |
+| saves and reload | Money 4321, bank 777 survived location.reload() | PASS | `build/logs/r13_selftest.out` |
+| graphics menu | Medium 371 calls -> Low 249 calls at (8.4, 70) | PASS | `build/logs/r13_selftest.out` |
+| audio sliders | Master 0.8->0.35, music 0.7->0.2, restored | PASS | `build/logs/r13_selftest.out` |
+| weather states | clear, cloudy, overcast, rain 0.85, storm 1 | PASS | `build/logs/r13_selftest.out` |
+| settings: remap, sensitivity, invert, display | Pause menu Settings & controls: 21 key buttons, 1 range, 4 selects (invert, draw distance, shadows, resolution scale), controller box; rebind forward I, reset keys; sensitivity 2.4, invert on | PASS (after F2/photo + test fixes) | `build/logs/r13_selftest_fix.out` |
+| gamepad + controller prompt | Test pad connected: prompt icon shown "CONTROLLER A Jump, B Melee, X Reload, Y Vehicle, LB Use, RB Sprint, RT Fire"; stick right x=0.9, RT 1.0 -> state lx 0.88, rx 0.76, ry 0.63; disconnected -> icon hidden | PASS | `build/logs/r13_selftest_fix.out` |
+| photo mode | F2 from gameplay: bar shown, HUD opacity 0, free look yaw 0->-0.6, pitch up, zoom fov 62->68, tilt roll 0.95, filter Noir, saved ViceHarbor-photo-1.png (975,804 B, 1280x720), F2 exits | PASS after F2 fix | `build/logs/r13_selftest_fix2.out` |
 
-### Dialogue cameras, title card, splash
+The pass ran in three scenario files because several checks had test-script mistakes first (wrong selector, wrong argument order, a test that pressed E for one frame at 1.6 fps): `build/research/sc_r13_selftest.cjs` (30 checks: 21 pass, 9 fail - 1 real bug, the F2 photo key, the rest test mistakes), `sc_r13_selftest_fix.cjs` (10: 6 pass, 4 fail - 1 real bug found: the Bayview Garage door opened the showroom desk), `sc_r13_selftest_fix2.cjs` (4: 3 pass; garages failed on a test expectation), `sc_r13_garage.cjs` (garage flow re-checked after the overlap fix). Logs: `build/logs/r13_selftest*.out`, `r13_garage.out`. Console errors in all test runs: 0. `shots/r13_selftest_rain.png` shows the rain state; `shots/r13_selftest_photo.png` shows photo mode with the Noir filter and tilt.
 
-- Each dialogue line uses one of three cameras in turn: over the shoulder of the listener toward the speaker, a two-shot from the side, or a slow dolly that pushes in from 3.05 m to 1.60 m. The player turns to the speaker and the nearest speaker turns to the player.
-- A title card ("VICE HARBOR / UPDATE 13 / A NEW DAY ON THE COAST") shows for 2.65 s the first time you press Click to play.
-- A loading splash covers the first load and fades out when the world is ready.
+### Settings and controls (pause menu -> Settings & controls)
 
-### Water and sky
+- **Camera & mouse:** mouse sensitivity slider 0.2-3.0 (x0.20 to x3.00), invert look (Y axis) off/on.
+- **Display:** draw distance (Auto, Near, Normal, Far), shadows (Auto, Off, Low, Medium, High), resolution scale (Auto, 50%, 62%, 75%, 88%, 100%). The same values as the graphics menu; changing one updates the other.
+- **Key bindings:** 21 actions, each remapped by clicking its button and pressing a key: move forward/back/left/right, sprint, jump/climb, crouch/descend, enter/exit vehicle, interact, reload/radio, melee, block, shove, horn, change camera, map legend, phone, change look, car parts (door/bonnet), weapon wheel (hold Tab), photo mode (F2). **Reset keys to defaults** button. Bindings are saved (`vice_r13_v1` in local storage) and every input path (walking, driving, menus, photo mode) reads the logical action.
+- **Controller section:** shows the connected pad name and live stick/trigger values, or "No controller detected".
+- **Gamepad support (driving and on foot):** left stick move / steer, right stick look, left/right triggers brake/throttle (RT fire on foot, LT aim), A jump/enter vehicle, B melee/exit, X reload, Y vehicle camera/use, LB interact, RB sprint, D-pad down/up zoom in photo mode. A small controller icon prompt (`#vhPad`) shows the pad's main buttons and hides when the pad is disconnected. Pads are read with the browser Gamepad API; a pad that the OS reports as connected works without setup.
 
-- **Waves:** the bay and the sea use a 1400 x 1700 m grid with four crossing swell trains (wavelengths 0.085, 0.060, 0.030, 0.014 in wave units). The slope of the swell tilts the shading normal, so the light moves across the wave faces. The marina basin stays calmer.
-- **Foam and wakes:** foam is stronger along shores and quays. Up to eight hulls leave a wake: two V arms, a churned trail and bow foam. The player's boat is forced into wake slot 0 so it always has a wake.
-- **Sun glint:** a tight sparkle plus a broad sheen where the sun reflects off the water.
-- **Sky:** sunrise (peach/pink horizon) and sunset (amber/violet horizon) use separate colour ramps. At night, two layers of stars twinkle above a faint milky band.
+### Photo mode (F2)
 
-### Interiors and performance
+- **F2** enters and leaves photo mode from normal play (the key can be remapped in Settings).
+- **Free camera:** WASD moves on the ground plane, the mouse looks around, Space/C move up and down, Z/X tilt (roll), the wheel zooms (FOV 18-85, 3 degrees per step).
+- **Hide UI:** the HUD and prompt are hidden, `body.photo-on` is set, the photo bar shows the keys.
+- **Filters (F):** None, Noir, Sepia, Vivid, Cool, Warm, Mono.
+- **Save (Enter):** writes `Documents\ViceHarbor-photo-N.png` (1280x720, full resolution, CSS filter baked in through the canvas) and shows "Saved to Documents" with the path. On the web build it downloads the file instead.
 
-- **Interior merge:** every interior room merges its static direct-child meshes by material into one mesh per material. The benchmark now enters 20 rooms (11 base rooms plus the 9 shop interiors of Update 12) at every tier and records draw calls, triangles and frame time for each.
-- **Result:** interior worst case 75 draw calls at Low and 93 at High (the same rooms measured 133-229 before this update). Every interior is under the 200-call budget on every tier.
-- **Outside:** Low tier worst stop 246 draw calls (Docks yard; target under 250), High tier worst stop 402 (Vice Beach promenade; target under 620).
-- **Low-tier LOD changes made for this budget:** roof, roof-detail and roof-tank chunks are merged into one mesh per material; rigged pedestrians switch to their one-call impostor beyond 15 m (was 22 m); coats and skirts show within 15 m; far-side named residents show within 12 m (was 20 m); dock workers show within 14 m (was 24 m).
+### Stability run
 
-### Measured frame cost (benchmark route)
+One session of `build/research/sc_r13_long.cjs` at the Low tier: 16.3 minutes of scripted play after warm-up (28 cycles at about 1.6 fps, software GL, 1280x720). Each cycle walks and drives, enters an interior and leaves, changes the weather and time, starts and ends a street event, opens the phone, saves a photo every third cycle, and runs a police chase every fourth cycle. Results: JS heap 244.8 MB at start, 231.2 MB at end (peak 244.8 MB); process total (with GPU buffers) 312.9 MB at start, 251.2 MB at end; 0 console errors and 0 exceptions in the whole session (52 console messages, all info logs). GPU resource counters rose during the run (geometries 302 -> 975, textures 781 -> 1606): attribution with `sc_r13_leak.cjs` / `sc_r13_leak2.cjs` showed most of this is one-time upload of rooms and city blocks seen for the first time (all 21 interiors add +0g/+0t on a second visit), and one real leak: street event actors did not free their skeleton bone textures (about 10 textures per event). Fixed (see bugs, item 7); `sc_r13_leakfix.cjs` shows 0-3 textures per repeated event after the fix. Per-minute samples: `build/logs/r13_long.out`, summary line `LONG SUMMARY`.
 
-Measured in the build VM with the packaged app and `--benchmark` (software GL, 1280x720, 6 frames per stop, fresh profile). Frame rates in this VM are 0.4-2.5 fps because there is no GPU; draw calls and triangles are the numbers that matter here.
+### Performance (benchmark route, packaged payload)
+
+- **low** outside (budget: worst stop under 250 draw calls): route average 209; worst stop 244 (Docks yard); max single frame 318. Interiors (budget: worst under 100 at Low): 20 rooms, worst 75 (Int. Club Neon), average 55.
+- **medium** outside (budget: worst stop under 450 draw calls): route average 292; worst stop 362 (Harbor row); max single frame 501. Interiors (budget: worst under 100 at Low): 20 rooms, worst 89 (Int. Club Neon), average 69.
+- **high** outside (budget: worst stop under 620 draw calls): route average 337; worst stop 402 (Vice Beach promenade); max single frame 504. Interiors (budget: worst under 100 at Low): 20 rooms, worst 93 (Int. Club Neon), average 73.
+- **ultra** outside (budget: worst stop under 1,100 draw calls): route average 415; worst stop 509 (Harbor row); max single frame 624. Interiors (budget: worst under 100 at Low): 20 rooms, worst 93 (Int. Club Neon), average 73.
 
 #### Outside stops
 
 | Tier | Stop | Draw calls | Max frame calls | Triangles | Under budget |
 |---|---|--:|--:|--:|---|
-| low | Downtown street | 221 | 305 | 318,544 | yes (under 250) |
-| low | Central junction | 201 | 295 | 320,970 | yes (under 250) |
-| low | Harbor row | 220 | 300 | 451,713 | yes (under 250) |
-| low | Vice Beach promenade | 145 | 195 | 293,223 | yes (under 250) |
-| low | Harbor Bridge | 223 | 278 | 478,515 | yes (under 250) |
-| low | Docks yard | 246 | 311 | 360,155 | yes (under 250) |
-| medium | Downtown street | 343 | 451 | 550,638 | yes (under 450) |
-| medium | Central junction | 290 | 409 | 573,498 | yes (under 450) |
-| medium | Harbor row | 352 | 476 | 632,734 | yes (under 450) |
-| medium | Vice Beach promenade | 218 | 303 | 424,535 | yes (under 450) |
-| medium | Harbor Bridge | 262 | 343 | 502,669 | yes (under 450) |
-| medium | Docks yard | 310 | 409 | 434,262 | yes (under 450) |
-| high | Downtown street | 334 | 412 | 686,216 | yes (under 620) |
-| high | Central junction | 319 | 408 | 786,647 | yes (under 620) |
-| high | Harbor row | 293 | 362 | 619,180 | yes (under 620) |
-| high | Vice Beach promenade | 402 | 504 | 735,226 | yes (under 620) |
-| high | Harbor Bridge | 317 | 390 | 714,166 | yes (under 620) |
-| high | Docks yard | 398 | 482 | 644,224 | yes (under 620) |
-| ultra | Downtown street | 430 | 516 | 1,019,675 | yes (under 1100) |
-| ultra | Central junction | 389 | 474 | 1,064,711 | yes (under 1100) |
-| ultra | Harbor row | 400 | 478 | 1,001,330 | yes (under 1100) |
-| ultra | Vice Beach promenade | 440 | 527 | 821,490 | yes (under 1100) |
-| ultra | Harbor Bridge | 332 | 408 | 732,018 | yes (under 1100) |
-| ultra | Docks yard | 498 | 593 | 810,329 | yes (under 1100) |
-
-- **low** outside (budget: worst stop under 250 draw calls): route average 209; worst stop 246 (Docks yard); max single frame 311. Interiors (budget: worst under 200): 20 rooms, worst 75 (Int. Club Neon), average 55, max single frame 75.
-- **medium** outside (budget: worst stop under 450 draw calls): route average 296; worst stop 352 (Harbor row); max single frame 476. Interiors (budget: worst under 200): 20 rooms, worst 89 (Int. Club Neon), average 69, max single frame 89.
-- **high** outside (budget: worst stop under 620 draw calls): route average 344; worst stop 402 (Vice Beach promenade); max single frame 504. Interiors (budget: worst under 200): 20 rooms, worst 93 (Int. Club Neon), average 73, max single frame 93.
-- **ultra** outside (budget: worst stop under 1,100 draw calls): route average 415; worst stop 498 (Docks yard); max single frame 593. Interiors (budget: worst under 200): 20 rooms, worst 93 (Int. Club Neon), average 73, max single frame 93.
+| low | Downtown street | 232 | 318 | 394,068 | yes (under 250) |
+| low | Central junction | 204 | 296 | 324,860 | yes (under 250) |
+| low | Harbor row | 214 | 291 | 330,180 | yes (under 250) |
+| low | Vice Beach promenade | 145 | 195 | 292,673 | yes (under 250) |
+| low | Harbor Bridge | 217 | 272 | 410,456 | yes (under 250) |
+| low | Docks yard | 244 | 311 | 359,677 | yes (under 250) |
+| medium | Downtown street | 351 | 464 | 412,411 | yes (under 450) |
+| medium | Central junction | 269 | 375 | 440,988 | yes (under 450) |
+| medium | Harbor row | 362 | 501 | 535,249 | yes (under 450) |
+| medium | Vice Beach promenade | 218 | 303 | 423,985 | yes (under 450) |
+| medium | Harbor Bridge | 249 | 320 | 478,385 | yes (under 450) |
+| medium | Docks yard | 304 | 400 | 433,708 | yes (under 450) |
+| high | Downtown street | 325 | 397 | 558,543 | yes (under 620) |
+| high | Central junction | 290 | 371 | 629,222 | yes (under 620) |
+| high | Harbor row | 311 | 385 | 646,930 | yes (under 620) |
+| high | Vice Beach promenade | 402 | 504 | 733,985 | yes (under 620) |
+| high | Harbor Bridge | 311 | 382 | 672,238 | yes (under 620) |
+| high | Docks yard | 381 | 462 | 622,433 | yes (under 620) |
+| ultra | Downtown street | 382 | 451 | 811,596 | yes (under 1100) |
+| ultra | Central junction | 341 | 411 | 822,030 | yes (under 1100) |
+| ultra | Harbor row | 509 | 624 | 1,017,714 | yes (under 1100) |
+| ultra | Vice Beach promenade | 440 | 527 | 820,150 | yes (under 1100) |
+| ultra | Harbor Bridge | 359 | 420 | 905,944 | yes (under 1100) |
+| ultra | Docks yard | 458 | 544 | 750,453 | yes (under 1100) |
 
 #### Interiors (20 rooms, draw calls)
 
 | Interior | Low | Medium | High | Ultra | Budget |
 |---|---:|--:|--:|--:|---|
-| Int. Apartment 4B | 55 | 69 | 73 | 73 | under 200 |
-| Int. Harbor Arms | 46 | 60 | 64 | 64 | under 200 |
-| Int. Threads | 42 | 56 | 60 | 60 | under 200 |
-| Int. Club Neon | 75 | 89 | 93 | 93 | under 200 |
-| Int. Harbor Bank | 50 | 64 | 68 | 68 | under 200 |
-| Int. Pier 9 Marine | 59 | 73 | 77 | 77 | under 200 |
-| Int. Quay Diner | 47 | 61 | 65 | 65 | under 200 |
-| Int. Rusty Anchor | 75 | 89 | 93 | 93 | under 200 |
-| Int. Quayside Garage | 55 | 69 | 73 | 73 | under 200 |
-| Int. Warehouse Office | 59 | 73 | 77 | 77 | under 200 |
-| Int. Harbor Lofts 2B | 70 | 84 | 88 | 88 | under 200 |
-| Int. Palm & Thread | 52 | 66 | 70 | 70 | under 200 |
-| Int. Clipper & Co | 53 | 67 | 71 | 71 | under 200 |
-| Int. Quick-Stop 24/7 | 53 | 67 | 71 | 71 | under 200 |
-| Int. Harbor Spirits | 50 | 64 | 68 | 68 | under 200 |
-| Int. Buoy Burgers | 54 | 68 | 72 | 72 | under 200 |
-| Int. Bay Pawn & Loan | 50 | 64 | 68 | 68 | under 200 |
-| Int. Tidewater Fuel | 50 | 64 | 68 | 68 | under 200 |
-| Int. Kings Corner | 51 | 65 | 69 | 69 | under 200 |
-| Int. Vipers Wine | 51 | 65 | 69 | 69 | under 200 |
+| Int. Apartment 4B | 55 | 69 | 73 | 73 | under 100 at Low |
+| Int. Harbor Arms | 46 | 60 | 64 | 64 | under 100 at Low |
+| Int. Threads | 42 | 56 | 60 | 60 | under 100 at Low |
+| Int. Club Neon | 75 | 89 | 93 | 93 | under 100 at Low |
+| Int. Harbor Bank | 50 | 64 | 68 | 68 | under 100 at Low |
+| Int. Pier 9 Marine | 59 | 73 | 77 | 77 | under 100 at Low |
+| Int. Quay Diner | 47 | 61 | 65 | 65 | under 100 at Low |
+| Int. Rusty Anchor | 75 | 89 | 93 | 93 | under 100 at Low |
+| Int. Quayside Garage | 55 | 69 | 73 | 73 | under 100 at Low |
+| Int. Warehouse Office | 59 | 73 | 77 | 77 | under 100 at Low |
+| Int. Harbor Lofts 2B | 70 | 84 | 88 | 88 | under 100 at Low |
+| Int. Palm & Thread | 52 | 66 | 70 | 70 | under 100 at Low |
+| Int. Clipper & Co | 53 | 67 | 71 | 71 | under 100 at Low |
+| Int. Quick-Stop 24/7 | 53 | 67 | 71 | 71 | under 100 at Low |
+| Int. Harbor Spirits | 50 | 64 | 68 | 68 | under 100 at Low |
+| Int. Buoy Burgers | 54 | 68 | 72 | 72 | under 100 at Low |
+| Int. Bay Pawn & Loan | 50 | 64 | 68 | 68 | under 100 at Low |
+| Int. Tidewater Fuel | 50 | 64 | 68 | 68 | under 100 at Low |
+| Int. Kings Corner | 51 | 65 | 69 | 69 | under 100 at Low |
+| Int. Vipers Wine | 51 | 65 | 69 | 69 | under 100 at Low |
 
-### Limits and what is only code-checked
+### Frame rate in this VM
 
-- Everything in this update was tested at the Low tier only. The High-tier story playthrough was not run in this round.
-- The Windows exe was not run on Windows: the build machine has no Windows and no Wine. The packaged payload was checked file by file and run with Linux Electron instead.
-- The video is a real game run, but at 1-2 fps in the VM: the capture is variable-frame-rate and shows about 1.51 frames per second of real time.
-- Cloth sway, the dolly camera and the loading splash were checked in screenshots and code. Nobody watched them in real-time motion on a GPU.
-- Nobody listened to the audio in this round; no audio code changed.
+There is no GPU in the build VM (software GL, 4 cores). The game runs at about 1.2-2.5 fps here, and the Update 13 video was captured at 1.51 fps of real time (504.4 s, 1280x720). Those are the measured numbers. No frame-rate claim is made for a Windows PC with a GPU.
+
+### Limits and what was only code-checked
+
+- Every gameplay check ran at the Low tier only. The High-tier numbers come from the benchmark route only; the High-tier story playthrough was not run.
+- The Windows exe was not run on Windows: the VM has no Windows and no Wine. The packaged payload was checked file by file and run with Linux Electron.
+- Gamepad input was tested with an injected pad state (the VM has no physical controller): the connected prompt, stick/trigger mapping and state readout were verified; a real pad was not held in a hand.
+- Photo mode, the settings screen and the controller prompt were opened and read in screenshots. Audio was not listened to; no audio code changed.
+
+## Earlier (Update 13, v2.2.0) - "A New Day on the Coast"
+
+Face kit, hands, coats and skirts, smoother movement, dialogue cameras, title card/splash, new water and sky, merged interiors, gameplay video (`shots/shot13-gameplay.mp4`).
 
 ## Earlier (Update 12, v2.1.0) - "Living City"
 
-Nine shops you can walk into (clothes, barber, 24/7, liquor, fast food, pawn shop, garage forecourt, two gang stores), robberies with an alarm and a bag, two gangs with turf, hideouts, stash houses and enforcers, and six random street events.
+Nine shops you can walk into, robberies with an alarm and a bag, two gangs with turf, hideouts, stash houses and enforcers, and six random street events.
 
 ## Earlier (Update 11, v2.0.0) - "Arsenal"
 
 A real weapon roster with a weapon wheel (hold Tab), Harbor Arms gun shop, 44-vehicle garage with the Bayview Motors showroom, grenades, bat, bike lean and fall, true screen-space reflections on shop glass and car paint.
 
-## Earlier (Update 10, v1.9.0) - "Feel and Realism"
-
-Hit reactions by body part, ragdolls with flopping limbs, a get-up after non-lethal knock-downs, officers taking cover and dodging, a three-hit melee combo with block and shove, weapon recoil, muzzle flash, shell casings, bullet holes, and car panel damage.
-
-SHA-256 of the zip: `09d831dd97fe443e9b5f620b492bf2286f0ea00fbc85700e5108186bff9fcbbf`
+SHA-256 of the zip: `32c80df8d583ccec95a1d2f85ba4d3f8ce4072e589fc4ec62af8ad21b546046f`
