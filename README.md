@@ -1,12 +1,12 @@
 # Vice Harbor - Windows Desktop App
 
-Update 19 (v2.8.0), "Reference match" (a rebuilt GTA 6 Ocean Drive frontage on Vice Beach, a reference-match shot mode, a teal-orange colour grade with a graphics toggle and a golden-hour light rig), is the current build.
+Update 20 (v2.9.0), "Street-level fidelity" (closer people and cars at street level, a rebuilt paving and facade layer, brighter neon nights, and the fix for the ghost band on the OCEAN VIEW wall), is the current build.
 
 - **Download page:** https://vice-harbor-75dm0r.freebuff.site/download/
-- **Direct zip (219,444,137 bytes / 209.3 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
-- **SHA-256 of the zip:** `dfebc3a748c2dfce416c0d712c782da9b89b1aff4280413a0d8a3ee714bf89c0`
-- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v2.8.0
-- **Evidence file (numbered proofs + pictures):** shots/v23-EVIDENCE.md
+- **Direct zip (219,463,588 bytes / 209.3 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
+- **SHA-256 of the zip:** `376d7ff67054872b1c881239473c04920cd6cd73eac6b78d820543c440e57deb`
+- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v2.9.0
+- **Evidence file (numbered proofs + pictures in `shots/`):** shots/v24-EVIDENCE.md
 
 ## How to run
 
@@ -16,6 +16,17 @@ Update 19 (v2.8.0), "Reference match" (a rebuilt GTA 6 Ocean Drive frontage on V
 4. Optional flags: `ViceHarbor.exe --report`, `--debug`, `--benchmark` (same as earlier builds).
 
 No installer is needed. Saves and audio settings are stored on your PC. If Windows SmartScreen shows a warning, click **More info**, then **Run anyway**.
+
+## New in Update 20 (v2.9.0) - "Street-level fidelity"
+
+- **Band bug on the OCEAN VIEW wall fixed:** the ghost of the far skyline on the hotel wall was not the wet-road reflections. The GTAO (ambient-occlusion) pass skipped the R18 hotel/road/paving meshes, so its buffer saw the far city through the wall. With those meshes kept in the AO buffer (`aoKeep` in `public/game.js`) the wall patch variation (std) went from 23.88 to 2.52; with the AO pass switched off for the probe it was 1.6. Same camera: `shots/r19_band_bug.jpg`.
+- **People, three levels of detail:** a new close body (5,616-5,936 triangles) inside 15 m with shoulders, elbows, knees, hands, hair clumps and clothing folds, and the face kit (eyes with pupils, brows, nose, lips, ears, blush, glasses) now attaches to strip actors - it was silently skipped before. The old rig (13,372-15,020 triangles) covers 15-26 m on high and 15-30 m on ultra; flat impostors (1,580 triangles) beyond. Not 15-40 m: a 40 m rig band was over the tier budget. Six people front and back: `shots/r19_peds_sheet.jpg`; faces (2x crop of the full frame): `shots/r19_faces_sheet.jpg`.
+- **Cars:** door and panel seams, chrome door handles, and wheels with rim lip, hub and five spokes: 1,876-2,116 triangles per car kit. Four close-ups: `shots/r19_cars_sheet.jpg`. Wipers, mirrors, badges, lamp lens + indicator, plates, grille slats and visible seats were built and removed because they looked wrong at this scale - they are not in this build.
+- **Ground and facades on Ocean Drive:** paving slabs with colour variation and dirt joints, tar seams, manholes, worn lane paint and tyre-worn lanes; window frames with reveals, balconies with railings, AC units, fire escapes, cables, roof clutter, sign frames and brackets. Shown from a 1.6 m ground camera and from across the street, day and night: `shots/r19_facade_ground_sheet.jpg`. These layers are Update 19 content, shown again with the corrected AO.
+- **Neon and night:** halo bloom on the neon tubes, a pink wash on the OCEAN VIEW wall, light pools on the pavement, wet-road streak reflections (`shots/r19_neon_night_sheet.jpg`). The road reflections are screen-space streak cards, not mirror reflections.
+- **Budget, same probe (start view) before and after:** fps 1.5 / 1.0 / 0.75 / 0.75 unchanged at low / medium / high / ultra (software GL, no GPU). Draw calls: low 312 to 514, medium 1,376 to 631, high 700 to 590, ultra 1,448 to 914. Triangles: low 563,826 to 952,151, medium 2,435,493 to 1,112,863, high 1,326,311 to 1,369,866, ultra 2,920,411 to 2,386,762. Low tier grew, the other three got lighter.
+- **Five reference presets re-shot at the same framing:** mean absolute pixel difference v2.9.0 vs v2.8.0: ref_a 12.22, ref_b 7.69, beach_day 7.32, beach_sunset 7.41, beach_night 3.60 (of 255). Against the GTA VI references the number did not improve (ref_a 82.83 to 83.70, ref_b 62.67 to 63.05): it mostly measures camera framing and lighting. Sheets: `shots/r19_compare_a.jpg`, `r19_compare_b.jpg`, `r19_before_after_beach.jpg`.
+- **Not proven:** Windows behaviour (the zip is built and hashed but not run on Windows), real GPU 60 fps, a physical controller, sound by ear.
 
 ## New in Update 19 (v2.8.0) - "Reference match"
 
