@@ -1,12 +1,48 @@
 # Vice Harbor - Windows Desktop App
 
-Update 25 (v3.4.0), "Match the reference with the world, not the filter": post settings untouched; the sky gradient, the afternoon sun, the pavement and road base colours and the night neon wash are rebuilt in the world from the reference frames (MAD ref_a 83.93 to 73.46, ref_b 64.24 to 54.04), two new reference pairs, AA on foot with the real player controller, and a 35-draw low-tier cut (297 calls, +217 headroom).
+Update 26 (v3.5.0), "The sky, and the real PC": the dusk sky has its own gradient at 18.0 h and the night sky has the reference red/green balance (MAD across four reference pairs 73.08 / 55.24 / 62.95 / 101.76; ref_c down 12.62), and `ViceHarbor.exe --benchmark` now reports GPU, driver, Windows build, average and worst frame time in ms at every tier and both image qualities, plus Ocean Drive screenshots. **Real Windows PC numbers: not measured yet (this build VM has no GPU and no access to the Windows PC).**
 
 - **Download page:** https://vice-harbor-75dm0r.freebuff.site/download/
-- **Direct zip (219,519,757 bytes / 209.3 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
-- **SHA-256 of the zip:** `910edee77e324573f4995f8594f91705d909f6ec5d01f2a297251c2c931cd25a`
-- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v3.4.0
+- **Direct zip (219,525,106 bytes / 209.3 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
+- **SHA-256 of the zip:** `8360120a31389d38363191798fe6c2963649f05377894c8c0357ff157e74aed6`
+- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v3.5.0
 - **Evidence file (numbered proofs + pictures in `shots/`):** shots/v26-EVIDENCE.md
+
+## New in Update 26 (v3.5.0) - "The sky, and the real PC"
+
+- **JOB A - real Windows PC run: NOT DONE on the Windows PC.** The build machine is a Linux VM with no GPU (no `/dev/dri`; SwiftShader only) and it has no access to Amrit's Windows PC, so the packaged `ViceHarbor.exe` could not be run on real hardware here. What was built and verified in its place: the packaged app's `--benchmark` run now collects every fact Job A asks for in one go. Verified on the packaged payload under SwiftShader in this VM: it boots, runs, writes the report and the screenshots and exits 0; it reports `Software renderer: YES - NOT A REAL GPU RUN`. The real numbers need one run on the Windows PC (steps at the end of this section).
+- **What `ViceHarbor.exe --benchmark` does now** (`desktop/main.cjs`, `desktop/preload.cjs`, `public/game.js` `runRealPcBench`, `public/round21.js` frame stats, README.txt in the zip):
+  - Benchmark mode starts Electron with `disable-gpu-vsync` + `disable-frame-rate-limit` so frame intervals are real frame times, not capped at the display refresh. Normal launches (no flags) are unchanged and keep v-sync.
+  - **Route:** the existing 6 street stops (Downtown street, Central junction, Harbor row, Vice Beach promenade, Harbor Bridge, Docks yard) at low, medium, high, ultra x Standard and Clean image quality, 60 frames per stop after 2 warm-up frames - the same route for every tier and quality.
+  - **Measured per stop and summed per tier + quality:** average, p95, worst (single slowest) and best frame time in ms, fps average and fps at the worst frame, CPU work per frame inside the game loop in ms (rAF wrapper), draw calls (avg + max), triangles, canvas size.
+  - **Environment facts:** WebGL renderer + vendor (`WEBGL_debug_renderer_info`), GPU device list with driver version + driver vendor (`app.getGPUInfo('complete')`), Windows build (`process.getSystemVersion`, `os.version()`, `os.release()`), Chromium GPU feature status (`app.getGPUFeatureStatus`: hardware or software compositing/WebGL), CPU, cores, RAM, display mode, Electron + Chromium versions, software-renderer flag (`swiftshader|llvmpipe|software|basic render|warp`).
+  - **Screenshots:** Ocean Drive camera (213.0, 2.25, 38.0) looking at (203.4, 2.5, 74.0), fov 58, clear weather, at 13.0 h (day), 17.25 h (golden hour) and 21.6 h (night) for each of the 4 tiers: 12 full-window 1280 x 720 PNGs `ViceHarbor-r25-oceandrive-<tier>-<day|golden|night>.png`, each with luma mean/std/min/max and aspect recorded in the report.
+  - **Output:** Documents/`ViceHarbor-benchmark.txt` (plain-text report), `ViceHarbor-benchmark.json` (full data), the PNGs; the app closes itself after saving.
+  - **VM test (SwiftShader, not a GPU run):** report + 3 PNGs written, exit 0. Scripted software mode runs 1 stop x 3 frames on the low tier: low Standard 0.5 fps, avg 2053.40 ms, p95 1230.00 ms, worst 3781.90 ms; low Clean 0.5 fps, avg 2177.40 ms, p95 2189.90 ms, worst 2302.10 ms; GPU line `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)`, `gpu_compositing=disabled_software`. Screenshots 1280 x 720, aspect 1.778, luma mean 0.542 (day) / 0.513 (golden) / 0.128 (night), not black, not stretched. Card: `shots/r25_evidence_bench.png`; frames `shots/r25_vm_bench/`.
+- **JOB B - dusk sky keyframe (post untouched, `public/round24.js`):** fourth sky keyframe for dusk at its own hour (18.0 h, half-width 0.7 h): zenith 0.46, 0.42, 0.46 / mid 0.58, 0.50, 0.48 / horizon 0.74, 0.60, 0.50 (display sRGB targets, ACES-inverted); at dusk the early-night term is cut by 85 percent. Golden hour (17.1 h) and day are unchanged. ref_c sky band: saturation 0.651 to **0.432** (ref 0.132), R/G 0.55 to **0.88** (ref 1.10), B/G 0.95 (1.01), luma 0.462 to 0.344 (ref 0.496). ref_c MAD 75.57 to **62.95 (-12.62)**.
+- **JOB B - night sky red/green balance (`public/round24.js`):** night targets rebuilt to the reference hue: zenith 0.44, 0.23, 0.24 / mid 0.50, 0.26, 0.25 / horizon 0.62, 0.31, 0.27. ref_b sky band: R/G 1.19 to **1.86** (ref 1.86), B/G **1.15** (ref 1.16), luma 0.160 (ref 0.230). Price: band saturation 0.468 to 0.620 (ref 0.469) and ref_b MAD 54.04 to **55.24 (+1.20)**.
+- **MAD across all four pairs, one change at a time (640 x 360, lower is better; table `shots/r25_evidence_mad.png`, pictures `shots/r25_evidence_refs.png`):**
+
+| variant | ref_a | ref_b | ref_c | ref_d | decision |
+|---|---|---|---|---|---|
+| v3.4.0 shipped (Update 25) | 73.46 | 54.04 | 75.57 | 101.26 | baseline |
+| dusk d1 (dark mauve, first guess) | 73.18 | 54.03 | 62.94 | 101.88 | idea wins |
+| dusk d5 (kept) | - | - | **62.64** | - | KEEP |
+| dusk d8 / d6 / d7 | - | - | 62.81 / 64.55 / 65.17 | - | revert |
+| dusk d9 / d10 | - | - | 64.51 / 64.80 | - | revert |
+| dusk d3 (warm bright) / d2 (bright mauve) / d4 (light grey) | - | - | 68.80 / 68.40 / 70.24 | - | revert |
+| night n4 (R/G 1.64) | - | 54.25 | - | - | revert |
+| night n6 (R/G 1.65) | - | 54.72 | - | - | revert |
+| night n1 (R/G 1.62) | - | 54.78 | 64.91 | - | revert |
+| night n3 (R/G 1.63) | - | 54.96 | - | - | revert |
+| night n2 (R/G 1.76) | - | 55.22 | - | - | revert |
+| night n5 (R/G 1.86, B/G 1.15) (kept) | - | **55.29** | - | - | KEEP |
+| dusk keyframe only (dk0, old night) | 73.07 | 54.00 | 62.95 | 101.75 | step 1 |
+| **v3.5.0 shipped (u26: dusk + night)** | **73.08** | **55.24** | **62.95** | **101.76** | SHIPPED |
+
+- ref_a (16.9 h) and ref_d (12.5 h) have no dusk or night weight: same-run check 73.07 vs 73.08 and 101.75 vs 101.76. ref_d moves 101.26 to 101.76 between runs from cloud drift (cloudy weather). Trade-off: the dusk targets with the lower band luma (d5: 0.344 vs ref 0.496) win MAD by 3.3-5.8 over the brighter variants (d2 68.40, d4 70.24) that read closer in the band; the night R/G fix costs +1.20 MAD on ref_b and overshoots band saturation by +0.151.
+- **Not proven:** real Windows GPU frame rate, GPU name, driver version and Windows build (Job A items 2-4); the benchmark has not run on a real GPU yet; ref_c band luma is 0.152 under the reference and its saturation gap is still +0.300 (the top band holds the cyan glass tower and palm fronds); ref_b band saturation +0.151 over; the dusk targets were tuned against ref_c only; fps figures from this VM are SwiftShader only.
+- **Real PC steps (5 minutes):** 1) Unzip `ViceHarbor-Windows-x64.zip`, open a Command Prompt in that folder, run `ViceHarbor.exe --benchmark` (or make a shortcut with `--benchmark` after the exe name). 2) Wait: the window opens, runs the route and closes by itself (about 1-3 minutes on a GPU). 3) Send the files in Documents: `ViceHarbor-benchmark.txt`, `ViceHarbor-benchmark.json` and the 12 `ViceHarbor-r25-oceandrive-*.png` pictures. 4) For the plain boot check (Job A item 1) just double-click `ViceHarbor.exe` with no flags: the title screen appears; click **Click to play**.
 
 ## New in Update 25 (v3.4.0) - "Match the reference with the world, not the filter"
 
