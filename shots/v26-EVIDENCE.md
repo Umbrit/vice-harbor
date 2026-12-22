@@ -1,3 +1,124 @@
+# Update 24 (v3.3.0) - "Up close": evidence
+
+Build: from v3.2.0 (Update 23), `APP_VERSION = '3.3.0'`. Ship file: `ViceHarbor-Windows-x64.zip`, **219,511,161 bytes** (209.3 MiB), SHA-256 `e54ca6197eb26849dc4de73a7af3cde51e509d3c25dfab8bb1d7d5a6bc94bb47`. Inside the zip: `resources/app/web/round23.js` and `round21.js` are byte-identical to `public/`; `game.js` imports `./round23.js` and carries `3.3.0`.
+
+## 1. Eye-height material reality (pictures `shots/r23_evidence_close_a.png`, `shots/r23_evidence_close_b.png`)
+
+What changed (`public/round23.js`, applied on first tick, +3 draw calls = relief, patches, gutter grit; `__game.r23.enable(false)` undoes all of it for same-camera before frames):
+- **Walls:** 6 hotel stucco sets, 1024 x 1024 canvas, world-space tile 3.6 m: fine speckle, blotches, trowel arcs, cracks, rain streaks, paint wear and flakes (map + bump, bumpScale 0.038, own wear seed per hotel). The merged hotel trim (`r18-hotel-trim`, the eye-height ground-floor band, flat cream before) gets world-space stucco UVs (position / 3.6 m) plus the stucco map and bump.
+- **Art-deco relief:** 860 boxes / 30,960 vertices on the hotel fronts: reeded pilasters at 0.15 m pitch (0.07 x 2.44 x 0.075 m), dentils and plinth cap, reusing the trim material (1 draw).
+- **Pavements:** new paver atlas 1024 x 1024, tile 3.6 m (8 x 8 slabs of 0.45 m): grout lines with bump, cracks, chipped edges, gum, stains; on `r18-plaza`, `r18-walk-west`, `r18-walk-east`.
+- **Kerb:** 1024 x 128 kerb map with chipped arris, gutter-side grime and dribbles, chips and green growth, plus bump; tile 4.175 m.
+- **Road paint:** wear map 512 x 512, tile 3.2 m (UV x0.5): worn-through aggregate showing dark, scuffs, chipped stroke edges; bump; paint colour kept (yellow stays yellow).
+- **Road patches and gutter grit:** 8 repair quads at z = 48, 59, 70, 81, 92, 103, 114, 125 with tar border, oil spots and stains (1 draw); alpha grit strips along both gutters (1 draw). Drain grates, grates and manholes were already there from Update 22.
+- **Glass:** `r18-hotel-lobby` gets a painted lit lobby interior (reception desk, marble columns, palms, downlights, RECEP board, glossy floor) and a wavy refraction uv warp (amplitude 0.022, uniform `uR23K`) in both `map_fragment` and `emissivemap_fragment`; `r18-hotel-glass` (hotel windows, physical glass from Update 22) gets the same warp so curtains bend.
+
+### Numbers (`build/research/r23_close.py`, 1280 x 720 frames, 1:1 crops, before = r23 off, after = r23 on)
+
+| view (1:1 crop 680 x 480 / 440) | flatness std32 before | after | hf before | after | repeat peak (30..460 px autocorrelation) before -> after |
+|---|---|---|---|---|---|
+| wall 1 m (09:00) | 14.37 | **84.11** | 4.34 | 7.81 | none -> 116 px rho 0.75 (= 0.15 m fluting at 1 m) |
+| wall 2 m (09:00) | 23.90 | **56.00** | 4.72 | 7.31 | none -> 52 px rho 0.91 (= 0.15 m fluting at 2 m) |
+| wall 3 m (09:00) | 46.61 | **66.31** | 6.11 | 8.37 | none -> **none** |
+| lobby glass 1.85 m (13:00) | 14.10 | **64.35** | 4.39 | 6.62 | none -> 46 px rho 0.53 (interior detail) |
+| pavement (east walk, 13:00) | 79.83 | 84.25 | 8.26 | 9.10 | none -> none |
+| kerb + gutter (east kerb) | (same frame as pavement) | | | | |
+| road patch + worn paint | 90.83 | 95.75 | 12.90 | 12.35 | none -> none |
+
+- Flatness = mean standard deviation of luma in 32 px blocks x1000 (0 = flat colour). Edge noise hf = mean |luma - 5-tap binomial blur| x1000.
+- Tiling repeat: stucco tile 3.6 m, pavers 3.6 m (0.45 m slabs), kerb 4.175 m, paint 3.2 m - all over 3 m. On the 3 m wall view no local autocorrelation maximum exists in lags 30..460 px (about 0.24 to 3.4 m); the peaks on the 1 m and 2 m views are the 0.15 m geometric fluting, not a texture repeat.
+- Before frames were flat: wall before std32 14 to 24 with no structure; lobby glass before 14.10 (dark flat glass).
+- Gutter: the east-kerb view is partly blocked by a parked van; the gutter reads as the dark strip with grit behind the kerb stone. This is a weak view (see Not proven).
+
+## 2. Signage and lettering (picture `shots/r23_evidence_signs.png`, 1:1 crops at 20 m)
+
+- 13 textures re-rendered from the text at the true plane aspect (`drawSignTexture(text, w, h)`): glyphs drawn at glyph height = 0.40 x plane height, tracking 10 % of glyph height, fitted to the plane width, 2x resolution, max anisotropy, mip linear.
+- Hotel boards 15.5 x 1.42 m: old 1024 x 200 texture stretched **2.13x** horizontally on the plane; new 4096 x 384, stretch **1.00**. BAYSHORE 8.16 x 1.42 m: 1.12 -> 1.00. Blade signs 1.05 x 4.6 m: 0.91 -> 1.00 (new 512 x 2243). Roof sign OCEAN VIEW 4096 x 512. OCEAN VIEW: glyph 437 px, tracking 43.7 px; DIXON: glyph 868 px, tracking 86.8 px.
+- Reading-distance crops (fov 36, camera 18.5 m from the sign, 1280 x 720): OCEAN VIEW and DIXON are readable with clear letter spacing; before, letters were narrow and bunched to the left half of the board.
+
+## 3. Motion AA (pictures `shots/r23_evidence_motion_pan.png`, `shots/r23_evidence_motion_walk.png`, table `shots/r23_evidence_motion_table.png`)
+
+What changed (`public/round21.js`): `uMove` = clamp(max(posJump / 0.06 m, angJump / 0.03 rad), 0, 1) is 1 for a fast pan or a 2 m/s walk step at 30 fps. It blends TAA history alpha, variance-clip gamma/box and sharpen to their motion values. New motion defaults: `taaAlphaMove` **0.34**, `taaSharpMove` **0.05** (were 0.22, 0.18). Still behaviour is unchanged (still alpha 0.05, sharpen 0.18).
+
+| motion | setting | raw diff | MC residual | edge noise | change vs TAA off |
+|---|---|---|---|---|---|
+| fast pan 2.4 deg/frame, rail (4 frames) | TAA off (FXAA only) | 164.7 | 165.8 | 38.35 | - |
+| | TAA on, Update 23 defaults (0.22, 0.18) | 180.8 | 179.4 | 30.41 | MC +8.2 %, noise -20.7 % |
+| | TAA on, Update 24 defaults (0.34, 0.05) | 181.0 | **177.7** | 30.82 | MC **+7.2 %**, noise **-19.6 %** |
+| | alphaMove 0.90 / 1.00 | 181.7 / 181.3 | 179.2 / 179.8 | 32.14 / 32.53 | no better |
+| forward 2 m/s, 0.067 m/frame | TAA off | 124.9 | 97.70 | 57.63 | - |
+| | TAA on, Update 24 defaults | 124.7 | **96.24** | **36.63** | MC **-1.5 %**, noise **-36.4 %** |
+| sideways 2 m/s, 0.067 m/frame | TAA off | 158.5 | 25.47 | 57.89 | - |
+| | TAA on, Update 24 defaults | 173.9 | **16.74** | **36.63** | MC **-34.3 %**, noise **-36.7 %** |
+| strafe 1 m/s, 0.033 m/frame | TAA off | 103.0 | 23.81 | 57.67 | - |
+| | TAA on, Update 24 defaults | 98.7 | **20.43** | **35.81** | MC **-14.2 %**, noise **-37.9 %** |
+
+- Walking is emulated: the camera steps a fixed distance per rendered frame (0.067 m = 2 m/s at 30 fps; 0.033 m = 1 m/s at 30 fps) in software GL. Camera faces the hotel across the street; metrics on the facade region (180, 30, 920 x 350): forward uses zoom-MC about the image centre (best zoom 0.0043..0.0051), sideways and strafe use bilinear shift-MC (3.25 px and 1.75 px).
+- **Fast pan cannot win:** no tested setting beats TAA off on the temporal residual (best +7.2 %); the new defaults still improve on Update 23 defaults by 1.0 % (MC 179.4 -> 177.7) and cut edge noise 19.6 %.
+- Raw column is the unmoved-pixel difference; on sideways it rises while the motion-compensated residual falls 34 %, because every edge moves in the frame.
+
+## 4. Reference match, third try (tables `shots/r23_evidence_bands.png`, `shots/r23_evidence_mad.png`, picture `shots/r23_evidence_refs.png`)
+
+Band check (game = v3.3.0 base vs reference; luma 0..1, sat = mean chroma, R/G, B/G):
+
+| pair | band | game luma | ref luma | d luma | game sat | ref sat | d sat | game R/G | ref R/G | game B/G | ref B/G |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ref_a | sky | 0.381 | 0.564 | -0.183 | 0.398 | 0.367 | +0.031 | 0.96 | 0.73 | 1.19 | 1.10 |
+| ref_a | far buildings | 0.350 | 0.655 | **-0.305** | 0.387 | 0.190 | +0.197 | 0.96 | 0.96 | 1.07 | 0.95 |
+| ref_a | mid buildings | 0.415 | 0.399 | +0.016 | 0.406 | 0.279 | +0.127 | 1.03 | 1.13 | 0.95 | 1.00 |
+| ref_a | street | 0.355 | 0.420 | -0.065 | 0.461 | 0.307 | +0.154 | 0.99 | 1.23 | 1.06 | 1.09 |
+| ref_a | pavement | 0.143 | 0.395 | **-0.252** | 0.594 | 0.349 | +0.245 | 0.77 | 1.21 | 1.40 | 1.05 |
+| ref_b | sky | 0.137 | 0.230 | -0.093 | 0.851 | 0.469 | **+0.382** | 1.00 | 1.86 | 2.11 | 1.16 |
+| ref_b | far buildings | 0.257 | 0.311 | -0.054 | 0.731 | 0.493 | +0.238 | 1.03 | 1.67 | 1.54 | 1.33 |
+| ref_b | mid buildings | 0.270 | 0.224 | +0.046 | 0.633 | 0.586 | +0.047 | 1.10 | 1.75 | 1.25 | 1.33 |
+| ref_b | street | 0.156 | 0.153 | +0.003 | 0.678 | 0.604 | +0.074 | 1.23 | 1.76 | 1.16 | 0.99 |
+| ref_b | pavement | 0.128 | 0.092 | +0.036 | 0.830 | 0.530 | +0.300 | 7.21 | 1.71 | 3.66 | 1.00 |
+
+One change at a time (all on top of the R22 post chain), MAD 640 x 360:
+
+| variant | change | ref_a | ref_b | decision |
+|---|---|---|---|---|
+| Update 23 | shipped defaults | 80.38 | 63.88 | baseline |
+| Update 24 base | hazeK 1.0, sat 1.05, temp 0.00 | **83.93** | **64.24** | shipped |
+| S1 | sat 0.88 (addresses: all bands too saturated) | 84.29 (+0.36) | 64.29 (+0.05) | worse: reverted |
+| T1 | temp +0.05 (addresses: R/G too low in ref_b) | 84.39 (+0.46) | 64.28 (+0.04) | worse: reverted |
+| H1 | hazeK 1.6 (addresses: ref_a sky/far too dark) | 83.73 (-0.20) | 64.28 (+0.04) | mixed, net zero: reverted |
+
+- No change lowered both; all reverted, defaults stay at R22 values (hazeK 1.0, sat 1.05, temp 0.0).
+- Update 24 base is +3.55 (ref_a) and +0.36 (ref_b) above Update 23: the new wall, paver and kerb detail changes pixels that MAD counts as difference. MAD is pixel-level and does not reward detail.
+- The ref_b pavement band (R/G 7.21 vs 1.71, B/G 3.66 vs 1.00) and the ref_a far-building and pavement darkness are still wrong. Not fixed this round.
+
+## 5. Budget (table `shots/r23_evidence_budget.png`, same probe as Update 23: `sc_r22_probe_d.cjs`, software GL)
+
+| tier / quality | fps | draw calls | single-frame calls | budget | headroom | status | triangles |
+|---|---|---|---|---|---|---|---|
+| low | 1.25 | 507 | 322 | 514 | +7 | INSIDE | 849,427 |
+| medium | 1.00 | 407 | 406 | 631 | +224 | INSIDE | 921,760 |
+| high | 0.75 | 543 | 542 | 590 | +47 | INSIDE | 1,301,464 |
+| ultra | 0.75 | 796 | 550 | 914 | +118 | INSIDE | 2,068,687 |
+| high + Standard image quality (fresh run) | 0.75 | 583 | 349 | 590 | +7 | INSIDE | 1,258,237 |
+| high + Clean image quality (fresh run) | 0.50 | 582 | 349 | 590 | +8 | INSIDE | 1,238,526 |
+
+- The 3 new R23 draw calls (relief, patches, gutter grit) are in these numbers. Update 23 probe: 339 / 409 / 540 / 804 calls, fps 1.25 / 1.0 / 0.75 / 0.5, Clean at high 534 -> 536 calls, fps 0.75 -> 0.50. Tier readings vary with the traffic loaded at that moment (low 339 -> 507, high 540 -> 543).
+- In the first probe, the readings right after the ultra tier are higher (Standard 767 calls at 0.75 fps, Clean 759 calls at 0.50 fps) because ultra traffic is still loaded; the fresh run (`sc_r23_iq.cjs`, Standard 583 / Clean 582 calls, fps 0.75 / 0.50) is the Standard vs Clean comparison.
+- Low tier headroom is only +7 calls.
+
+## Not proven
+- Fast pan temporal residual is still worse than TAA off (+7.2 % MC; Update 23 was +2.6 % on its scene, +8.2 % on this scene). Edge noise is lower (-19.6 %) but that is not enough for a win on the temporal number.
+- MAD did not improve: 80.38 -> 83.93 (ref_a), 63.88 -> 64.24 (ref_b). No band correction lowered both; all reverted.
+- Band gaps left open: ref_a far buildings and pavement too dark (-0.305, -0.252 luma), ref_b sky too saturated and too blue (sat +0.382, B/G +0.95), ref_b pavement over-magenta (R/G 7.21 vs 1.71), all walls slightly too saturated in ref_a.
+- Car-window glass was not separately shot; the refraction proof is the lobby window and hotel windows.
+- The kerb/gutter view is partly blocked by a parked van; the gutter grit strip is seen only as a dark strip.
+- Walking translation was emulated at fixed step per frame in software GL (no real 30 fps run). fps numbers are software GL only, relative.
+- Tiling repeat: measured by autocorrelation on rendered frames, not a per-pixel material ID pass; the 3.6 m period itself is by construction (world / 3.6 m UVs) and is longer than the 3 m view width at 3 m, so the "no repeat peak" result is partly by construction.
+
+## Windows steps for Amrit
+1. Open https://vice-harbor-75dm0r.freebuff.site/download/ and click the green Download button (219,511,161 bytes; check the SHA-256 shown on the page matches `e54ca6197eb26849dc4de73a7af3cde51e509d3c25dfab8bb1d7d5a6bc94bb47`).
+2. If Windows SmartScreen says "Windows protected your PC": More info -> Run anyway.
+3. Unzip the whole `ViceHarbor-Windows-x64` folder, then double-click `ViceHarbor.exe` inside it.
+4. Click **Click to play**, press F11 for fullscreen. Quality: Settings -> tier low / medium / high / ultra; Image quality Standard / Clean.
+5. Stand at eye height on Ocean Drive (walk to a hotel wall at 1 to 3 m), look at the kerb, the pavement, a lobby window, and a hotel sign from 20 m.
+
 # Update 23 (v3.2.0) - "A clean image and a full street on every tier": evidence
 
 Build: from v3.1.0 (Update 22), `APP_VERSION = '3.2.0'`. Ship file: `ViceHarbor-Windows-x64.zip`, **219,498,277 bytes** (209.3 MiB), SHA-256 `9bfbbc31689772a92308e365096487a9b13fa696410f1d54ed8de44717ad1ec9` (built by `node tools/build-desktop.cjs`; HEAD length 219,498,277 and the SHA-256 of the downloaded live file match). Every picture comes from the Electron app on the software renderer (SwiftShader, no GPU) at 1280x720. Electron was driven by `tools/r3.cjs`.
@@ -103,156 +224,3 @@ v3.1.0 on the same probe: 327 / 400 / 535 / 545 calls. The budget holds at all f
 - MAD did not improve (ref_b +0.35, ref_a 0.00).
 - Windows GPU frame rate and Windows behaviour were not tested here (software GL only).
 - Logs: `r22_final_a.out`, `r22_final_b3.out`, `r22_final_c.out`, `r22_final_d.out` (AA), `r22_pan_rail.out`, `r22_pan_fast.out`, `r22_tiers.out`, `r22_contact.out`, `r22_queue.out`, `r22_refsave.out`, `r22_probe_d.out`, `r22_probe_c.out` (ultra night), `r22_mad*.out`; builder `build/research/mk_r22_evidence.py`.
-
----
-
-# Update 22 (v3.1.0) - "The picture and the crowd": evidence
-
-Built from v3.0.0 (Update 21). Ship file: `ViceHarbor-Windows-x64.zip`, **219,494,592 bytes** (209.3 MiB), SHA-256 `69f19e81c40ca45eb32abdd4eecbbe958a6592eed0980a6ea90c5aaf298c4eec` (built by `node tools/build-desktop.cjs`, checked against the live file after upload). Every picture here comes from the Electron app on the software renderer (SwiftShader, no GPU) at 1280x720, 100 percent resolution scale. Electron was driven by `tools/r3.cjs` with the scripts listed at the end.
-
-## 1. Image quality
-
-### What changed
-- `public/round21.js`: a temporal anti-aliasing pass (TAA) right after the scene render. The camera projection gets 16 Halton(2,3) sub-pixel jitter steps; the history is reprojected with depth (un-jittered view-projection matrices); the history is clamped to the 3x3 neighbourhood of the current frame (0.22 of the range); a cut resets the history (no history, camera moved more than 2.5 m, view direction dot below 0.992, scene change); the history ping-pongs in half-float targets; the result is blended at alpha 0.20 and FXAA runs after it. 2 extra draws when on (TAA + copy), 1 when off.
-- Far haze (`hazeTick`): clear-weather fog density is held at 0.00261 (Update 21 about 0.0015) and never reduced in rain or dusk. It is not removed at distance.
-- R18 strip movers now wrap at 70 m outside the strip (was 16 m).
-
-### Proof: 1:1 crops, same camera, same frozen frame
-Before = FXAA only (Update 21 path, TAA off). After = TAA + FXAA. Picture: `shots/r21_evidence_aa.png` (1:1, 480x270 crops from the same frames).
-
-| crop (1:1, 480x270) | edge noise before | edge noise after | change | edge gradient before | edge gradient after |
-|---|---|---|---|---|---|
-| balcony railings and fire escape | 37.13 | 42.75 | **+15.1 %** | 158.1 | 170.2 |
-| palm head and wires | 38.71 | 36.86 | -4.8 % | 156.6 | 147.9 |
-| OCEAN VIEW neon tubes | 47.27 | 49.60 | **+4.9 %** | 202.3 | 206.9 |
-| hotel roofline and cornice | 39.56 | 39.42 | -0.4 % | 162.3 | 161.9 |
-
-Edge noise = mean |luminance - 3x3 mean| on edge pixels (gradient above 0.06) x1000. Edge gradient = mean gradient on the same pixels (sharpness check: it must not fall by much).
-
-### Proof: slow pan
-5 frames, camera yaw advances 0.45 degrees per frame (about 14 px per frame; a slow walk/turn). Script `sc_r21_aa_pan.cjs`, pictures `shots/r21_evidence_pan.png`.
-
-| pan (palm head and wires) | raw edge flicker | motion-compensated edge flicker |
-|---|---|---|
-| FXAA only | 69.41 | 53.45 |
-| TAA + FXAA | 66.91 (-3.6 %) | 48.27 (**-9.7 %**) |
-
-Flicker = mean |frame_t - frame_{t-1}| on edge pixels x1000; motion-compensated = frames aligned by phase correlation (shift 4 px in x each step), then the high-pass difference on mutual edge pixels.
-
-### What is NOT proved here
-- The still-frame noise number fell on 2 of 4 crops only. On the railings and the neon tubes it rose (sharper edges with residual sub-pixel aliasing), and single-pixel overshoot counts rose too. TAA keeps edges sharper; it did not make the still crops numerically cleaner everywhere.
-- The slow-pan gain is small (-9.7 %). Stair-steps are still visible at 1:1 on high-contrast diagonals.
-- Resolution scaling: the screenshots are taken at 100 percent (`photoRes(1)` restores the base pixel ratio). Scaling below/above 100 percent was not re-measured in this round.
-
-### Draw distance fade at 300 m
-Fog is FogExp2: haze = 1 - exp(-(density * d)^2) with density 0.00261:
-
-| distance | 100 m | 150 m | 200 m | 300 m | 400 m |
-|---|---|---|---|---|---|
-| v3.1.0 haze | 6.6 % | 14.2 % | 23.8 % | **45.8 %** | 66.4 % |
-| v3.0.0 haze (0.0015) | 2.2 % | 5.0 % | 8.7 % | 18.3 % | 30.2 % |
-
-Picture: `shots/r21_far300_day.png` (camera at the south end of Ocean Drive looking north; the strip ends at 152 m and reads through the haze; the far city beyond it sits in 30-45 percent haze). Limitation: the strip is 152 m long, so the 300 m number is the fog curve applied to the far city, not 300 m of strip geometry.
-
-## 2. Crowd and traffic
-
-### What was added (`public/round21crowd.js`, joins the R18 strip actors on high and ultra)
-48 new people (21 moving, 27 posed) on top of the 36 R18 strip actors = 84 in the world:
-
-| behaviour / pose | count | notes |
-|---|---|---|
-| walking groups | 3 groups (7 people) | walk together, talk heads turn |
-| couples | 3 (6 people) | walk arm in arm, close |
-| zebra crossers | 4 | two crossings (z 24 and z 86) |
-| joggers | 2 | walk-run along the promenade |
-| bench sitters (sit, sitback, sitphone) | 10 | 5 benches on the promenade |
-| cafe sitters (sit, sitcross, sitphone) | 4 | tables at the Ocean View cafe |
-| leaners (lean, leanwall) | 5 | sea wall and shopfront wall |
-| road workers (shovel, hail) | 3 | cones and a roadworks board |
-| vendor | 1 | new cart with umbrella |
-| bus stop queue (wait) | 3 | new shelter (frame, glass, sign) |
-| photographers (photog) | 2 | at the railing, facing the beach |
-| queued / double-parked cars | 7 | at the lights and the kerb; brake lights on |
-| extra moving cars | 3 | join the 9 R18 movers |
-
-11 poses in total: sit, sitback, sitcross, sitphone, lean, leanwall, photog, shovel, hail, vendor, wait. 7 merged props (bus stop frame, glass, sign; cart; cart umbrella; cones; roadworks board). The pose layer re-applies bones every tick while frozen and R20's gait layer skips these actors (`noGait`).
-
-### Numbers: actors and cars inside the camera frustum (high tier, frozen frame, `__game.r21.crowdCount()`)
-Camera: Ocean Drive road at 13.0 h, 17.55 h, 21.6 h; and the 300 m road view (15.0 h). Pictures: `shots/r21_evidence_crowd.png`, `shots/r21_crowd_day.png`, `r21_crowd_sunset.png`, `r21_crowd_night.png`, `r21_far300_day.png`.
-
-| view | actors | of which R18 / new | moving / posed | kids | cars | queued | parked R18 | moving R18 |
-|---|---|---|---|---|---|---|---|---|
-| Ocean Drive day (13.0 h) | **69** | 33 / 36 | 17 / 19 | 2 | **30** | 7 | 14 | 6 |
-| Ocean Drive sunset (17.55 h) | **69** | 33 / 36 | 17 / 19 | 2 | **30** | 7 | 14 | 6 |
-| Ocean Drive night (21.6 h) | **67** | 33 / 34 | 15 / 19 | 2 | **30** | 7 | 14 | 6 |
-| road view toward 300 m (15.0 h) | 56 | 31 / 25 | 10 / 15 | 0 | 23 | 4 | 11 | 6 |
-| ref_a preset (16.9 h, close framing) | 19 | 12 / 7 | 3 / 4 | 0 | 13 | 3 | 7 | 3 |
-
-Kinds in the day view: sunbather 6, walker 5, stander 22, gwalk 12, cross 4, jog 1, sitter 10, leaner 5, worker 3, photog 1. Draw calls inside the camera frustum are counted even if a body is partly hidden behind a car.
-
-### What is NOT proved here
-- Low and medium tiers do not show the 48 new actors (R18 `maxA` 12 and 34, all original actors). The new crowd and the 7 queued cars are high/ultra only.
-- The new cars are queued/stationary at the lights; they do not drive off when the light changes (the base traffic lights are not simulated for them).
-- Seated, leaning and hand poses are static bone poses; no IK contact on seats, tables or railings. Walk groups and couples move in a straight line; they do not steer around obstacles.
-
-## 3. Post and colour
-
-### What changed
-- Own bloom: bright pass (threshold 0.86, knee 0.16) -> 2 blur passes at half resolution -> additive composite (strength 0.42, radius 1.0). 4 draws replace the 11-draw UnrealBloom pass; it only acts on light sources above the knee.
-- Finish pass (last): filmic S-curve (contrast 0.22), black point toe 0.012, saturation 1.05, colour-keeping highlight shoulder at 0.80 (luminance compresses, chroma is kept), vignette 0.34.
-- A "before" state reproduces the Update 21 path (old bloom, no shoulder, no finish, no TAA, base fog) on the same frozen frame and camera.
-
-### Pictures: `shots/r21_evidence_post.png`
-Rows: the sun over the city at 17.35 h (elevated camera over the beach), the shaded hotel shopfront corner at 13.0 h, the Ocean View neon at 21.4 h. Before left, after right.
-
-| shot | bright pixels (> 0.82 lum) | colour of bright pixels (mean saturation) | white-clipped pixels (all channels > 0.94) | darkest 5 % luminance | pixels below 0.02 | p99 luminance |
-|---|---|---|---|---|---|---|
-| sun, before | 310,640 | 0.0714 | 0 | 0.1087 | 1 | 0.877 |
-| sun, after | 308,319 | **0.0794 (+11.2 %)** | 0 | **0.0893** | 4 | 0.878 |
-| shaded corner, before | 49,032 | 0.1415 | 0 | 0.0419 | 0 | 0.859 |
-| shaded corner, after | 48,580 | 0.1412 | 0 | **0.0369 (-11.9 %)** | 0 | 0.859 |
-| neon, before | 40,822 | 0.0973 | 0 | 0.0056 | 96,482 | 0.864 |
-| neon, after | 35,627 | **0.1073 (+10.3 %)** | 0 | **0.0020** | 159,499 | 0.861 |
-
-Reading: highlights keep more colour (sun +11 %, neon +10 %), the top of the range does not clip (p99 unchanged, 0 white-clipped pixels), the dark end is not washed out (darkest 5 % falls 12-18 %, and 65 % more neon-night pixels reach true black). The shaded corner shot is the recessed hotel frontage with open doorways at midday; a true room interior was not re-shot this round (interiors need the gameplay path).
-
-### Five reference presets re-shot (high tier, frozen, same cameras as Update 21)
-Pictures: `shots/r21_evidence_refs.png`; single frames in `shots/r21/r21_ref_a.png`, `r21_ref_b.png`, `r21_beach_day.png`, `r21_beach_sunset.png`, `r21_beach_night.png`.
-
-| preset | camera / hour | MAD vs GTA VI reference v3.0.0 | MAD v3.1.0 | change | draw calls (reset + 1 render) | triangles | actors / cars in frame |
-|---|---|---|---|---|---|---|---|
-| ref_a | Ocean Drive, 16.9 h | 80.26 | 80.38 | +0.12 | 857 | 1,886,600 | 19 / 13 |
-| ref_b | Ocean View front, 21.4 h | 62.81 | 63.53 | +0.72 | 902 | 2,131,615 | 37 / 19 |
-| beach_day | beachfront strip, 12.5 h | - (no GTA ref) | - | - | 780 | 1,946,351 | 63 / 24 |
-| beach_sunset | beachfront strip, 17.35 h | - | - | - | 786 | 1,941,219 | 63 / 24 |
-| beach_night | beachfront strip, 21.5 h | - | - | - | 782 | 1,901,008 | 63 / 23 |
-
-Honest result: MAD got slightly worse on both reference pairs (+0.12 and +0.72, 0-255 scale). The frames changed content (queued cars, parked cars, new people) and gained haze and TAA; the post chain was not tuned against the MAD number. The other three presets have no GTA VI reference frame, so no MAD is reported for them.
-
-## 4. Budget
-
-Same probe as Update 21 (`sc_r21_probe2.cjs` = `sc_r20_probe2.cjs`): three reference shots, `refEnd()`, start view, `setQuality(tier)`, 1.8 s, 4 s of rAF frames, read `__game.renderInfo()`. Log: `build/logs/r21_probe2e.out`. Table image: `shots/r21_evidence_budget.png`.
-
-| tier | budget | v3.0.0 probe | **v3.1.0 probe calls** | inside | triangles | single frame calls (probe3) | single frame triangles | fps |
-|---|---|---|---|---|---|---|---|---|
-| low | 514 | 327 | **327** | yes | 503,604 | 334 | 534,556 | 1.25 |
-| medium | 631 | 599 | **400** | yes | 1,004,094 | 401 | 793,008 | 1.0 |
-| high | 590 | 619 (29 over) | **535** | yes, 55 under | 1,348,463 | 541 | 1,184,082 | 0.75 |
-| ultra | 914 | 676 | **545** | yes | 1,403,654 | 542 | 1,215,345 | 0.75 |
-
-**The budget holds at all four tiers.** High is 535 against 590 (was 619): 84 under v3.0.0. Single-frame check (`sc_r21_probe3.cjs`, `r21_probe3b.out`; v3.0.0: 324 / 644 / 636 / 659).
-
-Where the calls went (high tier, `__game.r21.breakdown()` at ref_a, reset + one render per step, log `r21_budget1.out`):
-- one 4-draw light bloom replaces the 11-draw UnrealBloom pass (-7); TAA adds 2 when on;
-- every strip actor in view uses the single-draw close body: 84 actors (R18 + new) at 1 colour draw + 1 shadow draw inside 14 m, instead of 8-10 skinned meshes each; actors behind the camera draw nothing; close bodies are pre-built once when the crowd is created, one per tick after that (max 8);
-- R18 parked cars follow the strip range; R18 movers and queued cars are culled at 95 m (before, "isTraffic=false, isParked=false" cars were drawn at any distance, which is what pushed ultra to 950 in the first probe run);
-- city people use the single-draw close body out to 17 / 26 / 30 m (medium / high / ultra) instead of the 8-10 draw rig band, impostor beyond;
-- close-body shadows only inside 14 m.
-
-Full reference views on high are heavier than the probe (GTAO is on at high and ultra): ref_a 857 calls / 1.89 M triangles, ref_b 902 / 2.13 M, beach_day 780 / 1.95 M; crowd day view 807 / 2.25 M with 69 actors and 30 cars in frame. GTAO alone was 142 calls at ref_a. This is stated plainly: the probe budget holds, the full strip view draws more than the probe.
-
-## Reproduce
-- R21 module: `public/round21.js` (TAA, bloom, finish, haze, view/compare/series/count/breakdown debug). Crowd: `public/round21crowd.js`. Wiring: `public/game.js` (R21 ctx, tick, APP_VERSION 3.1.0); `public/round19.js` (actor LOD, city ped LOD, shadow range); `public/round18.js` (maxA 12 / 34 / 999, mover wrap, extra movers, staged parked cars); `public/round20.js` (noGait skip).
-- Scripts: `sc_r21_aa_a.cjs`, `sc_r21_aa_b.cjs`, `sc_r21_aa_neon.cjs`, `sc_r21_aa_pan.cjs`, `sc_r21_final1.cjs` (5 presets), `sc_r21_final2.cjs` (crowd views + 300 m road), `sc_r21_final3.cjs` (post pairs), `sc_r21_probe2.cjs`, `sc_r21_probe3.cjs`, `sc_r21_budget.cjs`, `sc_r21_diag4.cjs`, `sc_r21_diag5.cjs`, `sc_r21_diag6.cjs`; metrics `r21_metrics.py`; evidence composer `mk_r21_evidence.py`.
-- Logs: `build/logs/r21_*.out`; build summary `build/logs/r21_build.out`.
-- Pictures: `shots/r21_evidence_aa.png`, `r21_evidence_pan.png`, `r21_evidence_post.png`, `r21_evidence_crowd.png`, `r21_evidence_refs.png`, `r21_evidence_budget.png`, `r21_evidence_aa_table.png`, and the individual frames in `shots/r21/`.
