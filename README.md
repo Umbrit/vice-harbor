@@ -1,40 +1,53 @@
-# Vice Harbor - Windows Desktop App
+# Vice Harbor
 
-Update 40 (v3.19.0), "the city at real size under the locked camera": the camera is unchanged from R38. The left hotel wall, OCEAN VIEW sign, DIXON tower and blade sign, hero car, near-right crowd and the right/lower half were rebuilt at real dimensions for the locked camera. Honest limits at the end of this section.
+A browser and desktop (Electron) open-world street scene, built round by round against reference frame ref_06.
 
-- **Download page:** https://vice-harbor-75dm0r.freebuff.site/download/
-- **Direct zip (219,653,822 bytes / 209.5 MiB):** https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip
-- **SHA-256 of the zip:** `ee28d3d91172f7c9b8f3f325503e0abcfdd4724e368efa3dba1c5678580752de`
-- **Release notes:** https://github.com/Umbrit/vice-harbor/releases/tag/v3.19.0
-- **Evidence file (numbered proofs, numbers, pictures in `shots/`):** shots/r39-EVIDENCE.md
+- **Download (Windows x64 zip):** https://vice-harbor-75dm0r.freebuff.site/download/
+- **Release notes v3.20.0:** https://github.com/Umbrit/vice-harbor/releases/tag/v3.20.0
+- **Proof folder:** [shots/r40](shots/r40) - [EVIDENCE.md](shots/r40/EVIDENCE.md), numbers.json, region table, cards, side-by-side crops for the five regions
 
-## New in Update 40 (v3.19.0) - "the city at real size under the locked camera"
+Update 41 (v3.20.0), "ref_b looked at first, five regions worked one at a time": the camera is locked exactly as in R39 (`lookOpts([200.26, 1.45, 70.63], [195.77, -0.028, 61.82], {fov: 62})`); only the scene changed.
 
-- **Camera unchanged (locked):** `lookOpts([200.26, 1.45, 70.63], [195.77, -0.028, 61.82], {fov: 62})`. No eye, pitch, yaw, roll or fov value changed. No lens group, no scaled clone, no 2D card, no screen-locked texture, no render-time fov override.
-- **Left hotel wall rebuilt at real size** (`public/round39.js`, `round18.js`): one merged vertex-colour facade mesh at x 193.42 m, two storeys with window sills at 2.10 m and 4.00 m (1.05 x 1.30 m windows, 1.67 m bay pitch), sills, ledges, tan lobby band with two door recesses (z 64.55-65.35 and 66.45-67.25) and lit interior, maroon awning at y 0.92-1.08 m with a pink neon lip, hot-pink corner pilaster and north return wall. Upper wall (84, 58, 52) -> (119, 59, 82) (ref (131, 50, 70)); mid wall (50, 29, 39) -> (110, 47, 77) (ref (146, 65, 99)).
-- **OCEAN VIEW sign rebuilt from the reference:** letters 0.50 m tall, plane 3.22 x 0.56 m at y 1.51 m, z 66.45 m (was the R38 5.4 x 0.86 m fascia plus a full-size additive halo in the wrong place). New white-core / pink-glow texture on the sign and its halo (halo opacity 0.12, emissive 2.6). Sign rect (47, 9, 34) -> (110, 35, 69) (ref (201, 98, 130)); OCEAN sign rect luma>200 1176, frame non-sign >200 9087, clip>=254 0.
-- **DIXON tower is a real facade now** (`public/round35.js`, `round31.js`): the screen-space palette lookup (`towerPal`) is deleted. The facade is a UV-space texture: 1.70 m window bays, 3.10 m floor lines, lit-window fraction 5.5 percent, warm balcony stack on the corner bays, dark base. The tower box moved from (211.57, 27.07) to **(222.57, 25.86)**, i.e. **11.0 m east and 1.2 m south**, same heading -0.2541 rad, so its near face passes 0.35 m behind the blade sign (in R38 the sign was inside the box). Tower spot light off, map 0.10, white point lowered 1.0 -> 0.992 (blade glyphs still peak at luma 203: DIXON sign-rect luma>200 is 41, a known miss; frame clip>=254 is 0). Tower (53, 40, 38) -> (43, 36, 35) (ref (64, 50, 53)); DIXON sign rect (151, 113, 75) -> (54, 57, 60) (ref (109, 102, 96)).
-- **Hero car turned round, lit rear facing the camera** (`public/round32.js`, `round39.js`): centre (199.4975, 67.4259), heading 2.8569 rad (0.05 m east, 0.48 m south and a 176.3 deg turn about its own centre so the rear, lamps and plate, faces the eye). The roof bar projects to [787, 262, 3.16] (px, row, depth), inside the reference bar window x 773..838 rows 248..278. Real tail lamp lenses on the rear panel (two 0.74 x 0.19 m red lenses plus the centre bar, tone-mapped-off emissive colour) and a red point light (0.3 cd, 1.8 m); the seated woman moved down 0.34 m and to local z -1.58 onto the boot lid. Car (51, 49, 54) -> (123, 55, 43) (ref (71, 36, 39)); plate rect (5, 8, 16) -> (136, 16, 24) (ref (167, 136, 130)).
-- **Near-right crowd moved out of the frame, not deleted:** R18 actors 11, 14-22, 25-28 stand on the west sidewalk behind the camera (z 74.0-84.6 m, x 194.55-195.2); R31 left cop at (197.39, 69.56), right cop at (200.85, 67.80), woman by the hero car at (194.9, 80.3), white-top actor behind the eye at (194.95, 83.9). All still in the world.
-- **Right and lower half:** R36 blue-glass block evaluated and left off in ref_b (on: saturated blue where the reference is grey-pink); R34 cream facade multiplied to warm beige (DAD building (107, 104, 177) -> (63, 41, 24), ref (80, 58, 48)); R33 glow quad hidden; R35 palm 2 brighter (palm (67, 66, 98) -> (50, 41, 25), ref (91, 77, 62)); fill light 0.5 -> 0.14 and phone light 0.26 -> 0.18 (road bottom-mid (87, 59, 57) -> (30, 25, 43), ref (26, 15, 14); bottom-right (81, 67, 54) -> (81, 67, 54), ref (27, 20, 18)).
-- **Numbers (3 reps, spread in numbers.json):** 640: R38 72.152/52.085/61.988/69.970 -> R39 **71.878 / 48.689 / 61.963 / 69.954** (targets 72.221/45.910/61.992/69.961); 1280: R38 73.707/52.953/62.447/71.829 -> R39 **73.485 / 49.823 / 62.396 / 71.866** (targets 73.876/46.568/62.424/71.870). **Met:** 640 ref_a 71.878; 640 ref_c 61.963; 640 ref_d 69.954; 1280 ref_a 73.485; 1280 ref_c 62.396; 1280 ref_d 71.866. **Missed:** 640 ref_b 48.689 (target 45.910); 1280 ref_b 49.823 (target 46.568).
-- **Band rows 240-360 x 640-980 MAD: R38 69.00 -> R39 68.48** (target <= 52.79: NOT MET). Sub-bands: 240..270 75.1 (R38 70.7), 270..300 82.1 (R38 85.8), 300..330 65.2 (R38 64.7), 330..360 51.4 (R38 54.7). Card `shots/r39/r39-band.png`.
-- **Tower grid 6x4: 5/24 strict** (R38 7/24, R37 21/24), pixel-MAD<=10 0/24. Misses: r0c0, r0c1, r0c3, r0c4, r0c5, r1c0, r1c1, r1c4, r1c5, r2c0, r2c1, r2c3, r2c4, r2c5, r3c0, r3c1, r3c2, r3c3, r3c5. Card `shots/r39/r39-tower.png`.
-- **White and budget:** DIXON sign-rect luma>200 41, OCEAN sign-rect luma>200 1176, frame non-sign >200 9087, frame clip>=254 0 (R37 1500 / 8764 / 0). Draw calls: low **307**/514, medium **417**/631, high **577**/590, ultra **576**/914 - all inside budget.
-- **Proof stills (night 0.30 m + forced context loss + restore):** r35_phone (lumaMean 0.169), r35_phone_030 (lumaMean 0.248), wide_scene (lumaMean 0.207), ref_b (lumaMean 0.198), after_ctxloss (lumaMean 0.301); night 0.30 m: bytes 2087457, lumaMean 0.248 (0..1), max 255, black frac 0.044. Context-loss guards kept. Card `shots/r39/r39-proof.png`.
-- **Limits (not proved):** Not every target met (see Missed above). Tower grid 5/24; the blue-lit glass band around rows 246-302 is still absent; the hero lamps project lower/left of the reference red-lamp patch and the car/road bottom-right are brighter than the reference; fov carries +/- 2 deg; SwiftShader context loss trigger not isolated; real GPUs not tested.
+## New in Update 41 (v3.20.0)
 
-## Earlier: Update 39 (v3.18.0) - "lock the solved camera, change the city"
+- **Hero car** (`round32.js`, `round39.js`): moved to a real distance behind the camera, centre (198.65, 70.66), heading 0.471 rad, rear panel about 3.1 m from the eye. Two 0.72 x 0.15 m lamp lenses on the rear panel (local x +/-0.52, y 0.905, z -2.388), own dim lens material (no HDR brake material), red point light 0.3 cd, ground pool off. Car rect (123,55,43) -> (32,23,31) (ref (71,36,39)); red-lamp patch (400-560, 370-430) (35,18,26) -> (105,69,68) (ref (168,108,99)).
+- **OCEAN VIEW sign** (`round39.js`): dark backing board removed, sign texture background wall pink `#d8578f` with a white core, emissive 5.0, halo capped at 0.12. Sign rect (110,35,69) -> (111,44,82) (ref (201,98,130)).
+- **DIXON tower + blade sign** (`round35.js`, `round39.js`): tower wall lifted to [74,61,62], dark [64,54,56], fewer/smaller lit windows (3 percent), tower emissive 1.5; R18 palm moved from z 33 to z 20; blade white point 0.9985. Tower mean (43,36,35) -> (45,38,36) (ref (64,50,53)); sign rect (54,57,60) -> (61,64,67) (ref (109,102,96)); sign-rect luma>200 60 px (target 1300-1500).
+- **Road and lower right:** R36 blue-glass wall retuned (grey-blue upper floors, blue band floors 5-6) and tested on: read (20,31,89) upper and (5,12,59) band vs reference (67,60,68) and (76,94,176), left OFF in ref_b. Road light pool removed. Road bottom-mid (30,25,43) -> (88,58,56) (ref (26,15,14)); bottom-left (29,22,27) -> (11,12,19) (ref (51,28,29)); bottom-right (81,67,54) -> (81,67,54) (ref (27,20,18)); blue rows 246-302 (82,56,64) -> (57,46,39) (ref (105,96,146)).
 
-- Camera locked as the ref_b preset `lookOpts([200.26, 1.45, 70.63], [195.77, -0.028, 61.82], {fov: 62})` (height 1.45 m, pitch -8.5 deg, yaw 27.0 deg left, roll 0, vfov 62 from a two-method lens solve 61 +/- 2 deg). DIXON tower moved to (211.57, 27.07); hero car at (199.45, 66.95), bar [798, 263, 3.6]; OCEAN VIEW neon became a 5.4 x 0.86 m fascia; three foreground people at real heights (1.74 / 1.72 / 1.70 m). Numbers: 640 R38 72.152 / 52.085 / 61.988 / 69.970; 1280 73.707 / 52.953 / 62.447 / 71.829; band 69.00; tower grid 7/24; draw calls 325 / 428 / 588 / 589. Full detail: `shots/r38-EVIDENCE.md`.
+## Numbers (deterministic harness, 3 reps, spread in numbers.json)
 
-## Earlier updates
+| res | ref_a | ref_b | ref_c | ref_d | ref_b target |
+|---|---|---|---|---|---|
+| 640 | 71.927 | **50.024** | 62.003 | 70.073 | 45.910 |
+| 1280 | 73.390 | **49.899** | 62.434 | 72.008 | 46.568 |
 
-- **Update 38 (v3.17.0) "solve the camera"**: reference camera solved from the frame (height 1.45 m, pitch -8.5 deg, yaw 27.0 deg, ground (200.26, 70.63), fov 62 assumed); R36 lens group and 2.46x car clone removed; R37 numbers 640 72.221 / 45.910 / 61.992 / 69.961, 1280 73.876 / 46.568 / 62.424 / 71.870; tower grid 21/24; draw calls 566 high. Detail: `shots/r37-EVIDENCE.md`.
-- **Update 37 (v3.16.0) "where things really are"**: light bar lens group at real size, blue-lit glass wall (`round36.js`), night context-loss guards, sign white 1528 px above luma 200; tower grid 22/24; band 60.56. Detail: `shots/r36-EVIDENCE.md`.
-- **Update 36 (v3.15.0) "real 3D, no cards"**: white DIXON sign (peak 255), 9 x 6 tower palette on the R31 tower box, three life.js foreground actors, chosen-fov close-up stills, draw calls 304 / 415 / 579 / 583. Detail: `shots/r35-EVIDENCE.md`.
-- **Update 35 (v3.14.0) "the frame in detail"**: DIXON glyphs in pixel space, tower body colour, matte foreground card (band 52.79), cream facade; draw calls 316 / 415 / 579 / 585. Detail: `shots/r34-EVIDENCE.md`.
-- **Update 34 (v3.13.0) "the sky half of the frame"**: night sky gradient, DIXON tower moved 5.5 m west with blade and blue base glow, extra palm, contact scan for the arm-on-rail pose; draw calls 315 / 417 / 572 / 577. Detail: `shots/r33-EVIDENCE.md`.
-- **Update 33 (v3.12.0) "the parts that still read fake in the frame"**: R32 hero sports car (28106 tris, 15 meshes), 9-actor crowd, tower detail geometry, swaying palms; draw calls 307 / 421 / 575 / 838. Detail: `shots/r32-EVIDENCE.md`.
-- **Update 32 (v3.11.0) "the street itself"**: `round31.js` street layer (OCEAN VIEW sign, blade sign, new towers, palms, kerb furniture, 7 actors), frontage-zone LOD; draw calls 297 / 421 / 578 / 581. Detail: `shots/r31-EVIDENCE.md`.
-- **Updates 28 to 31 (v3.7.0 to v3.10.0)**: condo time-of-day and sky passes, close head rebuild, deterministic harness, four-step hotel stoop, night-only pink hotel wash. Detail: `shots/r30-EVIDENCE.md`, `shots/r29-EVIDENCE.md`, `shots/r28-EVIDENCE.md`, `shots/r27-EVIDENCE.md`. All content of Updates 1 to 39 is included in the v3.19.0 zip.
+- Band rows 240-360 x 640-980: **76.20** (R39 68.48; target <= 52.79: NOT MET). Sub-bands: 240..270 86.1, 270..300 89.5, 300..330 68.2, 330..360 61.0.
+- Tower grid strict: **5/24** (R39 5/24). Deltas for every miss are in EVIDENCE.md. Sign-rect luma>200: 60 px, clip>=254: 0.
+- Draw calls: low 307/514, medium 417/631, high 577/590, ultra 576/914. Night check and context-loss guard: see shots/r40/EVIDENCE.md.
+
+## Targets met / missed
+
+- 640 ref_a: MISSED, 71.927 (R39 71.878, target <= 71.878).
+- 640 ref_b: MISSED, 50.024 (R39 48.689, target <= 45.910).
+- 640 ref_c: MISSED, 62.003 (R39 61.963, target <= 61.963).
+- 640 ref_d: MISSED, 70.073 (R39 69.954, target <= 69.954).
+- 1280 ref_a: MET, 73.390 (R39 73.485, target <= 73.485).
+- 1280 ref_b: MISSED, 49.899 (R39 49.823, target <= 46.568).
+- 1280 ref_c: MISSED, 62.434 (R39 62.396, target <= 62.396).
+- 1280 ref_d: MISSED, 72.008 (R39 71.866, target <= 71.866).
+- Band rows 240-360 x 640-980: MISSED, 76.20 (R39 68.48, target <= 52.79).
+- Tower grid strict: MISSED, 5/24 (target 24/24; R39 5/24).
+- DIXON sign-rect luma>200: MISSED, 60 px (target 1300-1500); clip>=254: 0 px (target 0); max luma 203.
+- OCEAN sign to (201,98,130): MISSED, R40 ([111, 44, 82]), R39 ([110, 35, 69]).
+- Hero car body to (71,36,39): MISSED, R40 ([32, 23, 31]), R39 ([123, 55, 43]).
+- Car red-lamp patch to (168,108,99): MISSED, R40 ([105, 69, 68]), R39 ([35, 18, 26]).
+- Plate white digits to (167,136,130): MISSED, R40 ([0, 3, 8]), R39 ([136, 16, 24]); frame white pixels luma>200 in the car rect 0.
+- Road bottom-right to (27,20,18): MISSED, R40 ([81, 67, 54]), R39 ([81, 67, 54]).
+- Road bottom-left to (51,28,29): MISSED, R40 ([11, 12, 19]), R39 ([29, 22, 27]).
+- Blue-lit glass band rows 246-302 to (76,94,176): MISSED, R40 ([57, 46, 39]), R39 ([82, 56, 64]).
+
+## Earlier releases
+
+- v3.19.0 Update 40: the city at real size under the locked camera - [shots/r39-EVIDENCE.md](shots/r39-EVIDENCE.md)
+- v3.18.0 Update 39, v3.17.0 Update 38, v3.16.0 Update 37: see the releases page.
