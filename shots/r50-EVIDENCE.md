@@ -46,6 +46,9 @@ Grid: r0c0 -13/-3/-14 FAIL | r0c1 -14/-12/-7 FAIL | r0c2 -2/+2/+8 ok | r0c3 +6/+
 - Blue-glass 760-940 mean (48,52,55) vs (67,60,68), MAD 43.85: path `round36.js` paintFacade / `r36-bld-mat` (`r36-bld-face`, emissiveIntensity 0.82). Lever tried: fl<=4 gain r*1.50 g*1.20 b*1.33 -> probe r50bg1 mean before (48,52,55) after (48,52,55), MAD 43.85 -> 43.85 (no effect: that facade does not draw the region in the ship state). Reverted.
 - OCEAN sign mean (213,108,141) vs (201,98,130), MAD 62.38: path `round39.js` `r42-ocean-sign` MeshBasicMaterial toneMapped=false canvas (face #d03656, shadow #ff6fa8). Lever tried: red gain 0.945 on the canvas -> probe r50bg1 mean before (213,108,141) after (215,106,142), MAD 62.38 -> 62.83 (worse). Reverted; green/blue not reached.
 
+## Parallax
+- 1.0 m lateral shift, same yaw/pitch/fov: band -90 px corr 0.241; ref_c -3 px corr 0.955; ref_d -2 px corr 0.99 (shots/r50/par/).
+
 ## Not done
 - Tower grid 24/24 (11/24): no cell probe run this round; no cell was moved, none named as breaking a line.
 - Blue-glass and OCEAN means: not reached; one lever each tried and reverted.
