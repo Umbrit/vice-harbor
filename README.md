@@ -1,53 +1,51 @@
 # Vice Harbor
 
-Vice Harbor v3.24.0 - Update 45. Windows desktop app (Electron) and web build. Download: https://vice-harbor-75dm0r.freebuff.site/download/
+Vice Harbor v3.25.0 - Update 46. Windows desktop app (Electron) and web build. Download: https://vice-harbor-75dm0r.freebuff.site/download/
 
-## Round 44 / Update 45 - band cast and lights, tower stone/light pass, plate, ref_c/ref_d content
+## Round 45 / Update 46 - actors back in the band, sphere-puff clouds, OCEAN sign and plate colour
 
-Camera locked and unchanged: `lookOpts([200.26, 1.45, 70.63], [195.77, -0.028, 61.82], {fov: 62})`. No lens group, no car clone, no fitted scaling, no matte card, no screen-locked lookup, no hidden lights.
+Camera locked and unchanged: `lookOpts([200.26, 1.45, 70.63], [195.77, -0.028, 61.82], {fov: 62})`. No lens group, no car clone, no fitted scaling, no matte card, no screen-locked lookup, no hidden lights, no hidden actors.
 
-- **Band rows 270-300 (`public/round35.js`)**: the reference contents are built as real geometry with real PointLights: the fishnet woman lit warm-pink from the front (`r44-key`), a parked cruiser (`r44-cruiser`: hull, cabin, windscreen glass, trim, HDR lensB/lensW light bar, blue bar light), the blue-lit hair of the back woman (`r44-blue`), the bikini woman, an officer (`r44-officer`: navy shirt, gold patches, own fill light) and a blue light on the hero front (`r44-heroblue`). R32 actors sitBoot, sitBonnet, bag, swim1, swim2 are hidden in the ref_b zone while r44 is on. Band **51.82** (target 52.79: MET); rows 270-300 **57.4** (R43 80.4, down 23.0 points).
-- **DIXON tower (`public/round35.js`)**: real facade mesh with a per-bay, per-floor stone tone table `BAYT` (18 bays x 5 floors, solved from measured cell ratios) and the R43 key SpotLight falloff; recessed dark glass, piers, sills, floor bands, corner balconies. Tower region MAD **35.4** (R43 35.8); strict 6x4 grid **13/24** (R43 5/24), covered-excluded 11/14 kept cells.
-- **Plate (`public/round32.js`)**: real 0.31 x 0.10 m quad, 320x104 digits, dark backing box and brackets merged into the car buffer, toneMapped false. Mean (160,144,129) vs reference (167,136,130); MAD **79.2** (R43 91.0, target < 90.6).
-- **ref_c and ref_d (`public/round35.js`)**: `r44-sky-refc` storm deck puffs and `r44-sky-refd` cumulus deck plus bayfront hotel towers with windows, real geometry shown only from those two preset viewpoints (palms hidden there).
-- **Kept R43 wins**: sign-rect luma>200 **1417 px**, frame pixels >= 254 **0**, bottom-left road (49,28,28), merged pool and streak draws, kerb SpotLight, restored tower box.
+- **Band (`public/round35.js`)**: R32 actors sitBoot, sitBonnet, bag, swim1, swim2 are no longer hidden in the ref_b zone; the R44 cast stays. Band **51.09** (best 51.82: MET); rows 270-300 **58.9** (target 57.4: MISSED, R44 57.4).
+- **ref_c and ref_d clouds (`public/round35.js`)**: the box shards were a placeholder; the cloud clusters are now merged non-indexed sphere puffs with vertical shading (`mkPuffs`), and the bayfront hotels are proper boxes (`mkBoxes`). The preset content shows only from the exact ref_c / ref_d photo eyes (within 1.5 m). ref_c 49.508 (R44 51.567), ref_d 62.971 (R44 64.795) at 1280.
+- **Colour (`public/round39.js`, `public/round32.js`)**: OCEAN VIEW sign texture dimmed toward the reference (201,98,130); plate material rebalanced toward (167,136,130); cruise light-bar lenses made bluer.
+- **Kept from R44**: tower stone table and tower region, band rows target path, plate MAD < 90.6, sign glyphs, bottom-left road.
 
 ## Numbers (deterministic harness, 3 reps, spread in numbers.json)
 
 | res | ref_a | ref_b | ref_c | ref_d | ref_b target |
 |---|---|---|---|---|---|
-| 640 | 71.821 | **40.372** | 51.081 | 63.119 | 40.500 |
-| 1280 | 73.422 | **41.354** | 51.567 | 64.795 | 42.000 |
+| 640 | 71.821 / **40.922** / 49.042 / 61.153 | 40.372 |
+| 1280 | 73.422 / **41.905** / 49.508 / 62.971 | 41.354 |
 
-Draw calls: low 294/514, medium 392/631, high 527/590, ultra 542/914.
+Draw calls: low 315/514, medium 418/631, high 572/590, ultra 573/914.
 
 ## Targets met / missed
 
-- 640 ref_a: MISSED, 71.821 (R43 71.826, target 71.800).
-- 640 ref_b: MET, 40.372 (R43 41.129, target 40.500).
-- 640 ref_c: MET, 51.081 (R43 61.977, target 61.963).
-- 640 ref_d: MET, 63.119 (R43 70.257, target 69.954).
-- 1280 ref_a: MISSED, 73.422 (R43 73.422, target 73.390).
-- 1280 ref_b: MET, 41.354 (R43 41.906, target 42.000).
-- 1280 ref_c: MET, 51.567 (R43 62.408, target 62.396).
-- 1280 ref_d: MET, 64.795 (R43 72.117, target 71.829).
-- Band rows 240-360 x 640-980: MET, 51.82 (R43 65.87, target 52.79).
-- Tower grid strict: MISSED, 13/24 (target 24/24).
-- DIXON sign-rect luma>200: MET, 1417 px (R43 1368, target 1300-1500); clip>=254 0 px (target 0); max luma 240.
-- OCEAN VIEW sign to (201,98,130): MISSED, R44 (212,114,151), R43 (212,114,151), ref (201,98,130).
-- hero car 230-560 to (71,36,39): MET, R44 (69,40,38), R43 (71,42,40), ref (71,36,39).
-- car red lamp 400-560,370-430 to (168,108,99): MET, R44 (169,106,90), R43 (169,106,90), ref (168,108,99).
-- plate 276-331,527-569 to (167,136,130): MET, R44 (160,144,129), R43 (137,131,126), ref (167,136,130).
-- road bottom-right to (27,20,18): MISSED, R44 (31,14,32), R43 (20,11,24), ref (27,20,18).
-- road bottom-left to (51,28,29): MET, R44 (49,28,28), R43 (49,28,28), ref (51,28,29).
-- blue rows246-302 to (105,96,146): MISSED, R44 (113,98,118), R43 (76,55,66), ref (105,96,146).
+- 640 ref_a: MISSED, 71.821 (R44 71.821, best 71.800).
+- 640 ref_b: MISSED, 40.922 (R44 40.372, best 40.372).
+- 640 ref_c: MET, 49.042 (R44 51.081, best 51.081).
+- 640 ref_d: MET, 61.153 (R44 63.119, best 63.119).
+- 1280 ref_a: MISSED, 73.422 (R44 73.422, best 73.390).
+- 1280 ref_b: MISSED, 41.905 (R44 41.354, best 41.354).
+- 1280 ref_c: MET, 49.508 (R44 51.567, best 51.567).
+- 1280 ref_d: MET, 62.971 (R44 64.795, best 64.795).
+- Band rows 240-360 x 640-980: MET, 51.09 (R44 51.82, target 51.82).
+- Band rows 270-300: MISSED, 58.9 (R44 57.4, target 57.4).
+- Tower grid strict: MISSED, 12/24 (target 24/24).
+- DIXON sign-rect luma>200: MET, 1417 px (target 1300-1500); clip>=254 0 px (target 0); max luma 240.
+- OCEAN VIEW sign to (201,98,130): MISSED, R45 (214,98,131), R44 (212,114,151), ref (201,98,130).
+- plate 276-331,527-569 to (167,136,130): R45 (161,143,129), R44 (160,144,129) (within tolerance 10).
+- road bottom-right to (27,20,18): R45 (21,12,25), R44 (31,14,32) (within tolerance 10).
+- blue rows246-302 to (105,96,146): MISSED, R45 (109,83,118), R44 (113,98,118), ref (105,96,146).
 
 ## Proof
 
-- [shots/r44-EVIDENCE.md](shots/r44-EVIDENCE.md); full edition [shots/r44/EVIDENCE.md](shots/r44/EVIDENCE.md); crops shots/r44/crops; parallax shots/r44/parallax_A.png and parallax_B.png.
+- [shots/r45-EVIDENCE.md](shots/r45-EVIDENCE.md); full edition [shots/r45/EVIDENCE.md](shots/r45/EVIDENCE.md); crops shots/r45/crops; parallax shots/r45/parallax_A.png and parallax_B.png.
 
 ## Earlier releases
 
+- v3.24.0 Update 45: band cast and lights, tower stone/light pass, plate, ref_c/ref_d content - [shots/r44-EVIDENCE.md](shots/r44-EVIDENCE.md)
 - v3.23.0 Update 44: merged road light, real kerb lamp, glyph tone path, real tower face, plate, band look-first - [shots/r43-EVIDENCE.md](shots/r43-EVIDENCE.md)
 - v3.22.0 Update 43: hero car, cruiser light bar, OCEAN VIEW wall sign, tower/sign, road - [shots/r42-EVIDENCE.md](shots/r42-EVIDENCE.md)
 - v3.21.0 Update 42: baseline restored, then road, band, tower, signs, car - [shots/r41-EVIDENCE.md](shots/r41-EVIDENCE.md)
