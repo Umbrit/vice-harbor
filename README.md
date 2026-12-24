@@ -25,14 +25,13 @@ R49 lines: 640 ref_a 70.853, ref_b 40.152, ref_c 48.566, ref_d 60.851; 1280 ref_
 
 ## Proof
 
-- [shots/r52-EVIDENCE.md](shots/r52-EVIDENCE.md); full edition [shots/r52/EVIDENCE.md](shots/r52/EVIDENCE.md); frames shots/r52/frames (24; 3 reps per pair); crops shots/r52/crops (9); probes shots/r52/probes + probes.json + blue_probe.json (OCEAN, tower and blue-glass levers); flip proof shots/r52/flip + proof.json; census shots/r52/census.json; numbers shots/r52/numbers.json.
+- compact [shots/r52-EVIDENCE.md](shots/r52-EVIDENCE.md); full edition [shots/r52/EVIDENCE.md](shots/r52/EVIDENCE.md); frames shots/r52/frames (24; 3 reps per pair); crops shots/r52/crops (9); probes shots/r52/probes + probes.json + blue_probe.json (OCEAN, tower and blue-glass levers); flip proof shots/r52/flip + proof.json; census shots/r52/census.json; numbers shots/r52/numbers.json.
 
 ## Earlier releases
 
-- v3.31.0 Update 52: R32 actor merge reverted by default; cover-first probes (high tier, tower cells, OCEAN sign, blue-glass) - [shots/r51/EVIDENCE.md](shots/r51/EVIDENCE.md)
+- v3.31.0 Update 52: R32 actor merge reverted by default; cover-first probes (high tier, tower cells, OCEAN sign, blue-glass) - [shots/r51-EVIDENCE.md](shots/r51-EVIDENCE.md)
 
 - v3.30.0 Update 51: R32 actor merge (one SkinnedMesh per actor, one material atlas), before/after crops, call groups - [shots/r50-EVIDENCE.md](shots/r50-EVIDENCE.md)
-
 
 - v3.29.0 Update 50: actor-count proof from the scene, call groups of the high tier, per-cell tower grid table, full rerun, no pixel change - [shots/r49-EVIDENCE.md](shots/r49-EVIDENCE.md)
 
