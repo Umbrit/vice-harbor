@@ -1,8 +1,19 @@
 # Vice Harbor
 
-Vice Harbor v3.32.0 - Update 53. Windows desktop app (Electron) and web build. Download: https://vice-harbor-75dm0r.freebuff.site/download/
+Vice Harbor v3.33.0 - Update 54. Windows desktop app (Electron) and web build. Download: https://vice-harbor-75dm0r.freebuff.site/download/
 
-## Round 52 / Update 53 - hero-car light state fixed; drawn-draw census; LOD rig-part fix; OCEAN, blue-glass and tower levers
+## Round 53 / Update 54 - static NPC rig merge (high tier under 560); OCEAN sign own unlit tone path; blue-glass and tower bays probed
+
+Camera locked and unchanged: `lookOpts([200.26, 1.45, 70.63], [195.77, -0.028, 61.82], {fov: 62})`. No 2D card, no scaling to fit a picture, no screen-locked lookup, no camera-eye gate, no body or light hidden. `round39.js` `fl = 0.84` and the R52 rig-part LOD fix unchanged.
+
+- **Step 1, static NPC rigs merged (shipped):** one SkinnedMesh per rig (one atlas, UV remap, skinIndex/skinWeight in bind space, same skeleton and bind matrix); player avatar and r35-root not merged. 8 rigs in shot (8-10 prims -> 1 each), merged tris == summed source tris, calls **360 -> 326**, triangles identical, crop MAD max 0.1496 (<= 0.5), whole MAD 0.0033. High tier three fresh runs **540 / 517 / 519** calls (target 560; R52 555/545/572).
+- **Step 2, OCEAN sign own unlit tone path (shipped):** main mesh hidden (no bloom), overlay twin (MeshBasicMaterial, toneMapped:false) drawn after all post passes, colour 0.95/0.88/0.87 x k with k = [0.7705, 0.7547, 0.8631]. Sign mean (213, 108, 141) MAD 62.38 -> (201, 98, 130) MAD 60.05; whole-frame MAD 41.0924 -> 40.9892; outside the sign quad 21,584 px changed > 3 levels (R51->R52 baseline 30,417); near-white / near-red px outside the quad shifted > 3 levels: 305 / 5,377 (baseline 304 / 4,759); named regions mean shift <= 0.1 levels.
+- **Step 3, blue-glass (probed, not shipped):** glass `r26-condo-teal` #9b93be, rough 0.25, metal 0.40, envI 1.2; env adds (12.6, 18.7, 32.9). Colour reached (61.20, 60.10, 83.21) but box MAD 33.26 -> 36.87 (rgh 37.01) and full blue-glass MAD 43.85 -> 45.74; left at R52; old (67,60,68) line covered.
+- **Step 4, tower recessed bay geometry (probed and reverted):** recess 0.30 -> 0.62 m + jambs/soffit, no tint; r2c0 fixed, strict 11/24 -> 4/24, rows 0-2 10/18 -> 4/18, tower region 33.63 -> 38.76 (gate 33.60); `round35.js` back to R52.
+- **Pairs (24 frames new, 3 reps):** 640 70.853 / 40.072 / 48.553 / 60.845; 1280 72.455 / 40.989 / 49.209 / 62.722. Band 50.56 (R52 50.57); rows 59.7 / 57.1 / 44.2 / 41.2; blue rows 57.50; tower 33.60; OCEAN 60.00; hero car 40.00; grid strict 11/24; rows 0-2 10/18; row 3 covered.
+- **ZIP:** 219,683,322 bytes, sha256 `5c6d1e52030d32eab3b2e7e146b1dca5c1e56c0abb278dce4e0236b2d687e97e`. `APP_VERSION` 3.33.0. Evidence: [shots/r53/EVIDENCE.md](shots/r53/EVIDENCE.md) (compact: [shots/r53-EVIDENCE.md](shots/r53-EVIDENCE.md)).
+
+## Round 52 / Update 53 (previous) - hero-car light state fixed; drawn-draw census; LOD rig-part fix; OCEAN, blue-glass and tower levers
 
 Camera locked and unchanged: `lookOpts([200.26, 1.45, 70.63], [195.77, -0.028, 61.82], {fov: 62})`. No 2D card, no scaling to fit a picture, no screen-locked lookup, no camera-eye gate, no body or light hidden.
 
@@ -25,22 +36,25 @@ R49 lines: 640 ref_a 70.853, ref_b 40.152, ref_c 48.566, ref_d 60.851; 1280 ref_
 
 ## Proof
 
-- compact [shots/r52-EVIDENCE.md](shots/r52-EVIDENCE.md); full edition [shots/r52/EVIDENCE.md](shots/r52/EVIDENCE.md); frames shots/r52/frames (24; 3 reps per pair); crops shots/r52/crops (9); probes shots/r52/probes + probes.json + blue_probe.json (OCEAN, tower and blue-glass levers); flip proof shots/r52/flip + proof.json; census shots/r52/census.json; numbers shots/r52/numbers.json.
+- [shots/r52/EVIDENCE.md](shots/r52/EVIDENCE.md); frames shots/r52/frames (24; 3 reps per pair); crops shots/r52/crops (9); probes shots/r52/probes + probes.json + blue_probe.json (OCEAN, tower and blue-glass levers); flip proof shots/r52/flip + proof.json; census shots/r52/census.json; numbers shots/r52/numbers.json.
 
 ## Earlier releases
 
-- v3.31.0 Update 52: R32 actor merge reverted by default; cover-first probes (high tier, tower cells, OCEAN sign, blue-glass) - [shots/r51-EVIDENCE.md](shots/r51-EVIDENCE.md)
+- v3.32.0 Update 53: hero-car light state fixed at the source, drawn-draw census, LOD rig-part leak fixed, OCEAN/blue-glass/tower levers probed - [shots/r52/EVIDENCE.md](shots/r52/EVIDENCE.md)
+
+- v3.31.0 Update 52: R32 actor merge reverted by default; cover-first probes (high tier, tower cells, OCEAN sign, blue-glass) - [shots/r51/EVIDENCE.md](shots/r51/EVIDENCE.md)
 
 - v3.30.0 Update 51: R32 actor merge (one SkinnedMesh per actor, one material atlas), before/after crops, call groups - [shots/r50-EVIDENCE.md](shots/r50-EVIDENCE.md)
+
 
 - v3.29.0 Update 50: actor-count proof from the scene, call groups of the high tier, per-cell tower grid table, full rerun, no pixel change - [shots/r49-EVIDENCE.md](shots/r49-EVIDENCE.md)
 
 - v3.28.0 Update 49: honest all-bodies lines, split materials, tower region and band improved - [shots/r48-EVIDENCE.md](shots/r48-EVIDENCE.md)
-- v3.27.0 Update 48: weather state per preset with real cloud geometry, all eight pairs at or below their lines - [shots/r47/EVIDENCE.md](shots/r47/EVIDENCE.md)
-- v3.26.0 Update 47: blue-glass tower back to teal glass at night, real-world clouds with parallax, honest numbers with every actor visible - [shots/r46/EVIDENCE.md](shots/r46/EVIDENCE.md)
-- v3.25.0 Update 46: band actors back, sphere-puff clouds, OCEAN sign and plate colour - [shots/r45/EVIDENCE.md](shots/r45/EVIDENCE.md)
-- v3.24.0 Update 45: band cast and lights, tower stone/light pass, plate, ref_c/ref_d content - [shots/r44/EVIDENCE.md](shots/r44/EVIDENCE.md)
-- v3.23.0 Update 44: merged road light, real kerb lamp, glyph tone path, real tower face, plate, band look-first - [shots/r43/EVIDENCE.md](shots/r43/EVIDENCE.md)
-- v3.22.0 Update 43: hero car, cruiser light bar, OCEAN VIEW wall sign, tower/sign, road - [shots/r42/EVIDENCE.md](shots/r42/EVIDENCE.md)
-- v3.21.0 Update 42: baseline restored, then road, band, tower, signs, car - [shots/r41/EVIDENCE.md](shots/r41/EVIDENCE.md)
+- v3.27.0 Update 48: weather state per preset with real cloud geometry, all eight pairs at or below their lines - [shots/r47-EVIDENCE.md](shots/r47-EVIDENCE.md)
+- v3.26.0 Update 47: blue-glass tower back to teal glass at night, real-world clouds with parallax, honest numbers with every actor visible - [shots/r46-EVIDENCE.md](shots/r46-EVIDENCE.md)
+- v3.25.0 Update 46: band actors back, sphere-puff clouds, OCEAN sign and plate colour - [shots/r45-EVIDENCE.md](shots/r45-EVIDENCE.md)
+- v3.24.0 Update 45: band cast and lights, tower stone/light pass, plate, ref_c/ref_d content - [shots/r44-EVIDENCE.md](shots/r44-EVIDENCE.md)
+- v3.23.0 Update 44: merged road light, real kerb lamp, glyph tone path, real tower face, plate, band look-first - [shots/r43-EVIDENCE.md](shots/r43-EVIDENCE.md)
+- v3.22.0 Update 43: hero car, cruiser light bar, OCEAN VIEW wall sign, tower/sign, road - [shots/r42-EVIDENCE.md](shots/r42-EVIDENCE.md)
+- v3.21.0 Update 42: baseline restored, then road, band, tower, signs, car - [shots/r41-EVIDENCE.md](shots/r41-EVIDENCE.md)
 - v3.20.0 Update 41 and earlier: see the releases page.
