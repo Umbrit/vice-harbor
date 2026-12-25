@@ -1,0 +1,169 @@
+{
+"version":"3.41.0",
+"round":"Round 61 (Update 62)",
+"gates":{
+"band":49.06,
+"blue_rows":56.41,
+"tower_region":32.84,
+"grid_strict":12
+},
+"targets":{
+"640":{
+"ref_a":70.853,
+"ref_b":40.072,
+"ref_c":48.553,
+"ref_d":60.845
+},
+"1280":{
+"ref_a":72.455,
+"ref_b":40.989,
+"ref_c":49.209,
+"ref_d":62.722
+}
+},
+"pairs":{
+"r53":{
+"640":{
+"ref_a":70.853,
+"ref_b":40.072,
+"ref_c":48.553,
+"ref_d":60.845
+},
+"1280":{
+"ref_a":72.455,
+"ref_b":40.989,
+"ref_c":49.209,
+"ref_d":62.722
+}
+},
+"r60":{
+"640":{
+"ref_a":70.857,
+"ref_b":39.542,
+"ref_c":48.566,
+"ref_d":60.847
+},
+"1280":{
+"ref_a":72.46,
+"ref_b":40.468,
+"ref_c":49.203,
+"ref_d":62.725
+}
+},
+"r59":{
+"640":{
+"ref_a":70.859,
+"ref_b":39.869,
+"ref_c":48.555,
+"ref_d":60.835
+},
+"1280":{
+"ref_a":72.456,
+"ref_b":40.788,
+"ref_c":49.213,
+"ref_d":62.723
+}
+},
+"r61":{
+"640":{
+"ref_a":{"vals":[70.85,70.85,70.85],"mean":70.85,"spread":0.0,"delta_vs_r53":-0.003,"delta_vs_r60":-0.007,"within_0.20_of_r53":true,"best_prev":70.853},
+"ref_b":{"vals":[39.536,39.536,39.536],"mean":39.536,"spread":0.0,"delta_vs_r53":-0.536,"delta_vs_r60":-0.006,"within_0.20_of_r53":false,"best_prev":39.542},
+"ref_c":{"vals":[48.565,48.565,48.565],"mean":48.565,"spread":0.0,"delta_vs_r53":0.012,"delta_vs_r60":-0.001,"within_0.20_of_r53":true,"best_prev":48.553},
+"ref_d":{"vals":[60.832,60.832,60.832],"mean":60.832,"spread":0.0,"delta_vs_r53":-0.013,"delta_vs_r60":-0.015,"within_0.20_of_r53":true,"best_prev":60.835}
+},
+"1280":{
+"ref_a":{"vals":[72.454,72.454,72.454],"mean":72.454,"spread":0.0,"delta_vs_r53":-0.001,"delta_vs_r60":-0.006,"within_0.20_of_r53":true,"best_prev":72.455},
+"ref_b":{"vals":[40.462,40.462,40.462],"mean":40.462,"spread":0.0,"delta_vs_r53":-0.527,"delta_vs_r60":-0.006,"within_0.20_of_r53":false,"best_prev":40.468},
+"ref_c":{"vals":[49.213,49.213,49.213],"mean":49.213,"spread":0.0,"delta_vs_r53":0.004,"delta_vs_r60":0.01,"within_0.20_of_r53":true,"best_prev":49.203},
+"ref_d":{"vals":[62.73,62.73,62.73],"mean":62.73,"spread":0.0,"delta_vs_r53":0.008,"delta_vs_r60":0.005,"within_0.20_of_r53":true,"best_prev":62.722}
+}
+}
+},
+"eval":{
+"r61":{"whole1280":40.462,"band":48.7,"rows30":[59.7,54.0,40.8,40.3],"grid_strict":12,"tower_region":32.84,"blue_rows":55.77,"blue_box":33.3,"box_mad":33.3,"box_mean":[37.24,47.47,71.95]},
+"r60":{"whole1280":40.4682,"band":49.06,"rows30":[61.0,54.1,40.8,40.3],"grid_strict":12,"tower_region":32.84,"blue_rows":56.42,"blue_box":33.31,"box_mad":33.31,"box_mean":[37.17,47.4,71.83]},
+"r59":{"whole1280":40.788,"band":49.06,"rows30":[60.9,54.1,40.9,40.3],"grid_strict":12,"tower_region":32.84,"blue_rows":56.41,"blue_box":33.32,"box_mad":33.32,"box_mean":[37.19,47.39,71.84]},
+"r53":{"whole1280":40.9894,"band":50.55,"rows30":[59.7,57.1,44.2,41.2],"grid_strict":11,"tower_region":33.63,"blue_rows":57.49,"blue_box":33.31,"box_mad":33.31,"box_mean":[36.93,47.04,71.15]},
+"cells_r61":[{"r":0,"c":0,"d":[-14.5,-3.6,-15.2],"mad":11.1},{"r":0,"c":1,"d":[-20.5,-17.1,-5.7],"mad":14.43},{"r":0,"c":2,"d":[-0.2,3.0,4.3],"mad":2.5},{"r":0,"c":3,"d":[4.6,2.9,5.3],"mad":4.27},{"r":0,"c":4,"d":[2.5,4.7,7.5],"mad":4.9},{"r":0,"c":5,"d":[-4.4,2.4,-0.6],"mad":2.47},{"r":1,"c":0,"d":[-15.0,-9.2,4.1],"mad":9.43},{"r":1,"c":1,"d":[2.5,9.1,14.1],"mad":8.57},{"r":1,"c":2,"d":[6.2,13.7,3.0],"mad":7.63},{"r":1,"c":3,"d":[0.3,2.0,-3.5],"mad":1.93},{"r":1,"c":4,"d":[-5.3,-3.4,-1.7],"mad":3.47},{"r":1,"c":5,"d":[-1.3,3.1,-2.9],"mad":2.43},{"r":2,"c":0,"d":[-26.1,-22.0,-9.1],"mad":19.07},{"r":2,"c":1,"d":[6.4,7.6,13.9],"mad":9.3},{"r":2,"c":2,"d":[-10.0,-8.4,-8.0],"mad":8.8},{"r":2,"c":3,"d":[1.4,1.2,-6.1],"mad":2.9},{"r":2,"c":4,"d":[0.6,5.1,2.4],"mad":2.7},{"r":2,"c":5,"d":[-10.0,0.8,-2.0],"mad":4.27},{"r":3,"c":0,"d":[-8.5,-7.8,-21.5],"mad":12.6},{"r":3,"c":1,"d":[-20.6,-20.9,-22.1],"mad":21.2},{"r":3,"c":2,"d":[-59.5,-41.2,-29.1],"mad":43.27},{"r":3,"c":3,"d":[-3.5,-3.1,-2.2],"mad":2.93},{"r":3,"c":4,"d":[7.2,13.8,17.8],"mad":12.93},{"r":3,"c":5,"d":[-63.5,-39.0,-29.5],"mad":44.0}]
+},
+"band":{"band_r61":48.7,"band_r60":49.06,"band_r59":49.06,"gate":49.06,"blue_rows_r61":55.77,"blue_rows_r60":56.42,"blue_rows_r59":56.41,"blue_gate":56.41,"box_r61":48.84,"box_r60":50.62,"box_signed_r61":[6.0,5.3,-33.8],"box_signed_r60":[-5.0,-5.3,-36.8],"rows_r61":{"240..270":59.7,"270..300":54.0,"300..330":40.8,"330..360":40.3},"rows_r60":{"240..270":61.0,"270..300":54.1,"300..330":40.8,"330..360":40.3}},
+"step1":{
+"decomp":{"whole":{"r59":40.788,"r60":40.4682,"delta":-0.3198},"wall_boxes":{"r59":57.5579,"r60":56.0604,"delta":-1.4976},"sign_box":{"r59":60.046,"r60":52.7558,"delta":-7.2902},"wall_boxes_minus_sign":{"r59":57.3018,"r60":56.4005,"delta":-0.9013},"outside_wall_boxes":{"r59":37.2115,"r60":37.1429,"delta":-0.0686},"sum_check":{"whole_delta_MAD":-0.3198,"wall_boxes_contrib":0.7897,"outside_contrib":0.1696}},
+"attribution":{"note":"first mesh hit by the audit probe ray at each sampled pixel; changed = 381 px where |R60-R59| max channel > 8; control = 120 px on meshes not edited","control_n":120,"control_mean_abs_diff":3.275,"control_max_abs_diff":109.0,"changed_n":381,"raw_lists":"workspace build/r61/audit_summary.json and shots/r61/EVIDENCE.md"},
+"r32_hero":{"cam":[200.26,1.45,70.63],"zone":1,"crowdApplied":true,"carApplied":true,"actors":[{"n":"cop","w":[197.2,0,70.1],"visChain":true,"parent":"r32-crowd","sk":10,"tris":13648,"kind":"stand","seatAdjMm":0},{"n":"sitBoot","w":[199.38,0.16,69.038],"visChain":true,"parent":"r32-crowd","sk":8,"tris":13372,"kind":"sit","seatAdjMm":380.7},{"n":"sitBonnet","w":[200.39,0.16,66.333],"visChain":true,"parent":"r32-crowd","sk":10,"tris":13944,"kind":"sitback","seatAdjMm":89.4},{"n":"phone","w":[199.47,0,68.87],"visChain":true,"parent":"r32-crowd","sk":8,"tris":58257,"kind":"phone","seatAdjMm":0},{"n":"bag","w":[201.05,0,67.95],"visChain":true,"parent":"r32-crowd","sk":8,"tris":28028,"kind":"bag","seatAdjMm":0},{"n":"swim1","w":[201.9,0,66.2],"visChain":true,"parent":"r32-crowd","sk":8,"tris":13372,"kind":"swim1","seatAdjMm":0},{"n":"swim2","w":[201.55,0,66.65],"visChain":true,"parent":"r32-crowd","sk":9,"tris":13816,"kind":"swim2","seatAdjMm":0},{"n":"walk","w":[201,0,62.8],"visChain":true,"parent":"r32-crowd","sk":9,"tris":13816,"kind":"walk","seatAdjMm":0},{"n":"lean","w":[200.257,0,66.5],"visChain":true,"parent":"r32-crowd","sk":10,"tris":13648,"kind":"leanrail","seatAdjMm":0}],"drawn":9,"total":9,"frameInfo":[{"calls":961,"triangles":2047423.0000000002},{"calls":961,"triangles":2047423.0000000002}],"meshes":{"all":7309,"visible":1208},"info_errs":[]},
+"state_diff_r59_r61":[{"key":"r21.frames","r59":24,"r61":25}],
+"state_diff_r59_r60":[{"key":"r21.frames","r59":24,"r60":25}],
+"state_diff_r60_r61":[],
+"state_diff_keys_compared":66,
+"crowd_actors_r59_vs_r61_same":true,
+"state_note":"full R59/R61/R60 state dumps in workspace build/r61/state_r59.json, state_r61.json, audit_r60.json; row bands, per-region and per-mesh tables in shots/r61/EVIDENCE.md"
+},
+"step2":{
+"mesh_rays":{"n":null,"top":[{"who":"0|r44-cruiser-paint<r44-cruiser<r35-root|:MeshStandardMaterial:#141a2a:em#0f1f58x1.2|d10.0","hits":42,"pct":23.3,"dMean":10,"dMin":10,"dMax":10},{"who":"1|r44-cruiser-glass<r44-cruiser<r35-root|:MeshStandardMaterial:#0a1226:em#1a34a0x1.5|d10.1","hits":26,"pct":14.4,"dMean":10.1,"dMin":10.1,"dMax":10.1},{"who":"0|Casual_Woman_5<Casual_Woman_Body<Casual_Woman<r35-back|Knit_Mustard:MeshStandardMaterial:#7e533b:em#000000x1|d2.2","hits":25,"pct":13.9,"dMean":2.2,"dMin":2.2,"dMax":2.2},{"who":"2|r44-cruiser-paint<r44-cruiser<r35-root|:MeshStandardMaterial:#141a2a:em#0f1f58x1.2|d10.0","hits":22,"pct":12.2,"dMean":10,"dMin":10,"dMax":10},{"who":"1|Casual_Woman_5<Casual_Woman_Body<Casual_Woman<r35-back|Knit_Mustard:MeshStandardMaterial:#7e533b:em#000000x1|d2.2","hits":22,"pct":12.2,"dMean":2.2,"dMin":2.2,"dMax":2.2},{"who":"1|r44-cruiser-paint<r44-cruiser<r35-root|:MeshStandardMaterial:#141a2a:em#0f1f58x1.2|d10.0","hits":18,"pct":10,"dMean":10,"dMin":10,"dMax":10},{"who":"1|r44-cruiser-glass<r44-cruiser<r35-root|:MeshStandardMaterial:#0a1226:em#1a34a0x1.5|d10.0","hits":17,"pct":9.4,"dMean":10,"dMin":10,"dMax":10},{"who":"2|r44-cruiser-glass<r44-cruiser<r35-root|:MeshStandardMaterial:#0a1226:em#1a34a0x1.5|d9.8","hits":17,"pct":9.4,"dMean":9.8,"dMin":9.8,"dMax":9.8}],"note":"top 8 ray hits; full list in workspace build/r61/audit_r60.json"},
+"box_760_880":{"ref_mean":[88.6,102.0,190.8],"r60_build_mean":[83.6,96.8,154.0],"r61_build_mean":[94.6,107.3,156.9],"r60_signed":[-5.0,-5.3,-36.8],"r61_signed":[6.0,5.3,-33.8],"r60_mad":50.62,"r61_mad":48.84},
+"source_edits":["r44-cruiser-paint  (MeshStandardMaterial) emissive 0x0f1f58 -> 0x1e46b8, emissiveIntensity 1.2 (round35.js)","r44-cruiser-glass  (MeshStandardMaterial, windscreen/side glass) emissive 0x1a34a0 -> 0x5646a8, emissiveIntensity 1.5 (round35.js)"],
+"blue_rows_r59":56.41,
+"blue_rows_r60":56.42,
+"blue_rows_r61":55.77,
+"gate":56.41,
+"noise":{"reps_same_process":{"blue_rows":[55.774,55.774,55.774],"spread":0.0,"pixel_max_abs_diff":[0.0,0.0],"sha256":["75d7af25a01b1304bfa8631903b6e986d32f3db6434432dac461a7ff295157d1","75d7af25a01b1304bfa8631903b6e986d32f3db6434432dac461a7ff295157d1","75d7af25a01b1304bfa8631903b6e986d32f3db6434432dac461a7ff295157d1"],"byte_identical":true},"fresh_processes":{"blue_rows":[55.744,55.776,55.761],"spread":0.0322,"pixel_max_abs_diff":[107.0,108.0],"sha256":["ba1a1ef151e05dd90c072d6553a37a22bbb5496462262ac11cfda90f571da5d7","c0c453a1a0f12ac20b70481d9466cd2222dd727541fe65dee4dddd7d8accbe58","cee3ee422d54f3450405e0bb06619aa6ad2c6bdf13136dd1ef228e4a02fdaae6"],"byte_identical":false}}
+},
+"grid":{"within10":12,"within10_mad":0,"patches_note":"24 grid cell patches in workspace shots/r61/numbers.json full copy (build/r61/numbers_full.json)"},
+"step3":{
+"box_old":{"x0":160,"y0":232,"x1":400,"y1":295,"ref":{"mean":[201.1,97.6,130.0],"peak":[255,249,255],"p99":[255.0,239.0,248.0]},"r60_build":{"mean":[210.6,101.1,131.8],"peak":[222,213,225],"p99":[222.0,213.0,225.0]},"r61_build":{"mean":[219.8,101.1,131.8],"peak":[252,213,225],"p99":[252.0,213.0,225.0]},"r60_mad":52.76,"r61_mad":52.71,"r59_mad":60.05},
+"box_new":{"x0":160,"y0":232,"x1":396,"y1":302,"note":"right edge 400 -> 396 and bottom 295 -> 302 so the box covers all reference letters incl. the trailing H at x 372..386; x0 160 already covers the first visible letter (E at x 166)","ref":{"mean":[199.2,96.3,127.9],"peak":[255,249,255],"p99":[255.0,239.0,248.0]},"r60_build":{"mean":[210.2,97.8,129.0],"peak":[222,213,225],"p99":[222.0,213.0,225.0]},"r61_build":{"mean":[218.6,97.8,129.0],"peak":[252,213,225],"p99":[252.0,213.0,225.0]},"r60_mad":51.69,"r61_mad":51.66,"r59_mad":57.98},
+"stage_chain_r60":[{"px":208,"py":255,"uv":[0.3141,0.6062],"hit":[193.66,1.598,67.175],"texPx":[322,95],"tex":[255,255,255,255],"mapColorSpace":"srgb","matColor":[0.73197,0.66414,0.7509],"matHex":"ded5e1","toneMapped":false,"blending":1,"transparent":false,"depthTest":true,"mainHits":["r18-sign-ocean-view|:MeshStandardMaterial:#ffffff:map:em#ff2f92x1.4|d7.5","r18-hotel-metal-trim|:MeshStandardMaterial:#1f3a3f:em#000000x1|d7.6","r39-hotel-facade|:MeshBasicMaterial:#ffffff|d7.7"]},{"px":275,"py":262,"uv":[0.486,0.5396],"hit":[193.66,1.536,66.504],"texPx":[498,111],"tex":[255,255,255,255],"mapColorSpace":"srgb","matColor":[0.73197,0.66414,0.7509],"matHex":"ded5e1","toneMapped":false,"blending":1,"transparent":false,"depthTest":true,"mainHits":["r18-sign-ocean-view|:MeshStandardMaterial:#ffffff:map:em#ff2f92x1.4|d7.9","r18-hotel-metal-trim|:MeshStandardMaterial:#1f3a3f:em#000000x1|d7.9","r39-hotel-facade|:MeshBasicMaterial:#ffffff|d8.1"]},{"px":318,"py":268,"uv":[0.6154,0.4702],"hit":[193.66,1.473,66],"texPx":[630,127],"tex":[255,255,255,255],"mapColorSpace":"srgb","matColor":[0.73197,0.66414,0.7509],"matHex":"ded5e1","toneMapped":false,"blending":1,"transparent":false,"depthTest":true,"mainHits":["r18-sign-ocean-view|:MeshStandardMaterial:#ffffff:map:em#ff2f92x1.4|d8.2","r18-hotel-metal-trim|:MeshStandardMaterial:#1f3a3f:em#000000x1|d8.2","r39-hotel-facade|:MeshBasicMaterial:#ffffff|d8.4"]}],
+"stages_explain":["texture: letter core white (255,255,255) [srgb map]; bg canvas #ed4c71 (R60)","overlay colour (R60): overMat.color = [0.95 * overK[0], 0.88 * overK[1], 0.87 * overK[2]] = [0.73197, 0.66414, 0.7509]; R = 0.95 x overK R 0.7705 = 0.73197 -> sRGB encode 0.8704 -> 222 (the 222 clamp: the 0.95 overlay R gain against the r53 overlay overK darkening, not the texture, not the post chain)","tone mapping / post: bypassed - the overlay mesh is drawn after the post chain with toneMapped false (audit signStages toneMapped=false, blending=1 normal)","R61 change: overMat.color R = 1.2667 x overK[0] 0.7705 = 0.97599 -> sRGB 0.9905 -> 252.6 -> rendered 252 (letter core peak measured 252); canvas bg R 237 -> 209 (lin bg 0.7332 x 0.97599 = 0.7156 -> sRGB 0.8644 -> 220.4? bg patch measured below)","G, B: unchanged gains (0.88 x 0.7547, 0.87 x 0.8631) -> G/B box means in the new box 97.8 / 129.0 (old box 101.1 / 131.8) within 5 of (98,130)"],
+"bg_patch_234_252_200_380":{"r60_mean":[206.6,66.5,102.8],"r61_mean":[208.6,66.5,102.8],"ref_mean":[215.1,64.4,93.5]},
+"letter_peak_R":{"r60":222,"r61":252,"ref_p99_R":255.0,"ref_peak":[255,249,255]}
+},
+"step4":{
+"shipped":false,
+"probes":{"l_b1":{"whole1280":40.854,"band":48.7,"blue_rows":55.77,"tower_region":32.84,"grid_strict":12},"l_b2":{"whole1280":40.9441,"band":48.7,"blue_rows":55.76,"tower_region":32.84,"grid_strict":12},"l_b3":{"whole1280":40.4619,"band":48.72,"blue_rows":55.77,"tower_region":32.84,"grid_strict":12},"l_b4":{"whole1280":40.5115,"band":48.71,"blue_rows":55.76,"tower_region":32.84,"grid_strict":12},"b1":{"mid":57.79,"upper":57.73},"b2":{"mid":58.11,"upper":58.18},"b3":{"mid":55.37,"upper":56.62},"b4":{"mid":57.49,"upper":57.69}},
+"blockers":["r53 sign overlay (r53SignOver) is drawn after the post chain with depthTest off; at ref_b it paints the OCEAN VIEW quad (rows 225..305) over anything in front of it, so a real world-fixed bystander behind the overlay line is hidden by the sign unless it is also drawn in the overlay pass","the reference blue-polo officer and the woman leaning over the hero car are detailed photo figures; the real-geometry stand-in built from the existing primitive body (capsule/box parts, unlit vertex colours) reads 2.3 MAD worse in the mid box (57.49 vs 55.21) because the blocky silhouette, cap/head size and flat navy torso differ from the reference figure more than the missing figure does","a twin mesh drawn in the overlay pass (depthTest false) fixes the visibility but the mid box still reads 57.49 (probe b4); probes b1/b2 (main scene only) read 57.79 / 58.11; all reverted"]
+},
+"regions_table":{
+"hotel wall upper":{"r59":57.15,"r60":56.63,"r61":56.63,"delta_vs_r60":0.0,"delta_vs_r59":-0.52,"best_prev":56.63,"ref_mean":[130.8,50.3,69.7],"build_mean":[122.2,50.7,63.6],"chDiff":[-8.6,0.4,-6.1]},
+"hotel wall mid":{"r59":58.17,"r60":55.21,"r61":55.37,"delta_vs_r60":0.16,"delta_vs_r59":-2.8,"best_prev":55.21,"ref_mean":[146.1,64.8,99.4],"build_mean":[171.0,65.9,96.4],"chDiff":[24.9,1.1,-3.0]},
+"OCEAN VIEW sign":{"r59":60.05,"r60":52.76,"r61":52.71,"delta_vs_r60":-0.05,"delta_vs_r59":-7.34,"best_prev":52.76,"ref_mean":[201.1,97.6,130.0],"build_mean":[219.8,101.1,131.8],"chDiff":[18.7,3.5,1.8]},
+"centre building 480-640":{"r59":35.29,"r60":35.3,"r61":35.29,"delta_vs_r60":-0.01,"delta_vs_r59":0.0,"best_prev":35.29,"ref_mean":[75.5,45.2,53.1],"build_mean":[70.5,28.3,43.4],"chDiff":[-5.0,-16.9,-9.7]},
+"DAD building 600-700":{"r59":41.17,"r60":41.17,"r61":41.17,"delta_vs_r60":0.0,"delta_vs_r59":0.0,"best_prev":41.17,"ref_mean":[80.2,57.9,48.0],"build_mean":[57.3,39.9,38.6],"chDiff":[-22.9,-18.0,-9.4]},
+"palm 700-840":{"r59":51.4,"r60":51.4,"r61":51.4,"delta_vs_r60":0.0,"delta_vs_r59":0.0,"best_prev":51.4,"ref_mean":[91.3,76.6,61.9],"build_mean":[47.0,42.2,43.7],"chDiff":[-44.3,-34.4,-18.2]},
+"blue-glass 760-940":{"r59":43.67,"r60":43.67,"r61":43.65,"delta_vs_r60":-0.02,"delta_vs_r59":-0.02,"best_prev":43.67,"ref_mean":[66.5,60.1,68.2],"build_mean":[49.3,53.3,57.3],"chDiff":[-17.2,-6.8,-10.9]},
+"blue rows246-302":{"r59":56.41,"r60":56.42,"r61":55.77,"delta_vs_r60":-0.65,"delta_vs_r59":-0.64,"best_prev":56.41,"ref_mean":[104.9,96.2,146.1],"build_mean":[113.1,102.0,130.9],"chDiff":[8.2,5.8,-15.2]},
+"DIXON tower 950-1280":{"r59":32.84,"r60":32.84,"r61":32.84,"delta_vs_r60":0.0,"delta_vs_r59":0.0,"best_prev":32.84,"ref_mean":[64.3,49.7,52.5],"build_mean":[49.1,42.7,47.2],"chDiff":[-15.2,-7.0,-5.3]},
+"DIXON sign 1157-1205":{"r59":38.17,"r60":38.17,"r61":38.17,"delta_vs_r60":0.0,"delta_vs_r59":0.0,"best_prev":38.17,"ref_mean":[109.1,101.8,95.7],"build_mean":[107.1,103.6,99.9],"chDiff":[-2.0,1.8,4.2]},
+"hero car 230-560":{"r59":39.99,"r60":39.98,"r61":39.98,"delta_vs_r60":0.0,"delta_vs_r59":-0.01,"best_prev":39.98,"ref_mean":[70.8,35.9,38.5],"build_mean":[67.7,39.6,38.2],"chDiff":[-3.1,3.7,-0.3]},
+"car red lamp 400-560,370-430":{"r59":84.22,"r60":84.2,"r61":84.2,"delta_vs_r60":0.0,"delta_vs_r59":-0.02,"best_prev":84.2,"ref_mean":[168.3,108.2,98.8],"build_mean":[169.4,105.7,89.8],"chDiff":[1.1,-2.5,-9.0]},
+"plate 276-331,527-569":{"r59":79.23,"r60":79.23,"r61":79.23,"delta_vs_r60":0.0,"delta_vs_r59":0.0,"best_prev":79.23,"ref_mean":[167.1,136.2,130.0],"build_mean":[159.8,144.3,129.3],"chDiff":[-7.3,8.1,-0.7]},
+"road bottom-left":{"r59":24.87,"r60":24.87,"r61":24.87,"delta_vs_r60":0.0,"delta_vs_r59":0.0,"best_prev":24.87,"ref_mean":[51.2,28.4,29.2],"build_mean":[48.7,28.1,28.0],"chDiff":[-2.5,-0.3,-1.2]},
+"road bottom-mid":{"r59":19.05,"r60":19.05,"r61":19.05,"delta_vs_r60":0.0,"delta_vs_r59":0.0,"best_prev":19.05,"ref_mean":[26.3,14.8,14.0],"build_mean":[32.0,20.2,22.2],"chDiff":[5.7,5.4,8.2]},
+"road bottom-right":{"r59":14.46,"r60":14.46,"r61":14.46,"delta_vs_r60":0.0,"delta_vs_r59":0.0,"best_prev":14.46,"ref_mean":[26.9,20.4,17.7],"build_mean":[20.7,11.7,25.0],"chDiff":[-6.2,-8.7,7.3]},
+"near right 960-1280,360-720":{"r59":29.45,"r60":29.45,"r61":29.45,"delta_vs_r60":0.0,"delta_vs_r59":0.0,"best_prev":29.45,"ref_mean":[49.8,31.2,28.7],"build_mean":[17.0,11.9,25.2],"chDiff":[-32.8,-19.3,-3.5]}
+},
+"tier":{
+"runs":[
+{"log":"r61cenB1.out","census":{"n":20,"dt":0.05,"simTime":1,"targetTime":1,"meshes":269,"instances":36,"sprites":0,"calls":269,"tris":604624,"groups":142,"frameInfoCalls":340,"frameInfoTris":684445.3333333333},"head":{"cam":[8.35,2.58,17.98],"meshes":269,"instances":36,"sprites":0,"calls":269,"tris":604624,"groups":142},"frozen_frameCalls":341,"fi":{"calls":340,"triangles":684445.3333333333}},
+{"log":"r61cenB2.out","census":{"n":20,"dt":0.05,"simTime":1,"targetTime":1,"meshes":269,"instances":36,"sprites":0,"calls":269,"tris":604624,"groups":142,"frameInfoCalls":340,"frameInfoTris":684445.3333333333},"head":{"cam":[8.35,2.58,17.98],"meshes":269,"instances":36,"sprites":0,"calls":269,"tris":604624,"groups":142},"frozen_frameCalls":341,"fi":{"calls":340,"triangles":684445.3333333333}},
+{"log":"r61cenB3.out","census":{"n":20,"dt":0.05,"simTime":1,"targetTime":1,"meshes":269,"instances":36,"sprites":0,"calls":269,"tris":604624,"groups":142,"frameInfoCalls":340,"frameInfoTris":684445.3333333333},"head":{"cam":[8.35,2.58,17.98],"meshes":269,"instances":36,"sprites":0,"calls":269,"tris":604624,"groups":142},"frozen_frameCalls":341,"fi":{"calls":340,"triangles":684445.3333333333}}
+],
+"identical":true,
+"identical_sig":"{\"calls\": 269, \"groups\": 142, \"instances\": 36, \"meshes\": 269, \"sprites\": 0, \"tris\": 604624}",
+"full_sig":"{\"fiCalls\": 340, \"fiTris\": 684445.3333333333, \"frameCalls\": 341, \"frameTris\": 704156.3333333333, \"head\": {\"calls\": 269, \"groups\": 142, \"instances\": 36, \"meshes\": 269, \"sprites\": 0, \"tris\": 604624}}",
+"frame_calls":[341,341,341],
+"frameinfo_calls":[340,340,340],
+"limit":530,
+"all_le_530":true,
+"pool":[
+{"log":"r61cen1.out","meshes":261,"instances":36,"sprites":0,"calls":261,"groups":142,"tris":593978,"frameCalls":335,"frameTris":698350.3333333333,"fiCalls":334,"fiTris":678639.3333333333},
+{"log":"r61cen2.out","meshes":269,"instances":36,"sprites":0,"calls":269,"groups":142,"tris":604624,"frameCalls":341,"frameTris":704156.3333333333,"fiCalls":340,"fiTris":684445.3333333333},
+{"log":"r61cen3.out","meshes":257,"instances":36,"sprites":0,"calls":257,"groups":142,"tris":588432,"frameCalls":511,"frameTris":1249713.3333333335,"fiCalls":328,"fiTris":668253.3333333333},
+{"log":"r61cenB1.out","meshes":269,"instances":36,"sprites":0,"calls":269,"groups":142,"tris":604624,"frameCalls":341,"frameTris":704156.3333333333,"fiCalls":340,"fiTris":684445.3333333333},
+{"log":"r61cenB2.out","meshes":269,"instances":36,"sprites":0,"calls":269,"groups":142,"tris":604624,"frameCalls":341,"frameTris":704156.3333333333,"fiCalls":340,"fiTris":684445.3333333333},
+{"log":"r61cenB3.out","meshes":269,"instances":36,"sprites":0,"calls":269,"groups":142,"tris":604624,"frameCalls":341,"frameTris":704156.3333333333,"fiCalls":340,"fiTris":684445.3333333333}
+],
+"note":"Tier probe note. Round 60 probe (sc_r60_census.cjs), unchanged, on the final R61 code: 4 completed fresh runs gave 4 different results, 259, 269, 257 and 261 meshes (the 259 log was overwritten by a later run; 269, 257 and 261 are r61cen2.out, r61cen3.out and r61cen1.out in the pool). Cause: the title and post-click world ran in real time for about 2.7 s bef ... (full note in shots/r61/EVIDENCE.md, section TIER)",
+"probe":"build/research/sc_r60_census2.cjs"
+},
+"verdict_note":"readable verdict lines, per-region tables and audit tables: shots/r61/EVIDENCE.md; full untrimmed numbers: workspace build/r61/numbers_full.json"
+}
