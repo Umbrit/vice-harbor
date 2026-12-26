@@ -1,0 +1,72 @@
+{
+ "round": "R73",
+ "version": "3.52.0 (Update 73)",
+ "baseline_for_perf": "v3.51.0 (R72 ship, web tree from build/r72/fresh/ViceHarbor-Windows-x64)",
+ "harness": "Electron 45.8.2 linux x64, 1280x720 window, SwiftShader software GL, 13:00 clear, holdCam + teleport + setCam play cameras, __game.r21.breakdown() + renderer.info",
+ "shops": [
+  {"id": "clothes", "name": "NEON THREADS", "front": "Ocean Drive west side, front x 193.0, z 152.0..159.8, door z 155.9", "sells": "tees $35: Navy, Coral, Mint, Yellow, White (bought tee is worn at once, player.shirtColor + shirtMat)", "interior": "lavender walls, tile floor, 3 racks + folded-tee table, fitting booth, mirror, counter + register, clerk (business-woman), 3 ceiling panels, 1 point light, 2 window displays"},
+  {"id": "cafe", "name": "SUNSET CAFE", "front": "z 159.8..167.6, door z 163.7", "sells": "coffee & cupcake $12 (+25 health), burger & fries $15 (+40 health), cold soda $8 (+15 health)", "interior": "checker floor, long counter with pink front, glass cake/burger case, espresso machine, menu board, glass fridge with 15 drinks, 2 tables + 4 stools, 3 pendant lamps, clerk (casual-woman), 2 ceiling panels, 1 point light, 2 window displays"},
+  {"id": "barber", "name": "CLIPPER & CO", "front": "z 167.6..175.4, door z 171.5", "sells": "haircut $25 (changes the avatar hair colour, 6 colours)", "interior": "teal walls, small checker floor, 2 red barber chairs with chrome bases, 2 mirrors with bottle shelves + wainscot, waiting bench, barber cabinet, spinning barber pole outside (rotates), pendant bulbs, barber (casual-man), 1 point light, 2 window displays"},
+  {"id": "pawn", "name": "BAY ELECTRONICS & PAWN", "front": "z 175.4..183.2, door z 179.3", "sells": "burner phone $150 (wanted level cleared), second-hand body armour $120 (armour 100)", "interior": "dark green walls, concrete tiles, 4-row shelf wall (CRT TVs, radios, speakers, guitar, boxes, clock), glass display counter (phones, watches), middle gondola, body-armour rack, neon board, clerk (business-man), 3 ceiling panels, 1 point light, 2 window displays"}
+ ],
+ "shop_mechanics": {
+  "door": "hinged glass leaf (frame, kick plate, glass pane, handle bars both sides) in a real doorway opening 1.70 x 2.45 m; E on the door toggles it; swing 1.78 rad (102 deg) inward, 2.5/s ease; door collider blocks the hole while closed and is removed when open; auto-closes after 5 s once the player is > 2.2 m away and outside the doorway",
+  "walk_in": "same world: no enterInterior(), currentInterior stays null, player.pos moves through the doorway by the normal on-foot controls; room bounds x 182.7..192.7, 7.2 m wide, 10.0 m deep, ceiling 3.3 m",
+  "sound": "door latch/swing (SoundMixer.door) + two-tone door bell (WebAudio) on every open; chime on purchase and on entering the room; SoundMixer enclosure switches to interior while the player is inside a shop",
+  "night": "sign emissive 0.12 -> 1.07, interior point light 13 -> 25 cd, additive warm light spill on the pavement (one merged draw call), barber pole emissive",
+  "facades_not_enterable": "no other shop front was changed; the old downtown shops (Threads, R11 shops, etc.) are untouched"
+ },
+ "perf_delta": {
+  "high": {
+   "beach_foot": {"calls_before": 878, "calls_after": 849, "calls_cut_pct": 3.3, "tris_before": 1941137, "tris_after": 1429106, "tris_cut_pct": 26.4},
+   "street": {"calls_before": 703, "calls_after": 547, "calls_cut_pct": 22.2, "tris_before": 1781481, "tris_after": 1267291, "tris_cut_pct": 28.9}
+  },
+  "low": {
+   "beach_foot": {"calls_before": 550, "calls_after": 551, "calls_cut_pct": -0.2, "tris_before": 1088987, "tris_after": 995443, "tris_cut_pct": 8.6},
+   "street": {"calls_before": 381, "calls_after": 276, "calls_cut_pct": 27.6, "tris_before": 936336, "tris_after": 571517, "tris_cut_pct": 39.0}
+  }
+ },
+ "perf_views": {
+  "before_high": {"version": "3.51.0", "tier": "high", "hud_full_frame": {"beach_foot": {"calls": 853, "tris": 2160000, "ms": 18288.9}, "street": {"calls": 751, "tris": 2120000, "ms": 18430.0}}, "views": {
+    "beach_foot": {"all": {"calls": 878, "tris": 1941137}, "cars": {"calls": 102, "tris": 752042}, "parked_r18": {"calls": 64, "tris": 446961}, "queue": {"calls": 11, "tris": 101393}, "crowd": {"calls": 0, "tris": 0}, "r18_actors": {"calls": 0, "tris": 0}, "city_peds": {"calls": 45, "tris": 73080}, "actors": {"calls": 0, "tris": 0}, "gtao_normal_pass": {"calls": 73, "tris": 163216}, "vis": {"visCrowd": 0, "visR18": 0, "visQueue": 7, "visParked": 16, "actors": 91}, "cull": null},
+    "street": {"all": {"calls": 703, "tris": 1781481}, "cars": {"calls": 109, "tris": 541502}, "parked_r18": {"calls": 64, "tris": 280403}, "queue": {"calls": 11, "tris": 101393}, "crowd": {"calls": 117, "tris": 285696}, "r18_actors": {"calls": 111, "tris": 273968}, "city_peds": {"calls": 0, "tris": 0}, "actors": {"calls": 228, "tris": 559664}, "gtao_normal_pass": {"calls": 146, "tris": 315011}, "vis": {"visCrowd": 46, "visR18": 42, "visQueue": 7, "visParked": 20, "actors": 91}, "cull": null}
+  }},
+  "after_high": {"version": "3.52.0", "tier": "high", "hud_full_frame": {"beach_foot": {"calls": 750, "tris": 1430000, "ms": 17582.6}, "street": {"calls": 856, "tris": 2810000, "ms": 17814.7}}, "views": {
+    "beach_foot": {"all": {"calls": 849, "tris": 1429106}, "cars": {"calls": 72, "tris": 278415}, "parked_r18": {"calls": 49, "tris": 173178}, "queue": {"calls": 4, "tris": 23223}, "crowd": {"calls": 0, "tris": 0}, "r18_actors": {"calls": 0, "tris": 0}, "city_peds": {"calls": 45, "tris": 73080}, "actors": {"calls": 0, "tris": 0}, "gtao_normal_pass": {"calls": 73, "tris": 144006}, "vis": {"visCrowd": 0, "visR18": 0, "visQueue": 3, "visParked": 11, "actors": 91}, "cull": {"actorsShown": 0, "actorsCulled": 0, "actorsBehind": 0, "carShells": 0, "carLow": 12, "lodD": 26, "shellCap": 20, "lowCap": 12}},
+    "street": {"all": {"calls": 547, "tris": 1267291}, "cars": {"calls": 108, "tris": 407600}, "parked_r18": {"calls": 64, "tris": 242215}, "queue": {"calls": 10, "tris": 44005}, "crowd": {"calls": 44, "tris": 109580}, "r18_actors": {"calls": 28, "tris": 69780}, "city_peds": {"calls": 0, "tris": 0}, "actors": {"calls": 72, "tris": 179360}, "gtao_normal_pass": {"calls": 112, "tris": 231215}, "vis": {"visCrowd": 16, "visR18": 9, "visQueue": 5, "visParked": 16, "actors": 91}, "cull": {"actorsShown": 25, "actorsCulled": 63, "actorsBehind": 61, "carShells": 12, "carLow": 12, "lodD": 26, "shellCap": 20, "lowCap": 12}}
+  }},
+  "before_low": {"version": "3.51.0", "tier": "low", "hud_full_frame": {"beach_foot": {"calls": 501, "tris": 943000, "ms": 10214.2}, "street": {"calls": 406, "tris": 1120000, "ms": 9898.3}}, "views": {
+    "beach_foot": {"all": {"calls": 550, "tris": 1088987}, "cars": {"calls": 20, "tris": 221125}, "parked_r18": {"calls": 0, "tris": 0}, "queue": {"calls": 2, "tris": 37217}, "crowd": {"calls": 0, "tris": 0}, "r18_actors": {"calls": 0, "tris": 0}, "city_peds": {"calls": 42, "tris": 144591}, "actors": {"calls": 0, "tris": 0}, "gtao_normal_pass": null, "vis": {"visCrowd": 0, "visR18": 0, "visQueue": 3, "visParked": 1, "actors": 91}, "cull": null},
+    "street": {"all": {"calls": 381, "tris": 936336}, "cars": {"calls": 49, "tris": 319416}, "parked_r18": {"calls": 29, "tris": 160132}, "queue": {"calls": 3, "tris": 37221}, "crowd": {"calls": 32, "tris": 79908}, "r18_actors": {"calls": 87, "tris": 157300}, "city_peds": {"calls": 0, "tris": 0}, "actors": {"calls": 119, "tris": 237208}, "gtao_normal_pass": null, "vis": {"visCrowd": 16, "visR18": 19, "visQueue": 3, "visParked": 12, "actors": 91}, "cull": null}
+  }},
+  "after_low": {"version": "3.52.0", "tier": "low", "hud_full_frame": {"beach_foot": {"calls": 400, "tris": 638000, "ms": 11678.1}, "street": {"calls": 299, "tris": 738000, "ms": 8630.6}}, "views": {
+    "beach_foot": {"all": {"calls": 551, "tris": 995443}, "cars": {"calls": 20, "tris": 127565}, "parked_r18": {"calls": 0, "tris": 0}, "queue": {"calls": 2, "tris": 19205}, "crowd": {"calls": 0, "tris": 0}, "r18_actors": {"calls": 0, "tris": 0}, "city_peds": {"calls": 42, "tris": 144591}, "actors": {"calls": 0, "tris": 0}, "gtao_normal_pass": null, "vis": {"visCrowd": 0, "visR18": 0, "visQueue": 2, "visParked": 1, "actors": 91}, "cull": {"actorsShown": 0, "actorsCulled": 0, "actorsBehind": 0, "carShells": 0, "carLow": 6, "lodD": 16, "shellCap": 8, "lowCap": 6}},
+    "street": {"all": {"calls": 276, "tris": 571517}, "cars": {"calls": 42, "tris": 141445}, "parked_r18": {"calls": 29, "tris": 103818}, "queue": {"calls": 0, "tris": 0}, "crowd": {"calls": 16, "tris": 40428}, "r18_actors": {"calls": 4, "tris": 9916}, "city_peds": {"calls": 0, "tris": 0}, "actors": {"calls": 20, "tris": 50344}, "gtao_normal_pass": null, "vis": {"visCrowd": 8, "visR18": 2, "visQueue": 1, "visParked": 12, "actors": 91}, "cull": {"actorsShown": 10, "actorsCulled": 25, "actorsBehind": 23, "carShells": 7, "carLow": 6, "lodD": 16, "shellCap": 8, "lowCap": 6}}
+  }}
+ },
+ "tier_pick": {"rule": "classifyGPU() round15.js: software -> low; discrete GPU -> high; other real GPU -> medium; AUTO controller: rolling frame time over 16.6 ms ~1 s -> step down", "auto_run": {"mode": "auto", "active": "low", "auto": {"tier": "low", "scale": 0.5, "avgMs": 8000, "target": 16.6, "events": [{"t": 10.55, "dir": "down", "from": "low@0.62", "to": "low@0.50", "avgMs": 8000}]}, "gfx": {"tier": "low", "ao": false, "bloom": false, "shadowPx": 1024, "scale": 0.5}, "version": "3.52.0"}},
+ "walk_log": [
+  ["clothes-approach", "{\"at\":[195.6,0,155.9],\"inside\":null,\"cur\":false,\"doors\":[\"clothes:0/0\",\"cafe:0/0\",\"barber:0/0\",\"pawn:0/0\"]}"],
+  ["prompt", "Press E: Open the door of NEON THREADS"],
+  ["clothes-after-E", "{\"at\":[195.6,0,155.9],\"inside\":null,\"cur\":false,\"doors\":[\"clothes:0.25/1\",\"cafe:0/0\",\"barber:0/0\",\"pawn:0/0\"]}"],
+  ["walked-in-at", "[192.65,0,155.9]"],
+  ["clothes-inside", "{\"at\":[192.15,0,155.9],\"inside\":\"clothes\",\"cur\":false,\"doors\":[\"clothes:1/1*\",\"cafe:0/0\",\"barber:0/0\",\"pawn:0/0\"]}"],
+  ["before-buy", "{\"money\":600,\"health\":100,\"armor\":0,\"wanted\":0,\"shirt\":\"#2e86de\"} prompt Press E: Buy the White tee \u2014 $35 (pay at the counter)"],
+  ["after-buy", "{\"money\":565,\"health\":100,\"armor\":0,\"wanted\":0,\"shirt\":\"#f2f0ea\"} {\"money\":565}"],
+  ["cafe-approach-prompt", "Press E: Open the door of SUNSET CAFE"],
+  ["cafe-in", "{\"at\":[187.4,0,163],\"inside\":\"cafe\",\"cur\":false,\"doors\":[\"clothes:1/1\",\"cafe:0.75/1*\",\"barber:0/0\",\"pawn:0/0\"]}"],
+  ["cafe-prompt", "Press E: Buy coffee & cupcake \u2014 $12 (+25 health) {\"money\":565,\"health\":100,\"armor\":0,\"wanted\":0,\"shirt\":\"#f2f0ea\"}"],
+  ["cafe-after", "{\"money\":553,\"health\":100,\"armor\":0,\"wanted\":0,\"shirt\":\"#f2f0ea\"}"],
+  ["barber-approach-prompt", "Press E: Open the door of CLIPPER & CO"],
+  ["barber-in", "{\"at\":[186.4,0,171.4],\"inside\":\"barber\",\"cur\":false,\"doors\":[\"clothes:1/1\",\"cafe:1/1\",\"barber:0.75/1*\",\"pawn:0/0\"]}"],
+  ["barber-prompt", "Press E: Get a haircut \u2014 $25"],
+  ["barber-after", "{\"money\":528,\"health\":100,\"armor\":0,\"wanted\":0,\"shirt\":\"#f2f0ea\"}"],
+  ["pawn-approach-prompt", "Press E: Open the door of BAY ELECTRONICS & PAWN"],
+  ["pawn-in", "{\"at\":[186.6,0,178.6],\"inside\":\"pawn\",\"cur\":false,\"doors\":[\"clothes:1/1\",\"cafe:1/1\",\"barber:1/1\",\"pawn:0.5/1*\"]}"],
+  ["pawn-prompt", "Press E: Buy a burner phone \u2014 $150 (clears wanted)"],
+  ["pawn-after", "{\"money\":378,\"health\":100,\"armor\":0,\"wanted\":0,\"shirt\":\"#f2f0ea\"}"],
+  ["walked-out-at", "[193.36,0,179.29]"],
+  ["pawn-outside", "{\"at\":[193.86,0,179.29],\"inside\":null,\"cur\":false,\"doors\":[\"clothes:0/0\",\"cafe:1/1\",\"barber:1/1\",\"pawn:1/1\"]}"],
+  ["night", "{\"t\":1,\"doors\":[\"clothes:1\",\"cafe:1\",\"barber:1\",\"pawn:1\"]}"]
+ ]
+}
