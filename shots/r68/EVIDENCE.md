@@ -110,4 +110,4 @@ APP_VERSION 3.48.0 (`public/game.js`). Zip rebuilt at level 6: 223,191,604 bytes
 
 Changed files: `public/index.html` (lock removed), `public/game.js` (APP_VERSION 3.48.0), `public/round32.js` (R68 three-block flank paint), `public/round39.js` (officer colours, signTex patches, 2b rect tone), `public/download/index.html` (Update 69), `build/research/sync_web.sh` (index.html sync + drift check), `build/research/r68_zip.sh` (zip tree index.html cmp + lock-text check), plus R68 research scripts under `build/research/`.
 
-Evidence files on main: `shots/r68/numbers.json`, `shots/r68/EVIDENCE.md`, `shots/r68/launch_menu.png`, `shots/r68/launch_ingame.png`, `shots/r68/launch_pause.png`.
+Evidence files on main: `shots/r68/numbers.json`, `shots/r68/EVIDENCE.md`. The launch screenshots are in the workspace `shots/r68/` (`launch_menu.png`, `launch_ingame.png`, `launch_pause.png`).
