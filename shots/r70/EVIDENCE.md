@@ -51,7 +51,7 @@ Ruling 2 (one-sided): no reference pair worse than R67 by more than 0.20 -> all 
 |---|---|---|---|---|
 | band | 47.72 | 47.71 | <= 47.72 | ok |
 | blue rows 246-302 | 51.77 | 51.77 | <= 51.77 | ok |
-| tower region | 32.73 | 32.72 | <= 32.73 | ok |
+| tower region | 32.73 | 32.73 | <= 32.73 | ok |
 | strict grid | 12/24 | 12/24 | 12/24 | ok |
 | blue-glass 760-940 | 42.79 | 42.79 | <= 42.79 | ok |
 | road bottom-right | 14.46 | 12.45 | <= 14.46 | ok |
