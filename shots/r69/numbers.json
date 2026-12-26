@@ -1,0 +1,226 @@
+{
+ "version": "3.49.0",
+ "round": "Round 69 (Update 70)",
+ "base": "v3.48.0 (Update 69 / Round 68)",
+ "number_taken_from": "shots/r69/EVIDENCE.md + build/r69/numbers_full.json (workspace); frames in shots/r69/frames",
+ "whole1280": 38.806,
+ "whole640": 37.899,
+ "pairs_r67_r68_r69": {
+  "640": [
+   [
+    70.905,
+    70.912,
+    70.915
+   ],
+   [
+    37.954,
+    37.943,
+    37.899
+   ],
+   [
+    48.556,
+    48.573,
+    48.09
+   ],
+   [
+    60.992,
+    60.857,
+    60.851
+   ]
+  ],
+  "1280": [
+   [
+    72.499,
+    72.497,
+    72.504
+   ],
+   [
+    38.892,
+    38.848,
+    38.806
+   ],
+   [
+    49.207,
+    49.204,
+    48.701
+   ],
+   [
+    62.74,
+    62.733,
+    62.739
+   ]
+  ]
+ },
+ "pairs_order": [
+  "ref_a",
+  "ref_b",
+  "ref_c",
+  "ref_d"
+ ],
+ "pairs_within_0.20_of_r67_two_sided": {
+  "640": [
+   true,
+   true,
+   false,
+   true
+  ],
+  "1280": [
+   true,
+   true,
+   false,
+   true
+  ]
+ },
+ "pairs_all_within_0.20": false,
+ "gates": {
+  "band": 47.72,
+  "blue_rows": 51.77,
+  "tower": 32.73,
+  "grid": 12,
+  "blue-glass 760-940": 42.79,
+  "road bottom-right": 14.46,
+  "centre quilding 480-640": 34.9,
+  "OCEAN VIEW sign": 31.04,
+  "hotel wall upper": 56.42,
+  "hotel wall mid": 41.72,
+  "near right 960-1280,360-720": 29.5,
+  "blue_box_mean": [
+   106.2,
+   113.3,
+   190.6
+  ],
+  "blue_box_mad": 49.61,
+  "blue_box_thirds": {
+   "L": [
+    117.8,
+    122.9,
+    202.4
+   ],
+   "M": [
+    134.3,
+    139.1,
+    203.9
+   ],
+   "R": [
+    66.6,
+    78.0,
+    165.4
+   ]
+  },
+  "old_box_mean": [
+   196.9,
+   102.6,
+   131.8
+  ],
+  "old_box_mad": 31.04,
+  "old_box_peak": [
+   234,
+   220,
+   229
+  ],
+  "halo_edits_inside": 3329,
+  "halo_edits_outside_nb": 0,
+  "halo_edits_outside_all": null
+ },
+ "gates_ok": {
+  "band": true,
+  "blue_rows": true,
+  "tower": true,
+  "grid": true,
+  "blue_glass": true,
+  "road_br": true,
+  "centre": false,
+  "ocean_region": true,
+  "hotel_upper": true,
+  "hotel_mid": true,
+  "near_right": false,
+  "blue_box_mad": true,
+  "old_box_mad": false,
+  "old_box_mean_R": true,
+  "old_box_mean_G": true,
+  "old_box_mean_B": true,
+  "old_box_peak": true,
+  "halo_outside_zero": true
+ },
+ "halo_ab": {
+  "halo": [
+   136,
+   208,
+   424,
+   319
+  ],
+  "old_box": [
+   160,
+   232,
+   400,
+   295
+  ],
+  "inside_gt3": 3329,
+  "outside_gt3": 0,
+  "r67_offset_outside_gt3": 0,
+  "r67_state_old_box_mean_A": [
+   194.1,
+   98.8,
+   129.1
+  ],
+  "r69_state_old_box_mean_A": [
+   196.9,
+   102.6,
+   131.8
+  ],
+  "r69_state_peak_old_box_A": [
+   234,
+   220,
+   229
+  ],
+  "camA_bbox_x": [
+   148,
+   391
+  ],
+  "camB_bbox_x": [
+   77,
+   360
+  ],
+  "camB_in_fixed_halo_rect": 643,
+  "camB_outside_fixed_halo_rect": 1980,
+  "predicted_sign_shift_x": -32.3,
+  "predicted_officer_shift_x": -66.8,
+  "measured_bbox_left_edge_shift_x": -71,
+  "measured_bbox_right_edge_shift_x": -31,
+  "measured_centroid_shift_x": -83.4
+ },
+ "census": {
+  "n": 10,
+  "identical": true,
+  "signature": "144bee9b99d1ed47",
+  "meshes": 194,
+  "instances": 36,
+  "calls": 194,
+  "tris": 600852,
+  "groups": 100,
+  "lampN": 252,
+  "max_frame_calls": 381,
+  "max_frameInfoCalls": 265,
+  "note": "slot 5 sampled 3x; 2 samples had a 0.01 print-rounding flip on one far moving car; 3rd matched; per-run table in EVIDENCE.md"
+ },
+ "zip": {
+  "bytes": 223193947,
+  "sha256": "2368ed77ea02d6afc350f6fb23b7b3bac63fdbc26aaee957a8f4aace8c7925cc",
+  "served_sha256": "2368ed77ea02d6afc350f6fb23b7b3bac63fdbc26aaee957a8f4aace8c7925cc",
+  "served_match": true,
+  "page_ok": true,
+  "relay_removed_status": 404
+ },
+ "launch": {
+  "url": "https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip",
+  "sha_match": true,
+  "version": "v3.49.0",
+  "go": "Click to play",
+  "lock_text": false,
+  "ready": true,
+  "ingame_ready": true,
+  "pause_has_v3490": true,
+  "errs": [],
+  "exe_note": "ViceHarbor.exe is a Windows binary and cannot run on this Linux VM (no wine); the fresh-unzip resources/app tree was copied 1:1 over the Electron 45.8.2 Linux harness and that app was launched."
+ }
+}
