@@ -1,0 +1,30 @@
+{
+ "round": "R72",
+ "version": "3.51.0 (Update 72)",
+ "baseline": "v3.50.0 (R70 ship)",
+ "harness": "Electron 45.8.2 linux x64, 1280x720, SwiftShader software GL, tier high unless noted, 13:00 clear, play cameras (teleport + setCam)",
+ "cameras": {
+  "beach_foot": "teleport(240.2, 42); setCam(1.30, 0.055)",
+  "shore_edge": "teleport(242.2, 44); setCam(0.10, 0.125)",
+  "beach_incar": "teleport(236.5, 62); bringCar('taxi', 0.4, -1.0, 1.45); toggleCar(); holdCam(false)",
+  "hotel_wall": "teleport(196.5, 60); setCam(1.62, 0.20)",
+  "street": "teleport(202.0, 47); setCam(0.30, 0.04)"
+ },
+ "image_stats": {
+  "beach_foot_sand (300,470,1000,700)": {"before_mean_rgb": [213, 213, 209], "before_sat": 0.034, "after_mean_rgb": [212, 215, 197], "after_sat": 0.091},
+  "beach_foot_hotels (0,140,960,340)": {"before_mean_rgb": [114, 111, 123], "before_luma": 0.44, "before_sat": 0.346, "after_mean_rgb": [87, 89, 102], "after_luma": 0.351, "after_sat": 0.407},
+  "shore_edge_sea (820,300,1270,560)": {"before_mean_rgb": [177, 205, 187], "before_luma": 0.774, "before_sat": 0.206, "after_mean_rgb": [135, 178, 176], "after_luma": 0.662, "after_sat": 0.345},
+  "whole_frame_saturation": {"beach_foot": [0.157, 0.206], "shore_edge": [0.163, 0.215], "beach_incar": [0.125, 0.157], "street": [0.359, 0.404], "hotel_wall": [0.433, 0.485]},
+  "whole_frame_luma": {"beach_foot": [0.659, 0.627], "shore_edge": [0.713, 0.679], "beach_incar": [0.721, 0.713], "street": [0.412, 0.375], "hotel_wall": [0.365, 0.309]}
+ },
+ "play_view_cost_high_tier": {
+  "source": "__game.r21.breakdown() (one renderer.info reset + renderNow per step); HUD renderInfo = full frame incl. post",
+  "beach_foot": {"all": {"calls": 878, "tris": 1941137}, "cars": {"calls": 102, "tris": 752042, "pct_tris": 39}, "parked_r18": {"calls": 64, "tris": 446961}, "queue": {"calls": 11, "tris": 101393}, "city_peds": {"calls": 45, "tris": 73080}, "gtao_normal_pass": {"calls": 73, "tris": 163216}, "full_frame_hud": {"before_calls": 1092, "before_tris": 3498382, "after_calls": 1092, "after_tris": 3529757}},
+  "street": {"all": {"calls": 702, "tris": 1780245}, "actors": {"calls": 227, "tris": 558428, "pct_tris": 31}, "cars": {"calls": 109, "tris": 541502, "pct_tris": 30}, "gtao_normal_pass": {"calls": 146, "tris": 315011, "pct_tris": 18}, "crowd": {"calls": 117, "tris": 285696}, "r18_actors": {"calls": 110, "tris": 272732}},
+  "other_tiers_hud_beach": {"low": {"hud_calls": 501, "hud_tris": 943000, "breakdown_calls": 553, "breakdown_tris": 1149714}, "medium_ultra": "not captured"}
+ },
+ "tier_pick": {"rule": "classifyGPU() round15.js: software -> low; discrete GPU (RTX 20/30/40/50, RX 6000+/7000/9000, Arc A5xx/A7xx, Apple M2+ Pro/Max/Ultra) -> high; weak integrated/legacy -> low; other hardware -> medium", "first_run_discrete_gpu": "high, scale 1.0", "auto_controller": "rolling 2 s frame time, target 16.6 ms: over budget ~1 s -> step down; under 82% for 5 s -> step up", "this_vm": "SwiftShader -> low, scale 0.62"},
+ "water_terrain": {"water_mesh": "PlaneGeometry 1600 x 1700, 136 x 140 segs, centre (900, 0.05, -135) -> x 100..1700 (was 1400 x 1700 at x 240..1640)", "water_mesh_tris": 38080, "beach_mesh": "r7-sand: dry sand x 179.5..241.5 y 0.02 + shelf x 241.5..268 y 0.02..-1.612 (slope 0.062), vertex-colour wet band", "ground": "590 x 810 at x -115 -> x -410..180 (was 920 x 810 at x 50 -> -410..510)", "seabed": "314 x 810 at (425, -1.6, -135) -> x 268..582 (was 340 x 810 at 411, -0.55, -135)", "waterline": "discard where surface y < bed(x,z); bed = 0.02 - (x - (241.5 + 1.1 sin(0.05 z + 0.7) + 0.45 sin(0.13 z + 2.1))) * 0.062 inside the beach, land edge x 180 outside", "alpha": "0.30 at depth 0.015 m -> 1.0 at 0.40 m depth"},
+ "files_changed": ["public/realism.js (createWater; charMaps/prepareCharacter/instantiateCharacter)", "public/game.js (ground, r7-sand, seabed; APP_VERSION 3.51.0)", "public/round26.js (dayExp 0.70)", "public/round10.js (vanLiveryTex in customMesh)", "public/download/index.html (Update 72 · v3.51.0)"],
+ "delivery": {"zip_bytes": 223202265, "zip_mib": 212.9, "zip_mb": 223, "zip_sha256": "a0442512e6fc27869d69e281eca7a313fa3e2bb3bec1a6e8ea267359f66d5f33", "zip_level": 6, "served_sha256": "a0442512e6fc27869d69e281eca7a313fa3e2bb3bec1a6e8ea267359f66d5f33", "served_bytes": 223202265, "served_sha_match": true, "url": "https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip", "page": "Update 72 · v3.51.0 / 223,202,265 bytes (212.9 MiB) / 223 MB"}
+}
