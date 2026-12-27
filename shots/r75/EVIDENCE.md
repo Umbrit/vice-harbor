@@ -85,5 +85,12 @@ Before = v3.53.0 web tree (`build/r74/fresh`), after = final v3.54.0 web, same h
 - The flow keeps to its two lanes: no lane changes, no turns, no junction traffic (R18/R21 scenery stays as is). The IDM looks at the player, other cars and crossing pedestrians, not at parked R18 cars.
 - The pale vertical bar at the top-right of some north-facing day photo shots is the game's existing sky/sun glare sprite (v3.53.0 has it too; absent at night and in south-facing views; a DOM probe found no element there and a MutationObserver holding every other DOM node at opacity 0 does not remove it). Not UI, not a R75 object.
 - Photo shots hide the 2D UI by setting opacity 0 / visibility hidden on every DOM node except the GL canvas; play-camera shots keep the normal HUD.
-- `ev_n_brake_*.png` and the perf `after_*`/`before_*` screenshots were taken on the same code path as the final web; the final fresh-unzip launch is verified separately (`launch_*`, `build/logs/r75launch.out`).
+- `ev_n_brake_*.png` and the perf `after_*`/`before_*` screenshots were taken on the same code path as the final web; the final fresh-unzip launch is verified separately (`launch.json`, `shots/r75/launch_*.png`, `build/logs/r75launch2.out`).
 - ref_b files untouched, ref_b gate not rerun (instructed).
+
+## Delivery (v3.54.0, 2026-12-27)
+
+- Zip: `ViceHarbor-Windows-x64.zip` 223,248,282 bytes (212.9 MiB, 223 MB), sha256 `d347dd47a36f9c662b3daec6e1575831e3280ca49e4697a885a21e3e0af10cfd`; Electron 45.8.2.
+- Site: https://vice-harbor-75dm0r.freebuff.site/download/ shows "Update 75 · v3.54.0", 223,248,282 bytes (212.9 MiB), zip 223 MB; the served zip sha256 equals the built sha256; the upload relay is removed (POST /__upload/init -> 404).
+- Fresh unzip (`build/r75/fresh` from the served zip) launched 1:1 in the Electron harness: v3.54.0, High tier, 0 console errors, R75 module od 15 / queue 6 / added 6 / chunks 2 / err null; real keys: prompt "Press E: Open the door of NEON THREADS", E opened the door, W walked in to [192.65, 0, 155.9] (insideShop "clothes"), S walked back out to [193.46, 0, 155.89] (insideShop null), pause menu reads v3.54.0 (`shots/r75/launch.json`, `shots/r75/launch_menu.png`, `launch_ingame.png`, `launch_walk_in.png`, `launch_walk_out.png`, `launch_pause.png`).
+- GitHub: evidence on main (commits 2e10be59, 7a17cd0f, a7a6d304 and this delivery note); release https://github.com/Umbrit/vice-harbor/releases/tag/v3.54.0.
