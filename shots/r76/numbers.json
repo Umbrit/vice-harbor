@@ -1,0 +1,224 @@
+{
+ "round": "R76 v3.55.0",
+ "metric": "scene pass calls / triangles, 1280x720, 13:00 and 21:36 clear, holdCam+teleport+setCam play cameras, __game.r21.breakdown().all (Electron 45.8.2 + SwiftShader)",
+ "before": "v3.54.0 web (build/r75/fresh)",
+ "after": "v3.55.0 web (public/)",
+ "views": {
+  "high_beach_foot": {
+   "calls_before": 707,
+   "calls_after": 706,
+   "tris_before": 1301947,
+   "tris_after": 1321003,
+   "dcalls": -1,
+   "dtris": 19056,
+   "cars": {
+    "before": 13,
+    "after": 13
+   },
+   "light_after": {
+    "tod": 13.012,
+    "elev": 0.9934071102514195,
+    "n": 0.0,
+    "g": 0.0,
+    "d": 1.0,
+    "useMoon": false,
+    "exp": 0.651,
+    "sunI": 2.432373880422175,
+    "cover": 0.5591999999999999,
+    "envKey": "day",
+    "envFactor": 1.0
+   }
+  },
+  "high_street": {
+   "calls_before": 516,
+   "calls_after": 518,
+   "tris_before": 1497090,
+   "tris_after": 1516198,
+   "dcalls": 2,
+   "dtris": 19108,
+   "cars": {
+    "before": 14,
+    "after": 14
+   },
+   "light_after": {
+    "tod": 13.035999999999994,
+    "elev": 0.9927753032494588,
+    "n": 0.0,
+    "g": 0.0,
+    "d": 1.0,
+    "useMoon": false,
+    "exp": 0.651,
+    "sunI": 2.4316418631774153,
+    "cover": 0.5591999999999999,
+    "envKey": "day",
+    "envFactor": 1.0
+   }
+  },
+  "high_beach_foot_n": {
+   "calls_before": 743,
+   "calls_after": 742,
+   "tris_before": 1323451,
+   "tris_after": 1342507,
+   "dcalls": -1,
+   "dtris": 19056,
+   "cars": {
+    "before": 13,
+    "after": 13
+   },
+   "light_after": {
+    "tod": 21.61200000000001,
+    "elev": -0.45638814762480806,
+    "n": 1.0,
+    "g": 0.0,
+    "d": 0.0,
+    "useMoon": true,
+    "exp": 1.0,
+    "sunI": 0.46,
+    "cover": 0.5591999999999999,
+    "envKey": "night",
+    "envFactor": 0.35
+   }
+  },
+  "high_street_n": {
+   "calls_before": 608,
+   "calls_after": 610,
+   "tris_before": 1494421,
+   "tris_after": 1513529,
+   "dcalls": 2,
+   "dtris": 19108,
+   "cars": {
+    "before": 13,
+    "after": 13
+   },
+   "light_after": {
+    "tod": 21.640000000000015,
+    "elev": -0.4619697597305927,
+    "n": 1.0,
+    "g": 0.0,
+    "d": 0.0,
+    "useMoon": true,
+    "exp": 1.0,
+    "sunI": 0.46,
+    "cover": 0.5591999999999999,
+    "envKey": "night",
+    "envFactor": 0.35
+   }
+  },
+  "low_beach_foot": {
+   "calls_before": 384,
+   "calls_after": 388,
+   "tris_before": 588557,
+   "tris_after": 622241,
+   "dcalls": 4,
+   "dtris": 33684,
+   "cars": {
+    "before": 7,
+    "after": 7
+   },
+   "light_after": {
+    "tod": 13.012,
+    "elev": 0.9934071102514195,
+    "n": 0.0,
+    "g": 0.0,
+    "d": 1.0,
+    "useMoon": false,
+    "exp": 0.651,
+    "sunI": 2.432373880422175,
+    "cover": 0.5591999999999999,
+    "envKey": "day",
+    "envFactor": 1.0
+   }
+  },
+  "low_street": {
+   "calls_before": 263,
+   "calls_after": 270,
+   "dcalls": 7,
+   "dtris": 33736,
+   "tris_before": 648227,
+   "tris_after": 681963,
+   "cars": {
+    "before": 7,
+    "after": 7
+   },
+   "light_after": {
+    "tod": 13.043999999999997,
+    "elev": 0.9925583011124536,
+    "n": 0.0,
+    "g": 0.0,
+    "d": 1.0,
+    "useMoon": false,
+    "exp": 0.651,
+    "sunI": 2.4313903941967125,
+    "cover": 0.5591999999999999,
+    "envKey": "day",
+    "envFactor": 1.0
+   }
+  },
+  "low_beach_foot_n": {
+   "calls_before": 396,
+   "calls_after": 400,
+   "tris_before": 626276,
+   "tris_after": 659962,
+   "dcalls": 4,
+   "dtris": 33686,
+   "cars": {
+    "before": 7,
+    "after": 7
+   },
+   "light_after": {
+    "tod": 21.62400000000001,
+    "elev": -0.4587824861786608,
+    "n": 1.0,
+    "g": 0.0,
+    "d": 0.0,
+    "useMoon": true,
+    "exp": 1.0,
+    "sunI": 0.46,
+    "cover": 0.5591999999999999,
+    "envKey": "night",
+    "envFactor": 0.35
+   }
+  },
+  "low_street_n": {
+   "calls_before": 296,
+   "calls_after": 302,
+   "tris_before": 653775,
+   "tris_after": 686959,
+   "dcalls": 6,
+   "dtris": 33184,
+   "cars": {
+    "before": 7,
+    "after": 6
+   },
+   "light_after": {
+    "tod": 21.65600000000002,
+    "elev": -0.46515107807746225,
+    "n": 1.0,
+    "g": 0.0,
+    "d": 0.0,
+    "useMoon": true,
+    "exp": 1.0,
+    "sunI": 0.46,
+    "cover": 0.5591999999999999,
+    "envKey": "night",
+    "envFactor": 0.35
+   }
+  }
+ },
+ "caps": {
+  "sky_dome": "1 mesh (r76-sky), 48x24 sphere, 2.3k tris, opaque, no depth write; rebuilds no geometry; uniforms only (display-sRGB palette, exact inverse ACES in shader)",
+  "clouds": "2 fbm layers in the same sky fragment shader (no extra geometry, no textures): 4-octave + 2-octave fbm, 3-sample sun-ward light march; drift 0.0062/0.0023 uv per second x (0.5+wind)",
+  "stars_moon_pollution": "same sky shader, 2 star layers (cells ~0.3 deg) gated by uStars = night*(1-cloud) ; moon disc 0.036 rad + halo; pollution pow((1-y),8) x 0.42",
+  "window_glass": "2 InstancedMesh (r76-glass-lit 34, r76-glass-dark 91): 125 windows total, 2 tris each; envMapIntensity 1.05 x day/sunset/night factor; Roughness 0.045",
+  "window_frames": "1 InstancedMesh r76-win-frame x125 (unit frame ~30 boxes -> merged geometry, 1 draw call)",
+  "balconies": "r76-balc-rail x26 + r76-balc-slab x26 (InstancedMesh)",
+  "ac_units": "r76-ac x22 (InstancedMesh)",
+  "pilasters_handles": "r76-pilaster x43, r76-handle x12 (InstancedMesh)",
+  "walls_trim_metal": "r76-wall-brick (1 call), r76-wall-stucco (1), r76-trim (1), r76-metal (1): merged vertex-colour geometry, 2 materials with canvas bump maps",
+  "shopfronts": "r76-shop-windows (42 bays + 6 lobbies, 1 call, 1024x512 atlas, 8 interior cells), r76-fascia (1 call, 1024x512 name atlas), r76-awnings (1 call, 24), r76-neon (1 call), r76-streaks (1 call, 82 dirt streaks)",
+  "skyline": "3 merged tower meshes (r76-skyline-0..2, 33 towers), 12 m bay grid canvas textures with emissive lit-window maps; emissive 0.02 day -> 1.27 night",
+  "hidden_old_layers": "r18-hotel-trim/glass/lobby/skirt/metal-trim, r18-neon-* (tubes, pools, 2 point lights), r18-wallwash, r23-relief, r39-hotel-facade, r62-lower-storey, r62-mid-figure, r42-ocean-sign, r28-hotel-stoop-mesh (visible pinned false at runtime; ref_b files not edited)",
+  "shadow_caps": "sun.shadow.map 2048 (High) / 1024 (Low); ortho half = round(shadowHalf*1.12)+4 = 62 (High) / 38 (Low), centre snapped to texel ahead of the camera (<=22 m); 06:00 shadow box covers road+beach, 18:30 buildings shade the west road",
+  "new_draw_calls": "High: -1..+2 calls vs v3.54.0; Low: +4..+7 calls (sky dome +1, towers +3, instanced facade groups replace old per-hotel layers)"
+ }
+}

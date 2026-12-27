@@ -1,0 +1,139 @@
+{
+ "url": "https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip",
+ "zip_bytes": 223275530,
+ "zip_sha256": "1e84732c9e237eea8b88e0aa778eb500c1a16a6f3f19d785e34e035d05ebea11",
+ "served_sha256": "1e84732c9e237eea8b88e0aa778eb500c1a16a6f3f19d785e34e035d05ebea11",
+ "served_bytes": 223275530,
+ "sha_match": true,
+ "unzipped_to": "build/r76/fresh/ViceHarbor-Windows-x64",
+ "exe_note": "ViceHarbor.exe is a Windows binary and cannot run on this Linux VM (no wine); the fresh-unzip resources/app web tree was copied 1:1 over the Electron 45.8.2 Linux harness and that app was launched.",
+ "ready_ms": 42400.0,
+ "ready": true,
+ "go": "Click to play",
+ "menu_title": "Vice Harbor — Open-World Crime",
+ "ingame": {
+  "version": "3.55.0",
+  "tier": "high",
+  "errs": 0,
+  "r73_api": true,
+  "r76": {
+   "sky": true,
+   "skyMesh": true,
+   "baseSkyHidden": true,
+   "half": 62,
+   "facade": {
+    "hotels": 6,
+    "windows": 125,
+    "lit": 34,
+    "balconies": 26,
+    "ac": 22,
+    "bays": 42,
+    "lobbies": 6,
+    "awnings": 24,
+    "towers": 33,
+    "streaks": 82
+   },
+   "hidden": [
+    "r18-hotel-trim",
+    "r18-hotel-glass",
+    "r18-hotel-lobby",
+    "r18-hotel-skirt",
+    "r18-hotel-metal-trim",
+    "r23-relief",
+    "r39-hotel-facade",
+    "r62-lower-storey",
+    "r62-mid-figure",
+    "r42-ocean-sign",
+    "r28-hotel-stoop-mesh",
+    "r18-neon-pool x6",
+    "r18-neon-0",
+    "r18-neon-1",
+    "r18-neon-2",
+    "r18-neon-3",
+    "r18-neon-4",
+    "r18-neon-5",
+    "r18-neon-light x2",
+    "r18-wallwash x6"
+   ],
+   "err": null,
+   "facadeErr": null
+  },
+  "overlayDisplay": "none",
+  "title": "Vice Harbor — Open-World Crime"
+ },
+ "version_pause_menu": "v3.55.0",
+ "lock_text": false,
+ "walk": {
+  "prompt": "Press E: Open the door of NEON THREADS",
+  "door_after_E": null,
+  "walked_in_at": {
+   "at": [
+    192.65,
+    0,
+    155.9
+   ],
+   "inside": "clothes",
+   "cur": false
+  },
+  "inside": {
+   "errs": 0,
+   "r73": [
+    "clothes:1",
+    "cafe:0",
+    "barber:0",
+    "pawn:0"
+   ],
+   "inside": "clothes"
+  },
+  "walked_out_at": {
+   "at": [
+    193.46,
+    0,
+    155.89
+   ],
+   "inside": null,
+   "cur": false
+  },
+  "outside": {
+   "errs": 0,
+   "inside": null,
+   "at": [
+    193.99,
+    0,
+    155.89
+   ]
+  }
+ },
+ "pause": {
+  "opened": "on",
+  "pmVersion": "v3.55.0",
+  "pauseDisplay": "flex"
+ },
+ "totalSeconds": 324.6,
+ "events": "console=84 errors=0 exceptions=0 logErrors=0 loadingFailed=0",
+ "console_errors": 0,
+ "shots": [
+  [
+   "r76/launch_menu.png",
+   "876355"
+  ],
+  [
+   "r76/launch_ingame.png",
+   "1165197"
+  ],
+  [
+   "r76/launch_walk_in.png",
+   "1044812"
+  ],
+  [
+   "r76/launch_walk_out.png",
+   "1101639"
+  ],
+  [
+   "r76/launch_pause.png",
+   "736683"
+  ]
+ ],
+ "walked_in_and_out": true,
+ "plain": "Yes: the zip served at https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip was downloaded, sha256 matched the built zip, it was unzipped to build/r76/fresh and its resources/app web tree was launched 1:1 in the Electron 45.8.2 harness. In game version 3.55.0, tier high, 0 console errors, R76 sky True facade {\"hotels\": 6, \"windows\": 125, \"lit\": 34, \"balconies\": 26, \"ac\": 22, \"bays\": 42, \"lobbies\": 6, \"awnings\": 24, \"towers\": 33, \"streaks\": 82} hidden [\"r18-hotel-trim\", \"r18-hotel-glass\", \"r18-hotel-lobby\", \"r18-hotel-skirt\", \"r18-hotel-metal-trim\", \"r23-relief\", \"r39-hotel-facade\", \"r62-lower-storey\", \"r62-mid-figure\", \"r42-ocean-sign\", \"r28-hotel-stoop-mesh\", \"r18-neon-pool x6\", \"r18-neon-0\", \"r18-neon-1\", \"r18-neon-2\", \"r18-neon-3\", \"r18-neon-4\", \"r18-neon-5\", \"r18-neon-light x2\", \"r18-wallwash x6\"] err null. Prompt: \"Press E: Open the door of NEON THREADS\"; E opened the door; W walked in to [192.65, 0, 155.9] (insideShop \"clothes\"); S walked back out to [193.46, 0, 155.89] (insideShop null). Pause menu reads v3.55.0."
+}
