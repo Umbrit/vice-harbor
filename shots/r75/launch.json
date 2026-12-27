@@ -1,0 +1,121 @@
+{
+ "url": "https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip",
+ "zip_bytes": 223248282,
+ "zip_sha256": "d347dd47a36f9c662b3daec6e1575831e3280ca49e4697a885a21e3e0af10cfd",
+ "served_sha256": "d347dd47a36f9c662b3daec6e1575831e3280ca49e4697a885a21e3e0af10cfd",
+ "served_bytes": 223248282,
+ "sha_match": true,
+ "unzipped_to": "build/r75/fresh/ViceHarbor-Windows-x64",
+ "exe_note": "ViceHarbor.exe is a Windows binary and cannot run on this Linux VM (no wine); the fresh-unzip resources/app web tree was copied 1:1 over the Electron 45.8.2 Linux harness and that app was launched.",
+ "ready_ms": 31700.0,
+ "ready": true,
+ "go": "Click to play",
+ "menu_title": "Vice Harbor — Open-World Crime",
+ "ingame": {
+  "version": "3.54.0",
+  "tier": "high",
+  "errs": 0,
+  "r73_api": true,
+  "r75": {
+   "od": 15,
+   "queue": 6,
+   "added": 6,
+   "drivers": 0,
+   "kits": 0,
+   "chunks": 2,
+   "tris": 17660,
+   "lines": 1,
+   "err": null,
+   "caps": {
+    "chunk": 46,
+    "sign": 70,
+    "beacon": 55,
+    "shadow": 45,
+    "kit": 9,
+    "kitN": {
+     "high": 2,
+     "medium": 1,
+     "low": 0,
+     "ultra": 3
+    }
+   }
+  },
+  "overlayDisplay": "none",
+  "title": "Vice Harbor — Open-World Crime"
+ },
+ "version_pause_menu": "v3.54.0",
+ "lock_text": false,
+ "walk": {
+  "prompt": "Press E: Open the door of NEON THREADS",
+  "door_after_E": "clothes open 0.25 target 1 (raw log line: [{\"id\":\"clothes\",\"open\":0.25,\"target\":1},{\"id\":\"cafe\",\"open\":0,\"target\":0},{\"id\":\"barber\",\"open\":0,\"target\":0},{\"id\":\"pawn\",\"open\":0,\"target\":0}])",
+  "walked_in_at": {
+   "at": [
+    192.65,
+    0,
+    155.9
+   ],
+   "inside": "clothes",
+   "cur": false
+  },
+  "inside": {
+   "errs": 0,
+   "r73": [
+    "clothes:1",
+    "cafe:0",
+    "barber:0",
+    "pawn:0"
+   ],
+   "inside": "clothes"
+  },
+  "walked_out_at": {
+   "at": [
+    193.46,
+    0,
+    155.89
+   ],
+   "inside": null,
+   "cur": false
+  },
+  "outside": {
+   "errs": 0,
+   "inside": null,
+   "at": [
+    193.99,
+    0,
+    155.89
+   ]
+  }
+ },
+ "pause": {
+  "opened": "on",
+  "pmVersion": "v3.54.0",
+  "pauseDisplay": "flex"
+ },
+ "totalSeconds": 355.8,
+ "events": "console=81 errors=0 exceptions=0 logErrors=0 loadingFailed=0",
+ "console_errors": 0,
+ "shots": [
+  [
+   "r75/launch_menu.png",
+   "880331"
+  ],
+  [
+   "r75/launch_ingame.png",
+   "1190127"
+  ],
+  [
+   "r75/launch_walk_in.png",
+   "1044286"
+  ],
+  [
+   "r75/launch_walk_out.png",
+   "1096196"
+  ],
+  [
+   "r75/launch_pause.png",
+   "738625"
+  ]
+ ],
+ "walked_in_and_out": true,
+ "plain": "Yes: the zip served at https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip was downloaded, sha256 matched the built zip, it was unzipped to build/r75/fresh and its resources/app web tree was launched 1:1 in the Electron 45.8.2 harness. In game version 3.54.0, tier high, 0 console errors, R75 module 15 Ocean Drive lane cars. Prompt: \"Press E: Open the door of NEON THREADS\"; E opened the door; W walked in to [192.65, 0, 155.9] (insideShop \"clothes\"); S walked back out to [193.46, 0, 155.89] (insideShop null). Pause menu reads v3.54.0."
+}
