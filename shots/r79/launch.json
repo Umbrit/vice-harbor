@@ -1,0 +1,75 @@
+{
+ "version": "3.58.0",
+ "built_zip": {
+  "bytes": 223352693,
+  "sha256": "ee2a02ee1f6fc05d1d276f1c49f0cc48e46db8bde5c24cd9fb602edfff00fec2"
+ },
+ "built_sha256": "ee2a02ee1f6fc05d1d276f1c49f0cc48e46db8bde5c24cd9fb602edfff00fec2",
+ "served_sha256": "ee2a02ee1f6fc05d1d276f1c49f0cc48e46db8bde5c24cd9fb602edfff00fec2",
+ "served_equals_built": true,
+ "page": {
+  "update": "Update 79 · v3.58.0",
+  "bytes_span": "223,352,693 bytes (213.0 MiB)",
+  "drive79_js_bytes": 59802
+ },
+ "fresh_unzip": {
+  "dir": "build/r79/fresh/ViceHarbor-Windows-x64",
+  "web_files_identical_to_public": [
+   "game.js",
+   "drive79.js",
+   "sound.js",
+   "radio.js",
+   "index.html",
+   "download/index.html"
+  ]
+ },
+ "fresh_launch_low": {
+  "boot": {
+   "ver": "3.58.0",
+   "q": "low",
+   "r79": true
+  },
+  "enter": {
+   "inCar": true,
+   "kind": "car",
+   "cam": "chase",
+   "kmh": 0,
+   "gear": 1,
+   "rpm": 0.15
+  },
+  "drive": [
+   {"kmh": 6.5, "gear": 1, "rpm": 0.54},
+   {"kmh": 13.3, "gear": 1, "rpm": 0.6},
+   {"kmh": 19.9, "gear": 1, "rpm": 0.84},
+   {"kmh": 26.4, "gear": 1, "rpm": 1.08},
+   {"kmh": 33.9, "gear": 2, "rpm": 0.81},
+   {"kmh": 41, "gear": 2, "rpm": 0.98}
+  ],
+  "handbrake": {"kmh": 42.2, "drift": 17.2, "skidQuads": 38},
+  "crash": {"kmh": -14.8, "dmg": 14, "crack": 1, "bonnetLift": 0.162, "bentWheel": 1, "panels": ["boot"], "debrisOn": 3, "crashes": 1},
+  "driveby": {"arm": {"aiming": true, "out": true, "rel": 0.68, "flash": false}, "notes": [{"t": 4.5, "ev": "crash", "sp": 18.7, "against": "wall"}, {"t": 5.1, "ev": "driveby"}], "wanted": 1, "ammo": 11},
+  "errs": [],
+  "rc": "rc=0",
+  "ready": "Ready in 28.4s"
+ },
+ "real_key_high": "build/logs/r79_car_hi.out",
+ "perf": {
+  "high": {
+   "beach_foot_day": {"before_calls": 703, "after_calls": 705, "before_tris": 1275458, "after_tris": 1276022},
+   "beach_foot_night": {"before_calls": 717, "after_calls": 736, "before_tris": 1278334, "after_tris": 1277143},
+   "street_day": {"before_calls": 603, "after_calls": 568, "before_tris": 1521633, "after_tris": 1537239},
+   "street_night": {"before_calls": 574, "after_calls": 591, "before_tris": 1527265, "after_tris": 1462916},
+   "washington_day": {"before_calls": 615, "after_calls": 708, "before_tris": 934016, "after_tris": 1270664},
+   "washington_night": {"before_calls": 630, "after_calls": 710, "before_tris": 922784, "after_tris": 1095470}
+  },
+  "low": {
+   "beach_foot_day": {"before_calls": 386, "after_calls": 388, "before_tris": 602945, "after_tris": 603509},
+   "beach_foot_night": {"before_calls": 402, "after_calls": 397, "before_tris": 625346, "after_tris": 618331},
+   "street_day": {"before_calls": 289, "after_calls": 291, "before_tris": 686563, "after_tris": 686727},
+   "street_night": {"before_calls": 302, "after_calls": 306, "before_tris": 686231, "after_tris": 688068},
+   "washington_day": {"before_calls": 497, "after_calls": 467, "before_tris": 746081, "after_tris": 625955},
+   "washington_night": {"before_calls": 499, "after_calls": 483, "before_tris": 655057, "after_tris": 639941}
+  }
+ },
+ "caps": {"skidMarks": 240, "debris": 48, "bulletHoles": 24, "breakables": 22, "hardProps": 26, "softProps": 21, "instances": 6, "mirrors": 3, "dashDisplays": 1, "crackOverlays": 1, "wheelBendMax": 1, "driveByArm": 1, "bikeRider": 1, "gears": 6, "suspensionCorners": 4, "crushPanels": 4}
+}
