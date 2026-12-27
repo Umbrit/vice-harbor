@@ -1,0 +1,338 @@
+{
+ "url": "https://vice-harbor-75dm0r.freebuff.site/ViceHarbor-Windows-x64.zip",
+ "zip_bytes": 223306608,
+ "zip_sha256": "82bd24399cde7508248a9abefbb356138bc3f446489e0e6f6839828e773ed488",
+ "served_sha256": "82bd24399cde7508248a9abefbb356138bc3f446489e0e6f6839828e773ed488",
+ "served_bytes": 223306608,
+ "sha_match": true,
+ "unzipped_to": "build/r77/fresh/ViceHarbor-Windows-x64",
+ "exe_note": "ViceHarbor.exe is a Windows binary and cannot run on this Linux VM (no wine); the fresh-unzip resources/app web tree was copied 1:1 over the Electron 45.8.2 Linux harness and that app was launched (High: boot check; Low: real-key motion, because SwiftShader High runs at about 0.3 fps).",
+ "high": {
+  "ready_s": 32.6,
+  "menu": {
+   "title": "Vice Harbor \u2014 Open-World Crime",
+   "goText": "Click to play",
+   "overlayDisplay": "flex"
+  },
+  "ingame": {
+   "overlayDisplay": "none",
+   "canvas": [
+    190,
+    190
+   ],
+   "ver": "3.56.0",
+   "gfx": "high",
+   "errs": 0,
+   "r77": {
+    "blocks": 11,
+    "meshes": 113,
+    "visible": 0,
+    "caps": {
+     "renderDist": 118,
+     "maxBlocks": 6,
+     "corridorHide": true,
+     "shadowCastDist": 60
+    },
+    "cars": 14,
+    "edges": 36,
+    "carSample": [
+     {
+      "x": 162.3,
+      "z": -21.9,
+      "v": 7.2,
+      "e": "ns160n_0",
+      "arc": false,
+      "turn": "S"
+     },
+     {
+      "x": 157.7,
+      "z": -25.4,
+      "v": 7.4,
+      "e": "ns160p_-40",
+      "arc": false,
+      "turn": "S"
+     },
+     {
+      "x": 162.3,
+      "z": 21.1,
+      "v": 7.2,
+      "e": "ns160n_40",
+      "arc": false,
+      "turn": "S"
+     }
+    ],
+    "signals": {
+     "ns": "green",
+     "ew": "red"
+    },
+    "r73": 4,
+    "tex": true,
+    "err": null
+   },
+   "r76err": null,
+   "r73": [
+    "clothes",
+    "cafe",
+    "barber",
+    "pawn"
+   ]
+  },
+  "vis": {
+   "vis": 6,
+   "blk": [
+    "B0",
+    "B1",
+    "B2",
+    "A0",
+    "A1",
+    "A2"
+   ],
+   "errs": 0
+  },
+  "totalSeconds": "168.0",
+  "events": "console=79 errors=0 exceptions=0 logErrors=0 loadingFailed=0",
+  "console_errors": 0,
+  "exceptions": 0,
+  "click": "clicked"
+ },
+ "low": {
+  "ready_s": 35.1,
+  "menu": {
+   "title": "Vice Harbor \u2014 Open-World Crime",
+   "goText": "Click to play",
+   "overlayDisplay": "flex"
+  },
+  "click": "clicked",
+  "ingame": {
+   "overlayDisplay": "none",
+   "ver": "3.56.0",
+   "gfx": "low",
+   "errs": 0,
+   "r77": {
+    "blocks": 11,
+    "meshes": 113,
+    "cars": 14
+   }
+  },
+  "totalSeconds": "608",
+  "events": "console=134 errors=0 exceptions=0 logErrors=0 loadingFailed=0",
+  "console_errors": 0,
+  "exceptions": 0,
+  "events_shop_run": null
+ },
+ "real_key_checks": {
+  "walk_two_blocks_inland": {
+   "start": {
+    "at": [
+     195.5,
+     0,
+     200
+    ],
+    "vis": 6
+   },
+   "marks": [
+    {
+     "x": 189.2,
+     "z": 200,
+     "crossed": "pavement OD",
+     "sec": "225"
+    },
+    {
+     "x": 165.3,
+     "z": 200,
+     "crossed": "Washington east kerb",
+     "sec": "363"
+    },
+    {
+     "x": 159.4,
+     "z": 200,
+     "crossed": "Washington Ave centre",
+     "sec": "393"
+    },
+    {
+     "x": 153.9,
+     "z": 200,
+     "crossed": "Washington west kerb",
+     "sec": "421"
+    },
+    {
+     "x": 125.8,
+     "z": 200,
+     "crossed": "Collins east kerb",
+     "sec": "545"
+    },
+    {
+     "x": 119.9,
+     "z": 200,
+     "crossed": "Collins Ave",
+     "sec": "576"
+    }
+   ],
+   "end": {
+    "ok": true,
+    "at": [
+     118.63,
+     0,
+     200
+    ],
+    "tries": 106,
+    "sec": "589"
+   },
+   "ok": true
+  },
+  "drive_through_junction": {
+   "enter": {
+    "inCar": true,
+    "type": "sedan",
+    "x": 140,
+    "z": 116
+   },
+   "crossed": {
+    "x": 167.9,
+    "z": 116,
+    "sec": "154",
+    "trace": [
+     140.4,
+     142.5,
+     144.1,
+     146.1,
+     148.5,
+     151.2,
+     153.7,
+     156.5,
+     159.6,
+     162.1,
+     164.9,
+     167.9
+    ]
+   },
+   "end": {
+    "ok": true,
+    "last": {
+     "inCar": true,
+     "type": "sedan",
+     "x": 171.24717250731456,
+     "z": 116
+    },
+    "trace": [
+     140.4,
+     142.5,
+     144.1,
+     146.1,
+     148.5,
+     151.2,
+     153.7,
+     156.5,
+     159.6,
+     162.1,
+     164.9,
+     167.9,
+     171.2
+    ],
+    "sec": "165"
+   },
+   "exit": {
+    "inCar": false,
+    "type": null,
+    "x": 179.03257813478146,
+    "z": 113.7
+   },
+   "ok": true,
+   "near_car": null
+  },
+  "walk_into_shop_and_out": {
+   "prompt": "Press E: Open the door of NEON THREADS",
+   "door_after_E": null,
+   "walked_in_at": {
+    "at": [
+     192.65,
+     0,
+     155.9
+    ],
+    "inside": "clothes",
+    "cur": false,
+    "sec": "235"
+   },
+   "inside": {
+    "errs": 0,
+    "r73": [
+     "clothes:1",
+     "cafe:0",
+     "barber:0",
+     "pawn:0"
+    ],
+    "inside": "clothes"
+   },
+   "walked_out_at": {
+    "at": [
+     193.46,
+     0,
+     155.89
+    ],
+    "inside": null,
+    "sec": "285"
+   },
+   "outside": {
+    "errs": 0,
+    "inside": null,
+    "at": [
+     193.99,
+     0,
+     155.89
+    ],
+    "shops": [
+     "clothes:1",
+     "cafe:0",
+     "barber:0",
+     "pawn:0"
+    ]
+   },
+   "events": null,
+   "ok": true
+  }
+ },
+ "pause": {
+  "opened": "on",
+  "pmVersion": "v3.56.0",
+  "pauseDisplay": "flex"
+ },
+ "low_parts": {
+  "shop_run": "build/logs/r77_launch2.out",
+  "drive_walk_run": "build/logs/r77_launch3.out"
+ },
+ "shots": [
+  [
+   "r77/launch_hi_menu.png",
+   "880001"
+  ],
+  [
+   "r77/launch_hi_ingame.png",
+   "1089998"
+  ],
+  [
+   "r77/launch_walk_in.png",
+   "704016"
+  ],
+  [
+   "r77/launch_walk_out.png",
+   "791809"
+  ],
+  [
+   "r77/launch_drive_junction.png",
+   "739634"
+  ],
+  [
+   "r77/launch_walk_inland.png",
+   "718098"
+  ],
+  [
+   "r77/launch_pause.png",
+   "606367"
+  ]
+ ],
+ "version": "3.56.0",
+ "tier_low": "low",
+ "tier_high": "high",
+ "version_pause_menu": "v3.56.0",
+ "all_ok": true
+}
