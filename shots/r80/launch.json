@@ -1,0 +1,590 @@
+{
+ "version": "3.59.0",
+ "built_zip": {
+  "bytes": 223373281,
+  "sha256": "08c41112c692c8648f254300a16ed0248df33e506d2569e69d97d770006d39db"
+ },
+ "built_sha256": "08c41112c692c8648f254300a16ed0248df33e506d2569e69d97d770006d39db",
+ "served_sha256": "08c41112c692c8648f254300a16ed0248df33e506d2569e69d97d770006d39db",
+ "served_equals_built": true,
+ "page": {
+  "download_status": 200,
+  "update_text": "Update 80 \u00b7 v3.59.0",
+  "bytes_text": "223,373,281 bytes (213.0 MiB)",
+  "page_bytes": 234122,
+  "names_in_page": true,
+  "old_names_in_page": [],
+  "jobs80_status": 200,
+  "jobs80_bytes": 60763,
+  "jobs80_sha_matches": true,
+  "game_status": 200,
+  "game_version_3590": true,
+  "game_sha_matches": true,
+  "root_status": 200,
+  "root_version_3590": false,
+  "upload_status": 404
+ },
+ "fresh_unzip": {
+  "dir": "build/r80/fresh/ViceHarbor-Windows-x64",
+  "web_files_identical_to_public": [
+   "index.html",
+   "game.js",
+   "jobs80.js",
+   "drive79.js",
+   "crime78.js",
+   "sound.js",
+   "radio.js",
+   "download/index.html"
+  ]
+ },
+ "fresh_launch_low": {
+  "Ready": "in 33.4s",
+  "boot": {
+   "ver": "3.59.0",
+   "q": "low",
+   "r80": true,
+   "jobs": 8,
+   "contacts": 4,
+   "errs": []
+  },
+  "phone": {
+   "phone0": {
+    "open": true,
+    "rows": 0,
+    "tabs": [
+     "jobs",
+     "r80",
+     "story",
+     "msgs",
+     "contacts",
+     "map",
+     "bank"
+    ]
+   },
+   "clk1": "tab click",
+   "phone1": {
+    "n": 9,
+    "faces": 8,
+    "btns": 8,
+    "names": [
+     "City map",
+     "Lift & Deliver",
+     "Fragile Run",
+     "Pay Your Dues",
+     "Run Him Off",
+     "Cash & Dash",
+     "Quiet Pick-Up",
+     "Grid Sprint",
+     "The Ledger"
+    ]
+   }
+  },
+  "start": {
+   "clk2": "start click",
+   "x": 7.5,
+   "z": 12,
+   "money": 500,
+   "wanted": 0,
+   "phoneOpen": false,
+   "active": "pickup",
+   "step": 0,
+   "stepText": "Take the bag from the sand",
+   "data": {
+    "seen": 0,
+    "carry": false
+   },
+   "marker": {
+    "x": 229.5,
+    "z": 36
+   },
+   "rings": [],
+   "routeDots": 40,
+   "call": true,
+   "mapOpen": false,
+   "fail": null,
+   "pass": null,
+   "notes": [
+    {
+     "t": 0,
+     "ev": "start",
+     "job": "pickup",
+     "retry": false
+    }
+   ]
+  },
+  "beforeWalk": {
+   "ph": {
+    "open": true,
+    "paused": null
+   },
+   "artifact": {
+    "paused": false,
+    "phoneOpen": false,
+    "after": null
+   },
+   "x": 229.6,
+   "z": 33.9,
+   "money": 500,
+   "wanted": 0,
+   "phoneOpen": false,
+   "active": "pickup",
+   "step": 1,
+   "stepText": "Carry the bag to the boat \u2014 do not be seen",
+   "data": {
+    "seen": 0,
+    "carry": true
+   },
+   "marker": {
+    "x": 239.2,
+    "z": 39.6
+   },
+   "rings": [],
+   "routeDots": 39,
+   "call": true,
+   "mapOpen": false,
+   "fail": null,
+   "pass": null,
+   "notes": [
+    {
+     "t": 0,
+     "ev": "start",
+     "job": "pickup",
+     "retry": false
+    },
+    {
+     "t": 0.5,
+     "ev": "bag_taken"
+    }
+   ]
+  },
+  "bag": {
+   "x": 229.6,
+   "z": 35.53,
+   "money": 500,
+   "wanted": 0,
+   "phoneOpen": false,
+   "active": "pickup",
+   "step": 1,
+   "stepText": "Carry the bag to the boat \u2014 do not be seen",
+   "data": {
+    "seen": 0,
+    "carry": true
+   },
+   "marker": {
+    "x": 239.2,
+    "z": 39.6
+   },
+   "rings": [],
+   "routeDots": 38,
+   "call": true,
+   "mapOpen": false,
+   "fail": null,
+   "pass": null,
+   "notes": [
+    {
+     "t": 0,
+     "ev": "start",
+     "job": "pickup",
+     "retry": false
+    },
+    {
+     "t": 0.5,
+     "ev": "bag_taken"
+    }
+   ]
+  },
+  "mapOpen": {
+   "x": 229.6,
+   "z": 35.54,
+   "money": 500,
+   "wanted": 0,
+   "phoneOpen": false,
+   "active": "pickup",
+   "step": 1,
+   "stepText": "Carry the bag to the boat \u2014 do not be seen",
+   "data": {
+    "seen": 0,
+    "carry": true
+   },
+   "marker": {
+    "x": 239.2,
+    "z": 39.6
+   },
+   "rings": [],
+   "routeDots": 38,
+   "call": true,
+   "mapOpen": true,
+   "fail": null,
+   "pass": null,
+   "notes": [
+    {
+     "t": 0,
+     "ev": "start",
+     "job": "pickup",
+     "retry": false
+    },
+    {
+     "t": 0.5,
+     "ev": "bag_taken"
+    },
+    {
+     "t": 1.9,
+     "ev": "map_open"
+    }
+   ]
+  },
+  "mapDiag": {
+   "mapOpen": true,
+   "paused": true,
+   "phoneOpen": false,
+   "fail": false,
+   "pass": false,
+   "mapDom": "on"
+  },
+  "mapClosed": {
+   "x": 229.6,
+   "z": 35.55,
+   "money": 500,
+   "wanted": 0,
+   "phoneOpen": false,
+   "active": "pickup",
+   "step": 1,
+   "stepText": "Carry the bag to the boat \u2014 do not be seen",
+   "data": {
+    "seen": 0,
+    "carry": true
+   },
+   "marker": {
+    "x": 239.2,
+    "z": 39.6
+   },
+   "rings": [],
+   "routeDots": 38,
+   "call": true,
+   "mapOpen": false,
+   "fail": null,
+   "pass": null,
+   "notes": [
+    {
+     "t": 0,
+     "ev": "start",
+     "job": "pickup",
+     "retry": false
+    },
+    {
+     "t": 0.5,
+     "ev": "bag_taken"
+    },
+    {
+     "t": 1.9,
+     "ev": "map_open"
+    }
+   ]
+  },
+  "mapDiagClosed": {
+   "mapOpen": false,
+   "paused": false,
+   "phoneOpen": false,
+   "fail": false,
+   "pass": false,
+   "mapDom": ""
+  },
+  "errs": []
+ },
+ "save_check_low": {
+  "Ready": "in 77.3s",
+  "boot": {
+   "ver": "3.59.0",
+   "q": "low",
+   "stateKeys": [
+    "x",
+    "y",
+    "z",
+    "money",
+    "health",
+    "armor",
+    "wanted",
+    "inCar",
+    "carKind",
+    "carSpeed",
+    "alt",
+    "carHeading",
+    "inInterior",
+    "inCutscene",
+    "cutsceneTitle",
+    "missionActive",
+    "missionStep",
+    "missionType",
+    "missionTitle",
+    "missionPicked",
+    "timeLeft",
+    "hasTarget",
+    "ammo",
+    "reserve",
+    "paused",
+    "started",
+    "shopOpen",
+    "aiming",
+    "pedsAlive",
+    "traffic",
+    "parked",
+    "boats",
+    "helis",
+    "planes",
+    "bikes",
+    "police",
+    "wantedTimer",
+    "cops",
+    "heliVisible",
+    "firstPerson",
+    "crouch",
+    "swim",
+    "timeOfDay",
+    "raining",
+    "radio",
+    "radioEffective",
+    "radioMode",
+    "signalNs",
+    "signalEw",
+    "signalTime",
+    "location",
+    "bestRace",
+    "bestBoat",
+    "garageOwned",
+    "garageCar",
+    "taxiActive",
+    "taxiDone",
+    "bestFare",
+    "bank",
+    "harborJobDone",
+    "weapon",
+    "weapons",
+    "carTune",
+    "carDamage",
+    "policeHp",
+    "harborActive",
+    "harborStage",
+    "harborFailed",
+    "harborScoutArrived",
+    "harborCrewInCar",
+    "harborCrewInside",
+    "harborCrewState",
+    "harborLoot",
+    "harborAlarm",
+    "crewX",
+    "crewZ",
+    "crewVisible",
+    "riderAttached",
+    "atmOpen",
+    "failPanelOpen",
+    "raceActive",
+    "boatTrialActive",
+    "legendOpen",
+    "fps",
+    "prompt",
+    "calls",
+    "triangles"
+   ],
+   "before": null
+  },
+  "before": {
+   "money": 500,
+   "walletMoney": 500,
+   "shirt": "#2e86de",
+   "weapon": "p9",
+   "ammo": 12,
+   "reserve": 48,
+   "saveKeys": 0,
+   "save": {},
+   "jobs": null
+  },
+  "spots": [
+   {
+    "name": "r73-Buy the Navy tee \u2014 $35",
+    "x": 183,
+    "z": 154.25
+   },
+   {
+    "name": "r73-Buy the Coral tee \u2014 $35",
+    "x": 183,
+    "z": 157.45
+   },
+   {
+    "name": "r73-Buy the Mint tee \u2014 $35",
+    "x": 186.6,
+    "z": 157.9
+   },
+   {
+    "name": "r73-Buy the Yellow tee \u2014 $35",
+    "x": 189.7,
+    "z": 153.35
+   },
+   {
+    "name": "r73-Buy the White tee \u2014 $35 (pay at the counter)",
+    "x": 190.6,
+    "z": 157.2
+   }
+  ],
+  "prompt": {
+   "prompt": "Press E: Buy the Mint tee \u2014 $35",
+   "interior": null,
+   "x": 186.6,
+   "z": 157.9
+  },
+  "afterBuy": {
+   "inter": null,
+   "promptAfter": "Press E: Buy the Mint tee \u2014 $35",
+   "money": 465,
+   "walletMoney": 465,
+   "shirt": "#3fbf9b",
+   "weapon": "p9",
+   "ammo": 12,
+   "reserve": 48
+  },
+  "gun": {
+   "giveWeapon": "Harbor .45",
+   "wallet": {
+    "money": 465,
+    "walletMoney": 465,
+    "shirt": "#3fbf9b",
+    "weapon": "p45",
+    "ammo": 12,
+    "reserve": 248
+   }
+  },
+  "passed": {
+   "active": null,
+   "done": {
+    "delivery": 1
+   },
+   "paidTotal": 900,
+   "pass": {
+    "job": "delivery",
+    "pay": 900,
+    "before": 465,
+    "after": 1365
+   },
+   "money": 1365
+  },
+  "saved": {
+   "saveLen": 1608,
+   "mem": {
+    "money": 1365,
+    "walletMoney": 1365,
+    "shirt": "#3fbf9b",
+    "weapon": "p45",
+    "ammo": 12,
+    "reserve": 248
+   },
+   "saveKeys": 25,
+   "save": {
+    "money": 1365,
+    "weapon": "p45",
+    "weapons": [
+     "p9",
+     "p45"
+    ],
+    "shirt": 4177819,
+    "ammo": 12,
+    "reserve": 248
+   },
+   "jobs": {
+    "done": {
+     "delivery": 1
+    },
+    "paidTotal": 900
+   }
+  },
+  "reloaded": {
+   "money": 1365,
+   "shirt": "#3fbf9b",
+   "weapon": "p45",
+   "ammo": 12,
+   "reserve": 248,
+   "r80Done": {
+    "delivery": 1
+   },
+   "r80Paid": 900,
+   "r80Active": null,
+   "ver": "3.59.0"
+  },
+  "errs": []
+ },
+ "real_key_runs": [
+  "build/logs/r80_real_delivery.out",
+  "build/logs/r80_real_shakedown.out"
+ ],
+ "gap_runs": [
+  "build/logs/r80_gapA8.out",
+  "build/logs/r80_gapB2.out",
+  "build/logs/r80_gapC.out",
+  "build/logs/r80_gapC2.out"
+ ],
+ "perf": {
+  "high": {
+   "beach_foot_day": {
+    "before_calls": 705,
+    "after_calls": 705,
+    "before_tris": 1276022,
+    "after_tris": 1276022
+   },
+   "beach_foot_night": {
+    "before_calls": 736,
+    "after_calls": 719,
+    "before_tris": 1277143,
+    "after_tris": 1278898
+   },
+   "washington_day": {
+    "before_calls": 708,
+    "after_calls": 630,
+    "before_tris": 1270664,
+    "after_tris": 954770
+   },
+   "washington_night": {
+    "before_calls": 710,
+    "after_calls": 634,
+    "before_tris": 1095470,
+    "after_tris": 904044
+   }
+  },
+  "low": {
+   "beach_foot_day": {
+    "before_calls": 388,
+    "after_calls": 388,
+    "before_tris": 603509,
+    "after_tris": 623980
+   },
+   "beach_foot_night": {
+    "before_calls": 397,
+    "after_calls": 402,
+    "before_tris": 618331,
+    "after_tris": 603015
+   },
+   "washington_day": {
+    "before_calls": 467,
+    "after_calls": 497,
+    "before_tris": 625955,
+    "after_tris": 669269
+   },
+   "washington_night": {
+    "before_calls": 483,
+    "after_calls": 514,
+    "before_tris": 639941,
+    "after_tris": 666912
+   }
+  }
+ },
+ "caps": {
+  "jobs": 8,
+  "contacts": 4,
+  "marker": 1,
+  "rings": 6,
+  "routeDots": 40,
+  "cards": 2,
+  "map": 1,
+  "jobCars": 4,
+  "rivalCars": 2,
+  "guard": 1,
+  "bag": 1
+ }
+}
