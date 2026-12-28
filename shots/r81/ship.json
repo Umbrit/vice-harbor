@@ -1,0 +1,54 @@
+{
+  "round": 81,
+  "update": 81,
+  "version": "3.60.0",
+  "base": "v3.59.0",
+  "date": "2026-12-28",
+  "zip": {
+    "file": "ViceHarbor-Windows-x64.zip",
+    "bytes": 223392654,
+    "mib": 213.0,
+    "sha256": "47fde7f0beb66127ded129fc151d8459d9c8845c04672f834181f5214f60afed"
+  },
+  "download_page": "https://vice-harbor-75dm0r.freebuff.site/download/",
+  "served_sha_equals_built": true,
+  "page": {
+    "status": 200,
+    "header": "Update 81 · v3.60.0",
+    "size_line": "223,392,654 bytes (213.0 MiB)",
+    "life81_js_status": 200,
+    "life81_js_bytes": 57772,
+    "life81_sha_matches": true,
+    "game_version_3600": true,
+    "upload_relay_removed": true
+  },
+  "fresh_unzip": {
+    "web_files_identical_to_public": true,
+    "launch_rc": 0,
+    "console": 95,
+    "errors": 0,
+    "exceptions": 0,
+    "logErrors": 0,
+    "loadingFailed": 0,
+    "boot_version": "3.60.0",
+    "real_keys": ["P phone open/close", "DOM click GIGS tab", "W on foot moved 4.59 m"]
+  },
+  "census_60s_low_clear": {
+    "washington": {"laneChanges": 147, "turns": 85, "overlapEvents": 35, "overlapNow": 3, "pedHits": 0, "mounts": 0, "redWaitMax": 25},
+    "ocean_drive": {"laneChanges": 107, "turns": 63, "overlapEvents": 58, "overlapNow": 2, "pedHits": 0, "mounts": 0, "redWaitMax": 30}
+  },
+  "drivers": {
+    "washington": {"scanned": 1209, "inView": 7, "drv": 7, "pax": 3},
+    "beach": {"scanned": 2416, "inView": 14, "drv": 14, "pax": 8},
+    "noSeat": []
+  },
+  "perf_max_abs_pct": {"calls": 6.2, "tris": 4.4},
+  "honest": [
+    "car-to-car overlap events in the 60 s census are 35 (Washington Ave) and 58 (Ocean Drive), not zero; pedestrian hits 0, pavement mounts 0",
+    "CLIPPER & CO shop: door, entry, clerk, counter and buy proven by real keys; walk-out not shown by keys",
+    "frame ms on SwiftShader (software GL) move 28-46% between runs at the same draw-call count; cost judged on draw calls and triangles",
+    "talker cast models have no jaw bone: mouth does not move; head, neck, spine and arms do",
+    "40 m -> 3 m driver walk-past done at Medium (car draw range 64 m); at Low cars draw to 26 m",
+    "Low after-cost measured before the final per-tick crowdHold change (simulation only)"
+  ]
+}
